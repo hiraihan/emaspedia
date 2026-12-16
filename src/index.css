@@ -151,10 +151,10 @@
     align-items: center;
     gap: 10px;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11.5px;
     font-weight: 500;
-    letter-spacing: 0.16em;
-    line-height: 1;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
     text-transform: uppercase;
     color: var(--color-gold-light);
   }
@@ -175,11 +175,11 @@
   }
 
   .input-lux {
-    @apply w-full rounded-[10px] border border-white/10 bg-white/[0.025] px-4 py-3.5 text-sm text-white transition placeholder:text-white/25 focus:border-gold/60 focus:bg-white/[0.04] focus:ring-2 focus:ring-gold/10 focus:outline-none;
+    @apply w-full rounded-[10px] border border-white/15 bg-white/[0.03] px-4 py-3.5 text-sm text-white transition placeholder:text-muted/65 focus:border-gold/60 focus:bg-white/[0.05] focus:ring-2 focus:ring-gold/10 focus:outline-none;
   }
 
   .label-lux {
-    @apply mb-2 block font-mono text-[9.5px] font-medium tracking-[0.16em] text-muted/70 uppercase;
+    @apply mb-2 block font-mono text-[11px] font-medium tracking-[0.14em] text-muted uppercase;
   }
 
   .no-scrollbar {

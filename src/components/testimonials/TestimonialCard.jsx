@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { BadgeCheck, Quote } from 'lucide-react'
+import { BadgeCheck, Quote, User } from 'lucide-react'
 import StarRating from '../ui/StarRating'
 
 export default function TestimonialCard({ testimonial }) {
@@ -14,28 +14,28 @@ export default function TestimonialCard({ testimonial }) {
       <Quote className="absolute top-5 right-5 h-10 w-10 text-gold/[0.07]" strokeWidth={1} aria-hidden="true" />
 
       <StarRating rating={testimonial.rating} />
-      <p className="mt-4 flex-1 font-serif text-[15.5px] leading-[1.7] text-white/85">“{testimonial.quote}”</p>
-      <p className="mt-4 border-l border-gold/30 pl-3 font-mono text-[9px] leading-relaxed tracking-[0.03em] text-gold-light/70">
+      <p className="mt-4 flex-1 font-serif text-[15.5px] leading-[1.7] text-white/95">“{testimonial.quote}”</p>
+      <p className="mt-4 border-l border-gold/40 pl-3 font-mono text-[11.5px] leading-relaxed tracking-[0.02em] text-gold-light">
         {testimonial.highlight}
       </p>
 
-      <div className="mt-5 flex items-center gap-3 border-t border-white/[0.07] pt-4">
-        <img
-          src={testimonial.avatar}
-          alt={`Foto ${testimonial.name}`}
-          className="h-10 w-10 rounded-full object-cover ring-1 ring-gold/30"
-          loading="lazy"
-        />
+      <div className="mt-5 flex items-center gap-3 border-t border-white/[0.08] pt-4">
+        <span
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold/[0.08] text-gold-light ring-1 ring-gold/30"
+          aria-hidden="true"
+        >
+          <User className="h-4 w-4" strokeWidth={1.6} />
+        </span>
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-1.5 truncate font-sans text-[11.5px] font-medium text-white">
+          <p className="flex items-center gap-1.5 truncate font-sans text-[13px] font-medium text-white">
             {testimonial.name}
-            <BadgeCheck className="h-3 w-3 shrink-0 text-gold/70" strokeWidth={1.8} aria-hidden="true" />
+            <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-gold" strokeWidth={1.8} aria-hidden="true" />
           </p>
-          <p className="mt-0.5 truncate text-[9px] text-muted/50">
+          <p className="mt-0.5 truncate text-[11.5px] text-muted">
             {testimonial.role} · {testimonial.city}
           </p>
         </div>
-        <span className="shrink-0 text-[8px] tracking-[0.1em] text-muted/30 uppercase">{testimonial.date}</span>
+        <span className="shrink-0 text-[11px] tracking-[0.06em] text-muted uppercase">{testimonial.date}</span>
       </div>
     </motion.article>
   )

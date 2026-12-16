@@ -5,37 +5,39 @@ import MapPlaceholder from '../components/ui/MapPlaceholder'
 import PageHero from '../components/ui/PageHero'
 import Reveal from '../components/ui/Reveal'
 import SocialLinks from '../components/ui/SocialLinks'
-import { contactInfo } from '../data/site'
-
-const contactCards = [
-  {
-    icon: MapPin,
-    label: 'Cabang Utama',
-    content: contactInfo.address,
-    wide: true,
-  },
-  {
-    icon: Phone,
-    label: 'Telepon',
-    content: contactInfo.phoneDisplay,
-    href: `tel:${contactInfo.phoneHref}`,
-  },
-  {
-    icon: Mail,
-    label: 'Email',
-    content: contactInfo.email,
-    href: `mailto:${contactInfo.email}`,
-  },
-  {
-    icon: Clock,
-    label: 'Jam Operasional',
-    content: contactInfo.operationalHours,
-    secondary: contactInfo.showroomHours,
-    wide: true,
-  },
-]
+import { useSiteData } from '../context/SiteDataContext'
 
 export default function ContactPage() {
+  const { contactInfo } = useSiteData()
+
+  const contactCards = [
+    {
+      icon: MapPin,
+      label: 'Cabang Utama',
+      content: contactInfo.address,
+      wide: true,
+    },
+    {
+      icon: Phone,
+      label: 'Telepon',
+      content: contactInfo.phoneDisplay,
+      href: `tel:${contactInfo.phoneHref}`,
+    },
+    {
+      icon: Mail,
+      label: 'Email',
+      content: contactInfo.email,
+      href: `mailto:${contactInfo.email}`,
+    },
+    {
+      icon: Clock,
+      label: 'Jam Operasional',
+      content: contactInfo.operationalHours,
+      secondary: contactInfo.showroomHours,
+      wide: true,
+    },
+  ]
+
   return (
     <>
       <PageHero
@@ -50,12 +52,12 @@ export default function ContactPage() {
         }
         description="Pertanyaan tentang koleksi, buyback, atau perencanaan emas? Tim kami siap membantu dengan penjelasan yang tenang dan jelas."
       >
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-4 py-2 font-mono text-[9px] tracking-[0.04em] text-muted/70">
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 font-mono text-[11.5px] tracking-[0.04em] text-muted">
             <Clock className="h-3.5 w-3.5 text-gold" strokeWidth={1.6} aria-hidden="true" />
             Respons dalam 1×24 jam kerja
           </span>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-4 py-2 font-mono text-[9px] tracking-[0.04em] text-muted/70">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 font-mono text-[11.5px] tracking-[0.04em] text-muted">
             <ShieldCheck className="h-3.5 w-3.5 text-gold" strokeWidth={1.6} aria-hidden="true" />
             Konsultasi tanpa biaya
           </span>
@@ -89,12 +91,12 @@ export default function ContactPage() {
                     <span className="grid h-9 w-9 place-items-center rounded-lg border border-gold/20 bg-gold/[0.06] text-gold">
                       <Icon className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                     </span>
-                    <p className="mt-4 font-mono text-[8px] font-medium tracking-[0.12em] text-muted/40 uppercase">
+                    <p className="mt-4 font-mono text-[11px] font-medium tracking-[0.1em] text-gold-light uppercase">
                       {card.label}
                     </p>
-                    <p className="mt-1.5 text-[12px] leading-relaxed text-white/85">{content}</p>
+                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-white/95">{content}</p>
                     {card.secondary ? (
-                      <p className="mt-1 text-[10px] text-muted/45">{card.secondary}</p>
+                      <p className="mt-1 text-[12px] text-muted">{card.secondary}</p>
                     ) : null}
                   </div>
                 </Reveal>
@@ -104,8 +106,8 @@ export default function ContactPage() {
             <Reveal delay={0.25} className="sm:col-span-2 lg:col-span-1 xl:col-span-2">
               <div className="card-lux flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5">
                 <div>
-                  <p className="font-mono text-[8px] font-medium tracking-[0.12em] text-muted/40 uppercase">Media Sosial</p>
-                  <p className="mt-1.5 text-[11px] text-muted/55">Ikuti koleksi dan kabar terbaru kami.</p>
+                  <p className="font-mono text-[11px] font-medium tracking-[0.1em] text-gold-light uppercase">Media Sosial</p>
+                  <p className="mt-1.5 text-[13px] text-muted">Ikuti koleksi dan kabar terbaru kami.</p>
                 </div>
                 <SocialLinks />
               </div>
@@ -115,10 +117,10 @@ export default function ContactPage() {
               <div className="flex items-start gap-3 rounded-2xl border border-gold/15 bg-gold/[0.04] p-5">
                 <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-gold" strokeWidth={1.6} aria-hidden="true" />
                 <div>
-                  <p className="font-serif text-[1.1rem] text-white">Butuh respons lebih cepat?</p>
-                  <p className="mt-1 text-[10px] leading-relaxed text-muted/55">
+                  <p className="font-serif text-[1.15rem] text-white">Butuh respons lebih cepat?</p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-muted">
                     Hubungi layanan pelanggan kami di{' '}
-                    <a href={`tel:${contactInfo.phoneHref}`} className="text-gold-light/90 transition hover:text-gold">
+                    <a href={`tel:${contactInfo.phoneHref}`} className="text-gold-light transition hover:text-gold">
                       {contactInfo.phoneDisplay}
                     </a>{' '}
                     pada jam operasional.
@@ -139,9 +141,9 @@ export default function ContactPage() {
               <MapPlaceholder className="h-[340px] w-full sm:h-[380px]" />
               <div className="absolute right-4 bottom-4 left-4 sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-sm">
                 <div className="glass rounded-xl p-5">
-                  <p className="font-mono text-[8px] font-medium tracking-[0.14em] text-gold uppercase">Cabang Utama · Pusat</p>
-                  <p className="mt-2 font-serif text-[1.1rem] text-white">Kios Emaspedia Seturan</p>
-                  <p className="mt-1.5 text-[10.5px] leading-relaxed text-muted/65">{contactInfo.address}</p>
+                  <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-gold uppercase">Cabang Utama · Pusat</p>
+                  <p className="mt-2 font-serif text-[1.15rem] text-white">Kios Emaspedia Seturan</p>
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">{contactInfo.address}</p>
                   <Button
                     href={contactInfo.mapsUrl}
                     target="_blank"
@@ -157,7 +159,7 @@ export default function ContactPage() {
               </div>
             </div>
           </Reveal>
-          <p className="mt-3 text-center text-[9px] text-muted/30">
+          <p className="mt-3 text-center text-[11.5px] text-muted/80">
             Tombol di atas membuka lokasi Kios Emaspedia Seturan langsung di Google Maps.
           </p>
         </div>

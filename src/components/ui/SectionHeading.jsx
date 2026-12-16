@@ -18,7 +18,7 @@ export default function SectionHeading({
       </h2>
       {description ? (
         <p
-          className={`mt-5 max-w-[46ch] text-[14px] leading-[1.85] text-muted/75 sm:text-[14.5px] ${isCenter ? 'mx-auto' : ''}`}
+          className={`mt-5 max-w-[48ch] text-[14.5px] leading-[1.85] text-muted sm:text-[15px] ${isCenter ? 'mx-auto' : ''}`}
         >
           {description}
         </p>

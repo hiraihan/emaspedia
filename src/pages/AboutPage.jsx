@@ -127,7 +127,7 @@ export default function AboutPage() {
           ].map(([value, label]) => (
             <div key={label}>
               <p className="gold-text nums font-serif text-[1.7rem] leading-none sm:text-[2rem]">{value}</p>
-              <p className="mt-2 font-mono text-[8px] tracking-[0.1em] text-muted/50 uppercase">{label}</p>
+              <p className="mt-2 font-mono text-[11px] tracking-[0.08em] text-muted uppercase">{label}</p>
             </div>
           ))}
         </div>
@@ -152,7 +152,7 @@ export default function AboutPage() {
               <p className="mt-3 font-serif text-[1.35rem] leading-snug text-white italic">
                 “Kemurnian adalah janji, bukan sekadar klaim.”
               </p>
-              <p className="mt-3 font-mono text-[8px] tracking-[0.1em] text-muted/50 uppercase">
+              <p className="mt-3 font-mono text-[11px] tracking-[0.08em] text-muted uppercase">
                 Ardhana Wijaya · Founder
               </p>
             </div>
@@ -168,18 +168,18 @@ export default function AboutPage() {
                 </>
               }
             />
-            <p className="mt-6 text-[13.5px] leading-relaxed text-muted">
+            <p className="mt-6 text-[14.5px] leading-relaxed text-white/90">
               Pendiri Emaspedia membuka cabang pertama di Seturan pada 2020 setelah melihat banyak orang
               membeli emas tanpa benar-benar memahami apa yang mereka miliki. Harga sering berubah tanpa
               penjelasan, dan nilai buyback kerap menjadi kejutan.
             </p>
-            <p className="mt-4 text-[13.5px] leading-relaxed text-muted/70">
+            <p className="mt-4 text-[14.5px] leading-relaxed text-muted">
               Kami memilih arah yang berbeda: menjelaskan dengan sabar, menguji kadar dengan mesin XRF,
               menampilkan harga dua arah, dan membangun hubungan jangka panjang. Dari satu cabang kecil
               di Seturan, Emaspedia tumbuh menjadi rumah emas dengan empat cabang resmi — berpusat di
               Kios Emaspedia Seturan, Sleman, serta hadir di Godean, Magelang, dan Klaten.
             </p>
-            <p className="mt-4 text-[13.5px] leading-relaxed text-muted/70">
+            <p className="mt-4 text-[14.5px] leading-relaxed text-muted">
               Hari ini, prinsipnya tetap sama — emas yang baik layak disertai penjelasan dan pembuktian
               yang baik.
             </p>
@@ -213,8 +213,8 @@ export default function AboutPage() {
                   <ScanLine className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-mono text-[8px] tracking-[0.14em] text-gold uppercase">XRF Gold Analyzer</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-white/80">
+                  <p className="font-mono text-[11px] tracking-[0.12em] text-gold uppercase">XRF Gold Analyzer</p>
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-white/90">
                     Kadar dibaca langsung dari logam, tanpa merusak emas Anda.
                   </p>
                 </div>
@@ -241,8 +241,8 @@ export default function AboutPage() {
                     <Check className="h-3 w-3" strokeWidth={2.2} aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-[12.5px] font-medium text-white">{point.title}</p>
-                    <p className="mt-1 text-[11.5px] leading-relaxed text-muted/65">{point.description}</p>
+                    <p className="text-[14px] font-medium text-white">{point.title}</p>
+                    <p className="mt-1 text-[13px] leading-relaxed text-muted">{point.description}</p>
                   </div>
                 </li>
               ))}
@@ -280,7 +280,7 @@ export default function AboutPage() {
                 <span className="grid h-11 w-11 place-items-center rounded-xl border border-gold/25 bg-gold/[0.07] text-gold">
                   <Target className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
                 </span>
-                <p className="mt-6 font-mono text-[8.5px] font-medium tracking-[0.14em] text-gold uppercase">Visi</p>
+                <p className="mt-6 font-mono text-[11px] font-medium tracking-[0.12em] text-gold uppercase">Visi</p>
                 <p className="mt-3 font-serif text-[1.5rem] leading-[1.35] text-white sm:text-[1.7rem]">
                   Menjadi rumah emas paling dipercaya di Indonesia — tempat setiap keluarga dapat
                   menyimpan dan mewariskan nilai dengan tenang.
@@ -293,14 +293,14 @@ export default function AboutPage() {
                 <span className="grid h-11 w-11 place-items-center rounded-xl border border-gold/25 bg-gold/[0.07] text-gold">
                   <Compass className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
                 </span>
-                <p className="mt-6 font-mono text-[8.5px] font-medium tracking-[0.14em] text-gold uppercase">Misi</p>
+                <p className="mt-6 font-mono text-[11px] font-medium tracking-[0.12em] text-gold uppercase">Misi</p>
                 <ul className="mt-4 space-y-4">
                   {mission.map((item, index) => (
                     <li key={item} className="flex gap-3">
-                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-gold/25 text-[8px] font-semibold text-gold-light">
+                      <span className="mt-0.5 grid h-5.5 w-5.5 shrink-0 place-items-center rounded-full border border-gold/30 text-[11px] font-semibold text-gold-light">
                         {index + 1}
                       </span>
-                      <p className="text-[12px] leading-relaxed text-muted/75">{item}</p>
+                      <p className="text-[13.5px] leading-relaxed text-muted">{item}</p>
                     </li>
                   ))}
                 </ul>
@@ -335,10 +335,10 @@ export default function AboutPage() {
                       <span className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-white/[0.02] text-gold transition group-hover:border-gold/30">
                         <Icon className="h-4.5 w-4.5" strokeWidth={1.5} aria-hidden="true" />
                       </span>
-                      <span className="font-mono text-[8.5px] tracking-[0.12em] text-muted/30">0{index + 1}</span>
+                      <span className="font-mono text-[11px] tracking-[0.1em] text-muted/85">0{index + 1}</span>
                     </div>
                     <h3 className="mt-5 font-serif text-[1.25rem] leading-snug text-white">{value.title}</h3>
-                    <p className="mt-2 text-[11.5px] leading-relaxed text-muted/65">{value.description}</p>
+                    <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{value.description}</p>
                   </div>
                 </Reveal>
               )
@@ -364,7 +364,7 @@ export default function AboutPage() {
                 />
                 <div className="mt-8 flex items-center gap-3">
                   <span className="h-px w-8 bg-gold/60" aria-hidden="true" />
-                  <p className="font-mono text-[9px] tracking-[0.14em] text-muted/40 uppercase">2020 — 2026</p>
+                  <p className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">2020 — 2026</p>
                 </div>
               </div>
             </Reveal>
@@ -377,9 +377,9 @@ export default function AboutPage() {
                       className="absolute top-1.5 -left-[5px] h-2.5 w-2.5 rounded-full bg-gold shadow-[0_0_0_5px_rgba(212,175,55,0.08)]"
                       aria-hidden="true"
                     />
-                    <p className="font-mono text-[10px] tracking-[0.1em] text-gold-light">{milestone.year}</p>
-                    <h3 className="mt-2 font-serif text-[1.25rem] leading-snug text-white">{milestone.title}</h3>
-                    <p className="mt-2 max-w-lg text-[12px] leading-relaxed text-muted/65">{milestone.description}</p>
+                    <p className="font-mono text-[11.5px] tracking-[0.08em] text-gold-light">{milestone.year}</p>
+                    <h3 className="mt-2 font-serif text-[1.3rem] leading-snug text-white">{milestone.title}</h3>
+                    <p className="mt-2 max-w-lg text-[13.5px] leading-relaxed text-muted">{milestone.description}</p>
                   </div>
                 </Reveal>
               ))}
@@ -401,7 +401,7 @@ export default function AboutPage() {
               <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-ink/20" aria-hidden="true" />
               <div className="absolute inset-0 flex items-center p-8 sm:p-12 lg:p-16">
                 <div className="max-w-lg">
-                  <span className="inline-flex items-center gap-2 font-mono text-[8.5px] font-medium tracking-[0.12em] text-gold uppercase">
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.1em] text-gold uppercase">
                     <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                     Komitmen Emaspedia
                   </span>
@@ -409,7 +409,7 @@ export default function AboutPage() {
                     Emas terbaik tidak hanya dinilai dari kilaunya,
                     <span className="gold-text block">tetapi dari cara ia diperoleh.</span>
                   </h2>
-                  <p className="mt-4 max-w-md text-[12.5px] leading-relaxed text-muted/70">
+                  <p className="mt-4 max-w-md text-[14px] leading-relaxed text-white/85">
                     Kami menjaga rantai pasok, verifikasi, dan layanan purna jual dengan standar yang
                     sama seperti kami memilih setiap koleksi.
                   </p>
@@ -417,7 +417,7 @@ export default function AboutPage() {
                     <Button to="/kontak" iconRight={ArrowRight}>
                       Mulai Konsultasi
                     </Button>
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-ink/40 px-4 py-2.5 text-[9px] tracking-[0.12em] text-muted/50 uppercase">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-ink/50 px-4 py-2.5 text-[11px] tracking-[0.1em] text-muted uppercase">
                       <ShieldCheck className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
                       Uji Kadar XRF · SNI Standard
                     </span>

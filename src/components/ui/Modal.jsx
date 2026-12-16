@@ -46,7 +46,7 @@ export default function Modal({ open, onClose, title, children, footer }) {
           >
             <div className="flex items-start justify-between gap-6 border-b border-white/[0.07] p-6 sm:p-7">
               <div>
-                <p className="mb-2.5 font-mono text-[9px] font-medium tracking-[0.16em] text-gold uppercase">
+                <p className="mb-2.5 font-mono text-[11px] font-medium tracking-[0.14em] text-gold uppercase">
                   Emaspedia Cabang
                 </p>
                 <h2 id={titleId} className="font-serif text-[1.6rem] leading-tight text-white sm:text-[1.8rem]">

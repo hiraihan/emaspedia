@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Clock, MapPin, MessageCircle, Sparkles } from 'lucide-react'
-import { branchRegions, branches, googleMapsUrl, whatsappUrl } from '../../data/branches'
+import { googleMapsUrl, whatsappUrl } from '../../data/branches'
+import { useSiteData } from '../../context/SiteDataContext'
 import Button from '../ui/Button'
 import MapPlaceholder from '../ui/MapPlaceholder'
 import Modal from '../ui/Modal'
@@ -20,6 +21,7 @@ function HoursList({ hours, className = '' }) {
 }
 
 export default function BranchExplorer({ limit = null, showFilters = true, className = '' }) {
+  const { branches, branchRegions } = useSiteData()
   const [region, setRegion] = useState('Semua')
   const [selected, setSelected] = useState(null)
   const reduceMotion = useReducedMotion()
@@ -27,7 +29,7 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
   const filtered = useMemo(() => {
     const list = region === 'Semua' ? branches : branches.filter((branch) => branch.region === region)
     return limit ? list.slice(0, limit) : list
-  }, [region, limit])
+  }, [branches, region, limit])
 
   return (
     <div className={className}>
@@ -40,17 +42,17 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
                 type="button"
                 onClick={() => setRegion(item)}
                 aria-pressed={region === item}
-                className={`shrink-0 rounded-full border px-4 py-2 font-mono text-[9.5px] tracking-[0.06em] uppercase transition ${
+                className={`shrink-0 rounded-full border px-4 py-2 font-mono text-[11.5px] tracking-[0.06em] uppercase transition ${
                   region === item
-                    ? 'border-gold/60 bg-gold/[0.1] text-gold-light'
-                    : 'border-white/10 text-muted/70 hover:border-gold/30 hover:text-white'
+                    ? 'border-gold/60 bg-gold/[0.12] text-gold-light'
+                    : 'border-white/15 text-muted hover:border-gold/35 hover:text-white'
                 }`}
               >
                 {item}
               </button>
             ))}
           </div>
-          <p className="font-mono text-[9px] tracking-[0.1em] text-muted/40 uppercase">
+          <p className="font-mono text-[11px] tracking-[0.08em] text-muted uppercase">
             {filtered.length} cabang ditemukan
           </p>
         </div>
@@ -71,31 +73,31 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
               <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" aria-hidden="true" />
 
               <span
-                className={`absolute top-3 left-3 inline-flex items-center gap-1.5 border px-2.5 py-1 text-[8px] font-medium tracking-[0.14em] uppercase ${
+                className={`absolute top-3 left-3 inline-flex items-center gap-1.5 border px-2.5 py-1 text-[11px] font-medium tracking-[0.1em] uppercase ${
                   branch.isFlagship
                     ? 'gold-bg border-gold text-ink'
-                    : 'border-white/15 bg-ink/60 text-white/70 backdrop-blur'
+                    : 'border-white/20 bg-ink/75 text-white backdrop-blur'
                 }`}
               >
-                {branch.isFlagship ? <Sparkles className="h-2.5 w-2.5" aria-hidden="true" /> : null}
+                {branch.isFlagship ? <Sparkles className="h-3 w-3" aria-hidden="true" /> : null}
                 {branch.tag}
               </span>
 
-              <p className="absolute bottom-3 left-4 font-mono text-[8px] tracking-[0.16em] text-gold uppercase">
+              <p className="absolute bottom-3 left-4 font-mono text-[11px] tracking-[0.12em] text-gold-light uppercase">
                 {branch.city}
               </p>
             </div>
 
             <div className="flex flex-1 flex-col p-5">
-              <h3 className="font-serif text-[1.12rem] leading-snug text-white">{branch.name}</h3>
-              <p className="mt-2 text-[11px] leading-relaxed text-muted/65">{branch.address}</p>
+              <h3 className="font-serif text-[1.18rem] leading-snug text-white">{branch.name}</h3>
+              <p className="mt-2 text-[13px] leading-relaxed text-muted">{branch.address}</p>
               {branch.addressNote ? (
-                <p className="mt-1.5 text-[10px] leading-relaxed text-gold/60 italic">{branch.addressNote}</p>
+                <p className="mt-1.5 text-[12px] leading-relaxed text-gold-light/90 italic">{branch.addressNote}</p>
               ) : null}
 
-              <div className="mt-4 space-y-2.5 text-[10.5px] text-muted/70">
+              <div className="mt-4 space-y-2.5 text-[12.5px] text-white/90">
                 <div className="flex items-start gap-2">
-                  <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold/60" strokeWidth={1.6} aria-hidden="true" />
+                  <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" strokeWidth={1.6} aria-hidden="true" />
                   <div className="min-w-0 flex-1">
                     <HoursList hours={branch.hours} />
                   </div>
@@ -106,7 +108,7 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
                   rel="noreferrer"
                   className="flex items-center gap-2 transition hover:text-gold-light"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 shrink-0 text-gold/60" strokeWidth={1.6} aria-hidden="true" />
+                  <MessageCircle className="h-3.5 w-3.5 shrink-0 text-gold" strokeWidth={1.6} aria-hidden="true" />
                   WhatsApp {branch.whatsapp}
                 </a>
               </div>
@@ -115,7 +117,7 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
                 <button
                   type="button"
                   onClick={() => setSelected(branch)}
-                  className="flex w-full items-center justify-between border-t border-white/[0.07] pt-4 text-left font-mono text-[8.5px] tracking-[0.12em] text-gold-light uppercase transition hover:text-gold"
+                  className="flex w-full items-center justify-between border-t border-white/[0.08] pt-4 text-left font-mono text-[11px] tracking-[0.1em] text-gold-light uppercase transition hover:text-gold"
                 >
                   <span>Lihat Lokasi</span>
                   <span className="grid h-7 w-7 place-items-center rounded-full border border-gold/20 transition group-hover:border-gold/50 group-hover:bg-gold/10">
@@ -163,33 +165,33 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
             <MapPlaceholder className="h-44 w-full rounded-2xl border border-white/10 sm:h-52" />
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
               <div>
-                <p className="mb-2 flex items-center gap-2 font-mono text-[8.5px] tracking-[0.12em] text-gold uppercase">
+                <p className="mb-2 flex items-center gap-2 font-mono text-[11px] tracking-[0.1em] text-gold uppercase">
                   <MapPin className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
                   Alamat
                 </p>
-                <p className="text-[12.5px] leading-relaxed text-muted">{selected.address}</p>
+                <p className="text-[13.5px] leading-relaxed text-white/90">{selected.address}</p>
                 {selected.addressNote ? (
-                  <p className="mt-2 text-[11px] leading-relaxed text-gold/60 italic">{selected.addressNote}</p>
+                  <p className="mt-2 text-[12px] leading-relaxed text-gold-light/90 italic">{selected.addressNote}</p>
                 ) : null}
               </div>
               <div>
-                <p className="mb-2 flex items-center gap-2 font-mono text-[8.5px] tracking-[0.12em] text-gold uppercase">
+                <p className="mb-2 flex items-center gap-2 font-mono text-[11px] tracking-[0.1em] text-gold uppercase">
                   <Clock className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
                   Jam Operasional
                 </p>
-                <HoursList hours={selected.hours} className="text-[12.5px] leading-relaxed text-muted" />
+                <HoursList hours={selected.hours} className="text-[13px] leading-relaxed text-white/90" />
                 <a
                   href={whatsappUrl(selected)}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-3 flex items-center gap-2 text-[12.5px] text-muted transition hover:text-gold-light"
+                  className="mt-3 flex items-center gap-2 text-[13px] text-gold-light transition hover:text-gold"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 text-gold/60" strokeWidth={1.6} aria-hidden="true" />
+                  <MessageCircle className="h-3.5 w-3.5 text-gold" strokeWidth={1.6} aria-hidden="true" />
                   WhatsApp {selected.whatsapp}
                 </a>
               </div>
             </div>
-            <p className="mt-6 border-t border-white/[0.07] pt-4 text-[10px] leading-relaxed text-muted/40">
+            <p className="mt-6 border-t border-white/[0.08] pt-4 text-[12px] leading-relaxed text-muted">
               Tombol di bawah membuka lokasi cabang langsung di Google Maps atau memulai percakapan
               WhatsApp dengan cabang terkait.
             </p>

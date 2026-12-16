@@ -48,8 +48,8 @@ export default function AboutPreview() {
             <div className="mt-4 flex items-center gap-3 border-t border-white/10 pt-3">
               <span className="h-8 w-8 rounded-full bg-gold/15 ring-1 ring-gold/30" aria-hidden="true" />
               <div>
-                <p className="text-[10px] font-medium text-white/90">Ardhana Wijaya</p>
-                <p className="font-mono text-[7.5px] tracking-[0.12em] text-muted/55 uppercase">Founder Emaspedia</p>
+                <p className="text-[12px] font-medium text-white">Ardhana Wijaya</p>
+                <p className="font-mono text-[11px] tracking-[0.1em] text-muted uppercase">Founder Emaspedia</p>
               </div>
             </div>
           </div>
@@ -60,15 +60,15 @@ export default function AboutPreview() {
 
           <h2 className="mt-5 text-balance font-serif text-[2rem] leading-[1.08] tracking-[-0.035em] text-white sm:text-[2.6rem] lg:text-[2.9rem]">
             Bukan sekadar toko emas.
-            <span className="mt-1 block text-white/40 italic">Sebuah rumah untuk nilai Anda.</span>
+            <span className="mt-1 block text-white/80 italic">Sebuah rumah untuk nilai Anda.</span>
           </h2>
 
-          <p className="mt-6 text-[14px] leading-[1.8] text-muted sm:text-[14.5px]">
+          <p className="mt-6 text-[14.5px] leading-[1.8] text-white/90 sm:text-[15px]">
             Berdiri sejak 2020, Emaspedia lahir dari keyakinan sederhana: emas seharusnya dapat dimiliki
             dengan tenang. Kami memadukan pengetahuan pasar, uji kadar XRF, dan layanan yang personal —
             agar setiap keputusan Anda terasa yakin.
           </p>
-          <p className="mt-4 text-[14px] leading-[1.8] text-muted/70 sm:text-[14.5px]">
+          <p className="mt-4 text-[14.5px] leading-[1.8] text-muted sm:text-[15px]">
             Dari emas batangan untuk investasi hingga perhiasan untuk momen istimewa, setiap koleksi
             dipilih dengan cermat dan disertai panduan yang jujur.
           </p>
@@ -77,10 +77,10 @@ export default function AboutPreview() {
             {values.map((value) => {
               const Icon = value.icon
               return (
-                <div key={value.title} className="border-l border-gold/20 pl-4">
-                  <Icon className="h-4 w-4 text-gold" strokeWidth={1.6} aria-hidden="true" />
-                  <p className="mt-3 font-serif text-[1.1rem] leading-snug text-white">{value.title}</p>
-                  <p className="mt-1 text-[10px] leading-relaxed text-muted/55">{value.description}</p>
+                <div key={value.title} className="border-l border-gold/25 pl-4">
+                  <Icon className="h-4.5 w-4.5 text-gold" strokeWidth={1.6} aria-hidden="true" />
+                  <p className="mt-3 font-serif text-[1.15rem] leading-snug text-white">{value.title}</p>
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">{value.description}</p>
                 </div>
               )
             })}
@@ -92,7 +92,7 @@ export default function AboutPreview() {
             </Button>
             <Link
               to="/lokasi-cabang"
-              className="group inline-flex items-center gap-1.5 font-mono text-[9.5px] tracking-[0.1em] text-muted/60 uppercase transition hover:text-gold-light"
+              className="group inline-flex items-center gap-1.5 font-mono text-[11.5px] tracking-[0.08em] text-muted uppercase transition hover:text-gold-light"
             >
               Kunjungi Cabang
               <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />

@@ -14,13 +14,13 @@ export default function PageHero({ eyebrow, title, description, current, childre
         <Reveal className="flex flex-col items-center text-center">
           <nav
             aria-label="Breadcrumb"
-            className="mb-8 flex items-center gap-2.5 font-mono text-[9px] tracking-[0.16em] text-muted/40 uppercase"
+            className="mb-8 flex items-center gap-2.5 font-mono text-[11.5px] tracking-[0.12em] text-muted uppercase"
           >
             <Link to="/" className="transition-colors hover:text-gold-light">
               Beranda
             </Link>
-            <span className="h-0.5 w-0.5 rounded-full bg-gold/50" aria-hidden="true" />
-            <span className="text-muted/70">{current}</span>
+            <span className="h-1 w-1 rounded-full bg-gold/70" aria-hidden="true" />
+            <span className="text-white/90">{current}</span>
           </nav>
 
           {eyebrow ? <p className="kicker">{eyebrow}</p> : null}
@@ -30,7 +30,7 @@ export default function PageHero({ eyebrow, title, description, current, childre
           </h1>
 
           {description ? (
-            <p className="mt-6 max-w-[48ch] text-[14.5px] leading-[1.8] text-muted/80">{description}</p>
+            <p className="mt-6 max-w-[50ch] text-[15px] leading-[1.8] text-muted">{description}</p>
           ) : null}
 
           {children ? (

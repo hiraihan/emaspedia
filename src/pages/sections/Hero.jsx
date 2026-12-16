@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, BadgeCheck, Calculator, Clock, Gem, MapPin, ScanLine, ShieldCheck, TrendingUp } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import storefront from '../../assets/storefront.webp'
-import { gold, priceForWeight } from '../../data/gold'
+import { useSiteData } from '../../context/SiteDataContext'
 import { formatPercent, rupiah } from '../../utils/format'
 import Button from '../../components/ui/Button'
 
@@ -12,8 +12,23 @@ const stats = [
   { icon: ShieldCheck, value: '99,99%', label: 'Kemurnian emas' },
 ]
 
+function splitHeadline(text) {
+  const raw = String(text ?? '').trim()
+  const nlIndex = raw.indexOf('\n')
+  if (nlIndex > 0) {
+    return [raw.slice(0, nlIndex).trim(), raw.slice(nlIndex + 1).trim()]
+  }
+  const commaIndex = raw.indexOf(',')
+  if (commaIndex > 0 && commaIndex < raw.length - 1) {
+    return [raw.slice(0, commaIndex + 1).trim(), raw.slice(commaIndex + 1).trim()]
+  }
+  return [raw, '']
+}
+
 export default function Hero() {
+  const { hero, brand, gold, priceForWeight, branches, trackMenuClick } = useSiteData()
   const reduceMotion = useReducedMotion()
+  const [headlinePrimary, headlineAccent] = splitHeadline(hero.headline)
 
   const container = {
     hidden: {},
@@ -53,14 +68,16 @@ export default function Hero() {
           className="max-w-3xl"
         >
           <motion.p variants={item} className="kicker">
-            Buyback Emas &amp; Logam Mulia
+            {brand.tagline}
           </motion.p>
           <motion.h1
             variants={item}
             className="mt-5 text-balance font-serif text-[clamp(1.95rem,3.9vw,3.5rem)] leading-[1.06] tracking-[-0.04em] text-white"
           >
-            Kemilau yang abadi,
-            <span className="gold-text mt-1 block italic">nilai yang bertumbuh.</span>
+            {headlinePrimary}
+            {headlineAccent ? (
+              <span className="gold-text mt-1 block italic">{headlineAccent}</span>
+            ) : null}
           </motion.h1>
         </motion.div>
 
@@ -90,19 +107,23 @@ export default function Hero() {
           <div>
             <motion.p
               variants={item}
-              className="max-w-[44ch] text-[14px] leading-[1.85] text-white/70 sm:text-[14.5px]"
+              className="max-w-[46ch] text-[14.5px] leading-[1.85] text-white/90 sm:text-[15px]"
             >
-              Buyback emas &amp; logam mulia, jual emas terpercaya. Sejak 2020, Emaspedia melayani
-              Seturan, Godean, Magelang, dan Klaten dengan uji kadar XRF, harga transparan, serta standar
-              kemurnian 99,99%.
+              {hero.subheadline}
             </motion.p>
 
             <motion.div
               variants={item}
               className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center"
             >
-              <Button to="/harga-emas" size="lg" iconRight={ArrowRight} className="w-full sm:w-auto">
-                Lihat Harga Emas
+              <Button
+                to="/harga-emas"
+                size="lg"
+                iconRight={ArrowRight}
+                className="w-full sm:w-auto"
+                onClick={() => trackMenuClick('menu-harga', hero.primaryCtaLabel)}
+              >
+                {hero.primaryCtaLabel}
               </Button>
               <Button
                 to="/kalkulator"
@@ -110,8 +131,9 @@ export default function Hero() {
                 variant="ghost"
                 icon={Calculator}
                 className="w-full sm:w-auto"
+                onClick={() => trackMenuClick('menu-kalkulator', hero.secondaryCtaLabel)}
               >
-                Hitung Emas
+                {hero.secondaryCtaLabel}
               </Button>
             </motion.div>
 
@@ -133,7 +155,7 @@ export default function Hero() {
                       <p className="font-sans text-[16px] leading-none font-semibold text-white sm:text-[17px]">
                         {stat.value}
                       </p>
-                      <p className="mt-1.5 font-mono text-[8.5px] leading-[1.5] tracking-[0.08em] text-muted/60 uppercase sm:text-[9px]">
+                      <p className="mt-1.5 font-mono text-[11px] leading-[1.4] tracking-[0.06em] text-muted uppercase">
                         {stat.label}
                       </p>
                     </div>
@@ -144,7 +166,7 @@ export default function Hero() {
 
             <motion.div
               variants={item}
-              className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[8.5px] tracking-[0.1em] text-white/45 uppercase sm:text-[9px]"
+              className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] tracking-[0.08em] text-white/80 uppercase"
             >
               <span className="inline-flex items-center gap-1.5">
                 <BadgeCheck className="h-3 w-3 text-gold/70" strokeWidth={1.6} aria-hidden="true" />
@@ -152,7 +174,7 @@ export default function Hero() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-3 w-3 text-gold/70" strokeWidth={1.6} aria-hidden="true" />
-                4 cabang resmi
+                {branches.length} cabang resmi
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="h-3 w-3 text-gold/70" strokeWidth={1.6} aria-hidden="true" />
@@ -164,25 +186,25 @@ export default function Hero() {
           <motion.div variants={item} className="hidden justify-self-end lg:block">
             <div className="glass flex items-center gap-6 rounded-xl px-5 py-4">
               <div>
-                <p className="font-mono text-[8px] tracking-[0.14em] text-muted/55 uppercase">
+                <p className="font-mono text-[11px] tracking-[0.1em] text-muted uppercase">
                   Harga 1 gram · 24K
                 </p>
                 <p className="nums mt-1.5 font-serif text-[1.6rem] leading-none text-white">
                   {rupiah(priceForWeight(1))}
                 </p>
               </div>
-              <span className="h-10 w-px bg-white/10" aria-hidden="true" />
+              <span className="h-10 w-px bg-white/15" aria-hidden="true" />
               <div className="flex flex-col items-start gap-1.5">
-                <span className="inline-flex items-center gap-1 font-mono text-[9px] text-gold-light">
-                  <TrendingUp className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 font-mono text-[11.5px] text-gold-light">
+                  <TrendingUp className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                   {formatPercent(gold.dayChangePct)}
                 </span>
                 <Link
                   to="/harga-emas"
-                  className="group inline-flex items-center gap-1 font-mono text-[8px] tracking-[0.06em] text-white/45 uppercase transition hover:text-gold-light"
+                  className="group inline-flex items-center gap-1 font-mono text-[11px] tracking-[0.06em] text-white/80 uppercase transition hover:text-gold-light"
                 >
                   Hari ini
-                  <ArrowRight className="h-2.5 w-2.5 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                  <ArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" aria-hidden="true" />
                 </Link>
               </div>
             </div>

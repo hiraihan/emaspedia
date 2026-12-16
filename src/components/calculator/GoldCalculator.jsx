@@ -11,15 +11,11 @@ import {
   Sparkles,
 } from 'lucide-react'
 import {
-  bullionBars,
-  findVariant,
-  jewelryKarats,
   metalTypeLabel,
   metalTypes,
   purityLabel,
-  variantsFor,
 } from '../../data/metals'
-import { contactInfo } from '../../data/site'
+import { useSiteData } from '../../context/SiteDataContext'
 import { formatGram, formatNumber, rupiah } from '../../utils/format'
 import Button from '../ui/Button'
 
@@ -38,12 +34,13 @@ function parseAmount(raw) {
 }
 
 export default function GoldCalculator({ className = '' }) {
+  const { bullionBars, jewelryKarats, variantsFor, findVariant, contactInfo } = useSiteData()
   const uid = useId().replace(/:/g, '')
   const [metalType, setMetalType] = useState('bullion')
-  const [variantId, setVariantId] = useState(bullionBars[0].id)
+  const [variantId, setVariantId] = useState(bullionBars[0]?.id ?? 'lm-antam-2026')
   const [weight, setWeight] = useState('1')
   const [manualPrice, setManualPrice] = useState(false)
-  const [manualPriceValue, setManualPriceValue] = useState(String(bullionBars[0].pricePerGram))
+  const [manualPriceValue, setManualPriceValue] = useState(String(bullionBars[0]?.pricePerGram ?? 1372000))
   const [result, setResult] = useState(null)
   const [errors, setErrors] = useState({})
 
@@ -120,11 +117,11 @@ export default function GoldCalculator({ className = '' }) {
               <Calculator className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
             </span>
             <div>
-              <p className="font-mono text-[8px] tracking-[0.14em] text-gold uppercase">Simulasi Nilai</p>
+              <p className="font-mono text-[11px] tracking-[0.12em] text-gold uppercase">Simulasi Nilai</p>
               <h3 className="mt-1.5 font-serif text-[1.55rem] leading-none text-white">Kalkulator Emas</h3>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 font-mono text-[8px] tracking-[0.1em] text-muted/55 uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.06em] text-muted uppercase">
             <Sparkles className="h-3 w-3 text-gold/70" aria-hidden="true" />
             Logam mulia & perhiasan
           </span>
@@ -134,7 +131,7 @@ export default function GoldCalculator({ className = '' }) {
       <div className="relative grid gap-8 p-6 sm:p-7 xl:grid-cols-[1.05fr_0.95fr] xl:gap-7">
         <form onSubmit={handleCalculate} noValidate className="flex flex-col">
           <div>
-            <p className="mb-2.5 font-mono text-[8.5px] tracking-[0.12em] text-muted/60 uppercase">Jenis emas</p>
+            <p className="mb-2.5 font-mono text-[11px] tracking-[0.1em] text-muted uppercase">Jenis emas</p>
             <div className="grid grid-cols-2 gap-1.5">
               {metalTypes.map((type) => {
                 const active = type.id === metalType
@@ -145,22 +142,22 @@ export default function GoldCalculator({ className = '' }) {
                     type="button"
                     onClick={() => selectType(type.id)}
                     aria-pressed={active}
-                    className={`flex items-center gap-2.5 rounded-lg border px-2.5 py-2.5 text-left transition ${
+                    className={`flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left transition ${
                       active
                         ? 'border-gold/60 bg-gold/[0.08] text-white'
-                        : 'border-white/[0.08] bg-white/[0.02] text-muted hover:border-gold/30'
+                        : 'border-white/[0.1] bg-white/[0.025] text-muted hover:border-gold/30'
                     }`}
                   >
                     <Icon
-                      className={`h-4 w-4 shrink-0 ${active ? 'text-gold' : 'text-muted/50'}`}
+                      className={`h-4 w-4 shrink-0 ${active ? 'text-gold' : 'text-muted'}`}
                       strokeWidth={1.6}
                       aria-hidden="true"
                     />
                     <span className="min-w-0">
-                      <span className="block truncate text-[12px] font-semibold">{type.label}</span>
+                      <span className="block truncate text-[13px] font-semibold">{type.label}</span>
                       <span
-                        className={`mt-0.5 block truncate font-mono text-[7.5px] ${
-                          active ? 'text-gold-light/80' : 'text-muted/40'
+                        className={`mt-0.5 block truncate font-mono text-[11px] ${
+                          active ? 'text-gold-light' : 'text-muted/85'
                         }`}
                       >
                         {type.description}
@@ -173,7 +170,7 @@ export default function GoldCalculator({ className = '' }) {
           </div>
 
           <div className="mt-6">
-            <p className="mb-2.5 font-mono text-[8.5px] tracking-[0.12em] text-muted/60 uppercase">
+            <p className="mb-2.5 font-mono text-[11px] tracking-[0.1em] text-muted uppercase">
               {metalType === 'bullion' ? 'Merek / seri logam mulia' : 'Kadar perhiasan'}
             </p>
 
@@ -187,23 +184,23 @@ export default function GoldCalculator({ className = '' }) {
                       type="button"
                       onClick={() => setVariantId(bar.id)}
                       aria-pressed={active}
-                      className={`rounded-lg border px-2.5 py-2 text-left transition ${
+                      className={`rounded-lg border px-3 py-2.5 text-left transition ${
                         active
                           ? 'border-gold/60 bg-gold/[0.08] text-white'
-                          : 'border-white/[0.08] bg-white/[0.02] text-muted hover:border-gold/30'
+                          : 'border-white/[0.1] bg-white/[0.025] text-white/90 hover:border-gold/35'
                       }`}
                     >
-                      <span className="block truncate text-[11px] font-medium">{bar.label}</span>
+                      <span className="block truncate text-[12.5px] font-medium">{bar.label}</span>
                       <span
-                        className={`mt-0.5 block truncate font-mono text-[7.5px] ${
-                          active ? 'text-gold-light/80' : 'text-muted/40'
+                        className={`mt-0.5 block truncate font-mono text-[11px] ${
+                          active ? 'text-gold-light' : 'text-muted'
                         }`}
                       >
                         {bar.detail}
                       </span>
                       <span
-                        className={`mt-1 block font-mono text-[9px] ${
-                          active ? 'text-gold-light' : 'text-muted/60'
+                        className={`mt-1 block font-mono text-[11.5px] ${
+                          active ? 'text-gold-light' : 'text-white/85'
                         }`}
                       >
                         {rupiah(bar.pricePerGram)}
@@ -222,16 +219,16 @@ export default function GoldCalculator({ className = '' }) {
                       type="button"
                       onClick={() => setVariantId(item.id)}
                       aria-pressed={active}
-                      className={`rounded-lg border px-1 py-2 text-center transition ${
+                      className={`rounded-lg border px-1.5 py-2.5 text-center transition ${
                         active
                           ? 'border-gold/60 bg-gold/[0.08] text-white'
-                          : 'border-white/[0.08] bg-white/[0.02] text-muted hover:border-gold/30'
+                          : 'border-white/[0.1] bg-white/[0.025] text-white/90 hover:border-gold/35'
                       }`}
                     >
-                      <span className="block font-sans text-[12px] font-semibold">{item.label}</span>
+                      <span className="block font-sans text-[13px] font-semibold">{item.label}</span>
                       <span
-                        className={`mt-0.5 block font-mono text-[7px] ${
-                          active ? 'text-gold-light' : 'text-muted/45'
+                        className={`mt-0.5 block font-mono text-[11px] ${
+                          active ? 'text-gold-light' : 'text-muted'
                         }`}
                       >
                         {formatNumber(item.purity * 100, 1)}%
@@ -245,10 +242,10 @@ export default function GoldCalculator({ className = '' }) {
 
           <div className="mt-6">
             <div className="mb-2.5 flex items-center justify-between">
-              <label htmlFor={`weight-${uid}`} className="font-mono text-[8.5px] tracking-[0.12em] text-muted/60 uppercase">
+              <label htmlFor={`weight-${uid}`} className="font-mono text-[11px] tracking-[0.1em] text-muted uppercase">
                 Berat emas
               </label>
-              <span className="font-mono text-[8.5px] text-muted/35">gram</span>
+              <span className="font-mono text-[11px] text-muted">gram</span>
             </div>
 
             <div className="relative">
@@ -266,13 +263,13 @@ export default function GoldCalculator({ className = '' }) {
                 className={`input-lux pr-16 font-serif text-xl ${errors.weight ? 'border-danger/70' : ''}`}
                 placeholder="Contoh: 10,5"
               />
-              <span className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-[10px] tracking-[0.1em] text-muted/50 uppercase">
+              <span className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-[11.5px] tracking-[0.08em] text-muted uppercase">
                 gram
               </span>
             </div>
 
             {errors.weight ? (
-              <p id={`weight-error-${uid}`} className="mt-2 text-[10px] text-danger">
+              <p id={`weight-error-${uid}`} className="mt-2 text-[12px] text-danger">
                 {errors.weight}
               </p>
             ) : null}
@@ -283,10 +280,10 @@ export default function GoldCalculator({ className = '' }) {
                   key={option}
                   type="button"
                   onClick={() => setWeight(String(option))}
-                  className={`rounded-lg border px-2.5 py-1.5 text-[9.5px] transition ${
+                  className={`rounded-lg border px-2.5 py-1.5 text-[11.5px] transition ${
                     Number(numericWeight) === option
                       ? 'border-gold/60 bg-gold/[0.1] text-gold-light'
-                      : 'border-white/[0.08] text-muted/55 hover:border-gold/30 hover:text-gold-light'
+                      : 'border-white/[0.1] text-muted hover:border-gold/30 hover:text-gold-light'
                   }`}
                 >
                   {formatGram(option)}
@@ -305,7 +302,7 @@ export default function GoldCalculator({ className = '' }) {
               className="range-gold mt-4"
               style={{ '--range-progress': `${sliderProgress}%` }}
             />
-            <div className="mt-2 flex justify-between text-[8px] tracking-wide text-muted/35">
+            <div className="mt-2 flex justify-between text-[11px] tracking-wide text-muted">
               <span>0,5 gr</span>
               <span>100 gr</span>
             </div>
@@ -313,7 +310,7 @@ export default function GoldCalculator({ className = '' }) {
 
           <div className="mt-6">
             <div className="mb-2.5 flex items-center justify-between gap-3">
-              <label htmlFor={`price-${uid}`} className="font-mono text-[8.5px] tracking-[0.12em] text-muted/60 uppercase">
+              <label htmlFor={`price-${uid}`} className="font-mono text-[11px] tracking-[0.1em] text-muted uppercase">
                 Harga acuan per gram
               </label>
               <button
@@ -322,7 +319,7 @@ export default function GoldCalculator({ className = '' }) {
                   setManualPrice((current) => !current)
                   setManualPriceValue(String(pricePerGram || variant.pricePerGram))
                 }}
-                className="font-mono text-[8.5px] text-gold/70 underline-offset-2 transition hover:text-gold hover:underline"
+                className="font-mono text-[11px] text-gold-light underline-offset-2 transition hover:text-gold hover:underline"
               >
                 {manualPrice ? 'Pakai harga acuan' : 'Ubah manual'}
               </button>
@@ -331,7 +328,7 @@ export default function GoldCalculator({ className = '' }) {
             {manualPrice ? (
               <>
                 <div className="relative">
-                  <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[11px] text-muted/50">
+                  <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[12px] text-muted">
                     Rp
                   </span>
                   <input
@@ -351,24 +348,24 @@ export default function GoldCalculator({ className = '' }) {
                 </div>
 
                 {errors.price ? (
-                  <p id={`price-error-${uid}`} className="mt-2 text-[10px] text-danger">
+                  <p id={`price-error-${uid}`} className="mt-2 text-[12px] text-danger">
                     {errors.price}
                   </p>
                 ) : (
-                  <p id={`price-hint-${uid}`} className="mt-2 font-mono text-[8.5px] text-muted/35">
+                  <p id={`price-hint-${uid}`} className="mt-2 font-mono text-[11px] text-muted">
                     Acuan {variant.label} hari ini {rupiah(variant.pricePerGram)} per gram.
                   </p>
                 )}
               </>
             ) : (
-              <div className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3.5 py-2.5">
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.1] bg-white/[0.025] px-3.5 py-2.5">
                 <div className="min-w-0">
-                  <p className="truncate font-serif text-[15px] text-white">{rupiah(variant.pricePerGram)}</p>
-                  <p className="mt-0.5 truncate font-mono text-[8px] text-muted/45">
+                  <p className="truncate font-serif text-[15.5px] text-white">{rupiah(variant.pricePerGram)}</p>
+                  <p className="mt-0.5 truncate font-mono text-[11px] text-muted">
                     {variant.label} · {purityLabel(variant.purity)} · buyback
                   </p>
                 </div>
-                <span className="shrink-0 rounded-full border border-gold/25 bg-gold/[0.06] px-2 py-1 font-mono text-[7.5px] tracking-[0.08em] text-gold-light/90 uppercase">
+                <span className="shrink-0 rounded-full border border-gold/30 bg-gold/[0.08] px-2.5 py-1 font-mono text-[11px] tracking-[0.06em] text-gold-light uppercase">
                   Acuan
                 </span>
               </div>
@@ -394,8 +391,8 @@ export default function GoldCalculator({ className = '' }) {
         <div className="relative flex min-h-[280px] flex-col overflow-hidden rounded-xl border border-gold/15 bg-[radial-gradient(120%_120%_at_100%_0%,rgba(212,175,55,0.1),transparent_55%),linear-gradient(160deg,#121212,#0d0d0d)] p-5 sm:p-6 xl:self-start">
           <div className="gold-bg absolute inset-x-0 top-0 h-px opacity-40" aria-hidden="true" />
           <div className="flex items-center justify-between">
-            <p className="font-mono text-[8px] tracking-[0.12em] text-muted/50 uppercase">Hasil perhitungan</p>
-            <ShieldCheck className="h-4 w-4 text-gold/60" strokeWidth={1.6} aria-hidden="true" />
+            <p className="font-mono text-[11px] tracking-[0.1em] text-muted uppercase">Hasil perhitungan</p>
+            <ShieldCheck className="h-4 w-4 text-gold/80" strokeWidth={1.6} aria-hidden="true" />
           </div>
 
           <AnimatePresence mode="wait">
@@ -407,15 +404,15 @@ export default function GoldCalculator({ className = '' }) {
                 exit={{ opacity: 0 }}
                 className="flex flex-1 flex-col items-center justify-center py-8 text-center"
               >
-                <span className="relative grid h-14 w-14 place-items-center rounded-full border border-gold/20 bg-gold/[0.05] text-gold/70">
+                <span className="relative grid h-14 w-14 place-items-center rounded-full border border-gold/25 bg-gold/[0.06] text-gold">
                   <span className="absolute inset-0 animate-ping rounded-full border border-gold/15 [animation-duration:3s]" />
                   <Coins className="h-6 w-6" strokeWidth={1.3} aria-hidden="true" />
                 </span>
-                <p className="mt-5 font-serif text-[1.25rem] text-white">Nilai emas Anda</p>
-                <p className="mt-2 max-w-[230px] text-[11px] leading-relaxed text-muted/55">
+                <p className="mt-5 font-serif text-[1.3rem] text-white">Nilai emas Anda</p>
+                <p className="mt-2 max-w-[250px] text-[13px] leading-relaxed text-muted">
                   Pilih logam mulia atau perhiasan, isi berat, lalu tekan hitung untuk melihat estimasi.
                 </p>
-                <p className="nums mt-5 font-serif text-[1.8rem] text-white/15">Rp —</p>
+                <p className="nums mt-5 font-serif text-[1.8rem] text-white/30">Rp —</p>
               </motion.div>
             ) : (
               <motion.div
@@ -426,44 +423,44 @@ export default function GoldCalculator({ className = '' }) {
                 transition={{ duration: 0.35 }}
                 className="flex flex-1 flex-col pt-7"
               >
-                <p className="font-mono text-[8.5px] tracking-[0.12em] text-muted/55 uppercase">Estimasi nilai emas</p>
+                <p className="font-mono text-[11px] tracking-[0.1em] text-muted uppercase">Estimasi nilai emas</p>
                 <p className="gold-text nums mt-2 whitespace-nowrap font-serif text-[2rem] leading-none sm:text-[2.8rem]">
                   {rupiah(result.value)}
                 </p>
-                <p className="mt-2.5 text-[10px] leading-relaxed text-muted/60">
+                <p className="mt-2.5 text-[12px] leading-relaxed text-muted">
                   {formatGram(result.weight)} · {result.typeLabel} · {result.variantLabel}
                 </p>
 
                 <div
-                  className={`mt-5 space-y-2.5 border-t border-white/[0.07] pt-4 text-[11px] transition-opacity ${
-                    isStale ? 'opacity-50' : ''
+                  className={`mt-5 space-y-2.5 border-t border-white/[0.08] pt-4 text-[13px] transition-opacity ${
+                    isStale ? 'opacity-60' : ''
                   }`}
                 >
                   <div className="flex justify-between gap-4">
-                    <span className="text-muted/60">Jenis</span>
-                    <span className="text-white/90">{result.typeLabel}</span>
+                    <span className="text-muted">Jenis</span>
+                    <span className="text-white">{result.typeLabel}</span>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <span className="text-muted/60">{result.type === 'bullion' ? 'Merek / seri' : 'Kadar'}</span>
-                    <span className="text-white/90">{result.variantLabel}</span>
+                    <span className="text-muted">{result.type === 'bullion' ? 'Merek / seri' : 'Kadar'}</span>
+                    <span className="text-white">{result.variantLabel}</span>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <span className="text-muted/60">Kadar logam</span>
-                    <span className="text-white/90">{purityLabel(result.purity)}</span>
+                    <span className="text-muted">Kadar logam</span>
+                    <span className="text-white">{purityLabel(result.purity)}</span>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <span className="text-muted/60">Berat</span>
-                    <span className="text-white/90">{formatGram(result.weight)}</span>
+                    <span className="text-muted">Berat</span>
+                    <span className="text-white">{formatGram(result.weight)}</span>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <span className="text-muted/60">Harga acuan</span>
-                    <span className="text-white/90">{rupiah(result.pricePerGram)}</span>
+                    <span className="text-muted">Harga acuan</span>
+                    <span className="text-white">{rupiah(result.pricePerGram)}</span>
                   </div>
                 </div>
 
                 {isStale ? (
-                  <p className="mt-3 flex items-center gap-1.5 rounded-lg border border-gold/15 bg-gold/[0.05] px-3 py-2 text-[9px] text-gold-light/80">
-                    <Check className="h-3 w-3" aria-hidden="true" />
+                  <p className="mt-3 flex items-center gap-1.5 rounded-lg border border-gold/25 bg-gold/[0.06] px-3 py-2 text-[11.5px] text-gold-light">
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     Input berubah — hitung ulang untuk memperbarui.
                   </p>
                 ) : null}
@@ -472,15 +469,15 @@ export default function GoldCalculator({ className = '' }) {
                   href={waLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center justify-center gap-2 rounded-full border border-gold/30 bg-gold/[0.08] px-4 py-2.5 text-[11px] font-medium text-gold-light transition hover:border-gold/60 hover:bg-gold/[0.12]"
+                  className="mt-4 inline-flex items-center justify-center gap-2 rounded-full border border-gold/35 bg-gold/[0.09] px-4 py-2.5 text-[13px] font-medium text-gold-light transition hover:border-gold/60 hover:bg-gold/[0.14]"
                 >
-                  <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                   Konsultasi via WhatsApp
                 </a>
 
                 <div className="mt-auto flex items-start gap-2 pt-4">
-                  <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold/50" strokeWidth={1.6} aria-hidden="true" />
-                  <p className="text-[9px] leading-relaxed text-muted/40">
+                  <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold/75" strokeWidth={1.6} aria-hidden="true" />
+                  <p className="text-[11.5px] leading-relaxed text-muted">
                     Estimasi bukan penawaran final. Harga transaksi dikonfirmasi oleh advisor Emaspedia.
                   </p>
                 </div>

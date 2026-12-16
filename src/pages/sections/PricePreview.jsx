@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowRight, Check, TrendingUp } from 'lucide-react'
-import { gold, goldSeries } from '../../data/gold'
+import { useSiteData } from '../../context/SiteDataContext'
 import { formatPercent, rupiah } from '../../utils/format'
 import Button from '../../components/ui/Button'
 import Reveal from '../../components/ui/Reveal'
@@ -8,15 +8,21 @@ import SectionHeading from '../../components/ui/SectionHeading'
 import LazyGoldPriceChart from '../../components/gold/LazyGoldPriceChart'
 
 const highlights = [
-  'Harga beli dan buyback yang transparan',
+  'Harga beli dan buyback yang transparan untuk semua kadar',
   'Riwayat pergerakan harga hingga satu tahun',
-  'Pembaruan acuan harga setiap hari kerja',
+  'Pembaruan acuan harga langsung dari dashboard Emaspedia',
 ]
 
 export default function PricePreview() {
+  const { gold, goldPrices, goldSeries } = useSiteData()
   const [rangeKey, setRangeKey] = useState('1M')
   const series = goldSeries.find((item) => item.id === rangeKey) ?? goldSeries[2]
   const positive = series.change >= 0
+
+  const featuredKarats = ['lm-antam-2026', 'k24', 'k22', 'k18']
+    .map((id) => goldPrices.find((p) => p.id === id))
+    .filter(Boolean)
+  const previewRows = featuredKarats.length > 0 ? featuredKarats : goldPrices.slice(0, 4)
 
   return (
     <section className="relative overflow-hidden border-y border-white/[0.06] bg-deep py-20 md:py-32">
@@ -26,18 +32,18 @@ export default function PricePreview() {
         aria-hidden="true"
       />
 
-      <div className="container-lux relative grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <div className="container-lux relative grid items-center gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16">
         <Reveal>
           <SectionHeading
             eyebrow="Harga Emas Hari Ini"
             title="Harga yang jujur, diperbarui setiap hari."
-            description="Kami menampilkan harga beli dan buyback berdampingan, sehingga Anda dapat melihat nilai emas Anda dengan jelas — tanpa kejutan."
+            description="Kami menampilkan harga beli dan buyback per gram untuk logam mulia dan perhiasan berdampingan, tanpa kejutan."
           />
 
           <ul className="mt-7 space-y-3">
             {highlights.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-[12.5px] text-muted/80">
-                <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full border border-gold/30 bg-gold/[0.07] text-gold">
+              <li key={item} className="flex items-start gap-3 text-[13.5px] text-muted">
+                <span className="mt-0.5 grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full border border-gold/35 bg-gold/[0.08] text-gold">
                   <Check className="h-2.5 w-2.5" strokeWidth={2.5} aria-hidden="true" />
                 </span>
                 {item}
@@ -45,11 +51,26 @@ export default function PricePreview() {
             ))}
           </ul>
 
+          <div className="mt-7 grid grid-cols-2 gap-2.5">
+            {previewRows.map((row) => (
+              <div
+                key={row.id}
+                className="rounded-xl border border-white/[0.08] bg-white/[0.025] px-3.5 py-3"
+              >
+                <p className="font-mono text-[11px] font-medium text-gold-light">{row.karat}</p>
+                <p className="nums mt-1 text-[13px] font-medium text-white">{rupiah(row.sellPrice)}</p>
+                <p className="nums mt-0.5 font-mono text-[11px] text-muted">
+                  Buyback {rupiah(row.buybackPrice)}
+                </p>
+              </div>
+            ))}
+          </div>
+
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button to="/harga-emas" iconRight={ArrowRight}>
-              Lihat Harga Lengkap
+              Lihat Semua Kadar
             </Button>
-            <span className="text-[9.5px] tracking-[0.12em] text-muted/40 uppercase">
+            <span className="text-[11.5px] tracking-[0.06em] text-muted/85 uppercase">
               Pembaruan {gold.updatedAt}
             </span>
           </div>
@@ -61,26 +82,26 @@ export default function PricePreview() {
 
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <p className="font-mono text-[8.5px] tracking-[0.14em] text-muted/45 uppercase">Emas 24K / gram</p>
+                <p className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">Emas 24K / gram</p>
                 <p className="nums mt-2 font-serif text-[2.4rem] leading-none text-white sm:text-[2.7rem]">
                   {rupiah(gold.sellPerGram)}
                 </p>
-                <p className="mt-1 flex items-center gap-1.5 text-[10px] text-gold-light/80">
-                  <TrendingUp className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
+                <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-gold-light">
+                  <TrendingUp className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                   {formatPercent(gold.dayChangePct)}
-                  <span className="text-muted/40">hari ini</span>
+                  <span className="text-muted/85">hari ini</span>
                 </p>
               </div>
 
-              <div className="no-scrollbar flex gap-1 overflow-x-auto rounded-full border border-white/10 p-1">
+              <div className="no-scrollbar flex gap-1 overflow-x-auto rounded-full border border-white/15 p-1">
                 {goldSeries.map((item) => (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => setRangeKey(item.id)}
                     aria-pressed={rangeKey === item.id}
-                    className={`shrink-0 rounded-full px-2.5 py-1.5 text-[9px] font-medium tracking-[0.04em] transition ${
-                      rangeKey === item.id ? 'bg-gold text-ink' : 'text-muted/60 hover:text-gold-light'
+                    className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-medium tracking-[0.04em] transition ${
+                      rangeKey === item.id ? 'bg-gold text-ink' : 'text-muted hover:text-gold-light'
                     }`}
                   >
                     {item.id}
@@ -91,17 +112,17 @@ export default function PricePreview() {
 
             <LazyGoldPriceChart data={series.data} height={248} className="mt-5" idSuffix="-preview" />
 
-            <div className="mt-4 grid grid-cols-3 gap-3 border-t border-white/[0.07] pt-4">
+            <div className="mt-4 grid grid-cols-3 gap-3 border-t border-white/[0.08] pt-4">
               {[
                 ['Tertinggi', series.high],
                 ['Terendah', series.low],
                 ['Perubahan', series.change],
               ].map(([label, value]) => (
                 <div key={label}>
-                  <p className="text-[8px] tracking-[0.16em] text-muted/40 uppercase">{label}</p>
+                  <p className="text-[11px] tracking-[0.12em] text-muted/85 uppercase">{label}</p>
                   <p
-                    className={`mt-1 text-[11px] font-medium ${
-                      label === 'Perubahan' ? (positive ? 'text-gold-light' : 'text-danger') : 'text-white/85'
+                    className={`mt-1 text-[13.5px] font-medium ${
+                      label === 'Perubahan' ? (positive ? 'text-gold-light' : 'text-danger') : 'text-white'
                     }`}
                   >
                     {label === 'Perubahan'
@@ -112,8 +133,8 @@ export default function PricePreview() {
               ))}
             </div>
 
-            <p className="mt-3 text-[8.5px] text-muted/30">
-              *Data simulasi untuk keperluan tampilan, bukan harga real-time.
+            <p className="mt-3 text-[11.5px] text-muted/80">
+              *Acuan harga resmi per gram dari dashboard Emaspedia.
             </p>
           </div>
         </Reveal>

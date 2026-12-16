@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { CheckCircle2, Loader2, Send } from 'lucide-react'
+import { useSiteData } from '../../context/SiteDataContext'
 import Button from '../ui/Button'
 
 const initialForm = { nama: '', email: '', subjek: '', pesan: '' }
@@ -14,31 +15,40 @@ function validate(values) {
 }
 
 export default function ContactForm() {
+  const { submitContact } = useSiteData()
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
+  const [submitError, setSubmitError] = useState('')
   const [status, setStatus] = useState('idle')
   const [firstName, setFirstName] = useState('')
-  const timerRef = useRef(null)
-
-  useEffect(() => () => clearTimeout(timerRef.current), [])
 
   const updateField = (field) => (event) => {
     setForm((current) => ({ ...current, [field]: event.target.value }))
     if (errors[field]) setErrors((current) => ({ ...current, [field]: undefined }))
+    if (submitError) setSubmitError('')
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
     const nextErrors = validate(form)
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
 
     setStatus('sending')
-    timerRef.current = setTimeout(() => {
+    setSubmitError('')
+    try {
+      await submitContact(form)
       setFirstName(form.nama.trim().split(' ')[0])
       setStatus('success')
       setForm(initialForm)
-    }, 1100)
+    } catch (err) {
+      setStatus('idle')
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Gagal mengirim pesan. Silakan hubungi tim kami melalui WhatsApp atau telepon.',
+      )
+    }
   }
 
   if (status === 'success') {
@@ -54,12 +64,12 @@ export default function ContactForm() {
           <CheckCircle2 className="h-7 w-7" strokeWidth={1.4} aria-hidden="true" />
         </span>
         <h3 className="mt-6 font-serif text-[1.9rem] leading-tight text-white">Terima kasih, {firstName}.</h3>
-        <p className="mt-3 max-w-sm text-[12.5px] leading-relaxed text-muted/70">
-          Formulir ini masih berupa simulasi tampilan. Pada pengembangan berikutnya, pesan Anda akan
-          diteruskan langsung kepada tim Emaspedia.
+        <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-muted">
+          Pesan Anda telah diteruskan ke dashboard tim Emaspedia. Advisor kami akan meninjau dan
+          merespons melalui email atau kontak yang Anda berikan.
         </p>
-        <p className="mt-4 font-mono text-[8.5px] tracking-[0.1em] text-gold-light/60 uppercase">
-          Respons nyata dapat melalui halaman kontak ini
+        <p className="mt-4 font-mono text-[11px] tracking-[0.08em] text-gold-light uppercase">
+          Terkirim ke sistem Emaspedia
         </p>
         <Button
           type="button"
@@ -79,13 +89,22 @@ export default function ContactForm() {
       <div className="gold-bg absolute inset-x-0 top-0 h-px opacity-50" aria-hidden="true" />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-mono text-[8.5px] font-medium tracking-[0.14em] text-gold uppercase">Formulir Kontak</p>
+          <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-gold uppercase">Formulir Kontak</p>
           <h2 className="mt-2.5 font-serif text-[1.75rem] leading-tight text-white sm:text-[2rem]">Ada yang bisa kami bantu?</h2>
         </div>
-        <span className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1.5 font-mono text-[8px] tracking-[0.12em] text-muted/50 uppercase">
-          Demo frontend
+        <span className="rounded-full border border-gold/25 bg-gold/[0.08] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.08em] text-gold-light uppercase">
+          Terhubung ke Tim
         </span>
       </div>
+
+      {submitError ? (
+        <div
+          role="alert"
+          className="mt-5 rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-[11.5px] text-danger"
+        >
+          {submitError}
+        </div>
+      ) : null}
 
       <div className="mt-7 grid gap-4 sm:grid-cols-2">
         <div>
@@ -104,7 +123,7 @@ export default function ContactForm() {
             className={`input-lux ${errors.nama ? 'border-danger/70' : ''}`}
           />
           {errors.nama ? (
-            <p id="error-nama" className="mt-1.5 text-[10px] text-danger">
+            <p id="error-nama" className="mt-1.5 text-[12px] text-danger">
               {errors.nama}
             </p>
           ) : null}
@@ -126,7 +145,7 @@ export default function ContactForm() {
             className={`input-lux ${errors.email ? 'border-danger/70' : ''}`}
           />
           {errors.email ? (
-            <p id="error-email" className="mt-1.5 text-[10px] text-danger">
+            <p id="error-email" className="mt-1.5 text-[12px] text-danger">
               {errors.email}
             </p>
           ) : null}
@@ -148,7 +167,7 @@ export default function ContactForm() {
           className={`input-lux ${errors.subjek ? 'border-danger/70' : ''}`}
         />
         {errors.subjek ? (
-          <p id="error-subjek" className="mt-1.5 text-[10px] text-danger">
+          <p id="error-subjek" className="mt-1.5 text-[12px] text-danger">
             {errors.subjek}
           </p>
         ) : null}
@@ -159,7 +178,7 @@ export default function ContactForm() {
           <label htmlFor="contact-pesan" className="label-lux">
             Pesan
           </label>
-          <span className="text-[9px] text-muted/30">{form.pesan.length}/500</span>
+          <span className="text-[11px] text-muted">{form.pesan.length}/500</span>
         </div>
         <textarea
           id="contact-pesan"
@@ -173,16 +192,15 @@ export default function ContactForm() {
           className={`input-lux resize-none ${errors.pesan ? 'border-danger/70' : ''}`}
         />
         {errors.pesan ? (
-          <p id="error-pesan" className="mt-1.5 text-[10px] text-danger">
+          <p id="error-pesan" className="mt-1.5 text-[12px] text-danger">
             {errors.pesan}
           </p>
         ) : null}
       </div>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-[260px] text-[9px] leading-relaxed text-muted/40">
-          Dengan mengirim pesan, Anda menyetujui penggunaan data untuk keperluan respons. Tidak ada data
-          yang dikirim pada versi demo ini.
+        <p className="max-w-[300px] text-[11.5px] leading-relaxed text-muted">
+          Dengan mengirim pesan, Anda menyetujui penggunaan data untuk keperluan respons oleh advisor Emaspedia.
         </p>
         <Button
           type="submit"

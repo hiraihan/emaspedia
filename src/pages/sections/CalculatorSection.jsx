@@ -50,13 +50,13 @@ export default function CalculatorSection() {
                 <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-gold/25 bg-gold/[0.06] text-gold">
                   <Check className="h-2.5 w-2.5" strokeWidth={2.5} aria-hidden="true" />
                 </span>
-                <p className="text-[11px] leading-relaxed text-muted/75">{point}</p>
+                <p className="text-[13px] leading-relaxed text-muted">{point}</p>
               </div>
             </Reveal>
           ))}
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[8.5px] tracking-[0.1em] text-muted/35 uppercase">
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] tracking-[0.08em] text-muted uppercase">
           <span className="flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5 text-gold/50" aria-hidden="true" />
             Perhitungan transparan

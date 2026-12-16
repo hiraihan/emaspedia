@@ -1,4 +1,4 @@
-import { socials } from '../../data/site'
+import { useSiteData } from '../../context/SiteDataContext'
 
 function BrandIcon({ name, className = '' }) {
   const common = { viewBox: '0 0 24 24', className, 'aria-hidden': 'true' }
@@ -29,6 +29,8 @@ function BrandIcon({ name, className = '' }) {
 }
 
 export default function SocialLinks({ className = '' }) {
+  const { socials } = useSiteData()
+
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
       {socials.map((social) => (

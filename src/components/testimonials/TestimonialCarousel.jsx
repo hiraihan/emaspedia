@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, BadgeCheck, Quote } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BadgeCheck, Quote, User } from 'lucide-react'
 import StarRating from '../ui/StarRating'
 
-export default function TestimonialCarousel({ items, className = '' }) {
+export default function TestimonialCarousel({ items = [], className = '' }) {
   const [[index, direction], setState] = useState([0, 0])
   const [paused, setPaused] = useState(false)
   const reduceMotion = useReducedMotion()
-  const active = items[index]
 
   const paginate = useCallback(
     (step) => {
+      if (items.length === 0) return
       setState(([current]) => [(current + step + items.length) % items.length, step])
     },
     [items.length],
@@ -27,6 +27,11 @@ export default function TestimonialCarousel({ items, className = '' }) {
     }, 8000)
     return () => clearInterval(timer)
   }, [paused, items.length])
+
+  if (!items || items.length === 0) return null
+
+  const safeIndex = index % items.length
+  const active = items[safeIndex]
 
   const variants = {
     enter: (step) => ({ opacity: 0, x: step > 0 ? 36 : -36 }),
@@ -55,25 +60,25 @@ export default function TestimonialCarousel({ items, className = '' }) {
             <div className="flex items-center gap-4">
               <div className="relative shrink-0">
                 <span className="absolute -inset-1 rounded-full border border-gold/25" aria-hidden="true" />
-                <img
-                  src={active.avatar}
-                  alt={`Foto ${active.name}`}
-                  className="h-16 w-16 rounded-full object-cover"
-                  loading="lazy"
-                />
+                <span
+                  className="grid h-16 w-16 place-items-center rounded-full bg-gold/[0.08] text-gold-light ring-1 ring-gold/25"
+                  aria-hidden="true"
+                >
+                  <User className="h-7 w-7" strokeWidth={1.5} />
+                </span>
               </div>
               <div>
-                <p className="font-serif text-[1.15rem] leading-none text-white">{active.name}</p>
-                <p className="mt-0.5 text-[11px] text-muted/70">
+                <p className="font-serif text-[1.2rem] leading-none text-white">{active.name}</p>
+                <p className="mt-1 text-[12.5px] text-muted">
                   {active.role} · {active.city}
                 </p>
                 <StarRating rating={active.rating} className="mt-2" />
               </div>
             </div>
 
-            <div className="mt-6 space-y-2 border-t border-white/[0.07] pt-5 text-[10.5px] text-muted/60">
+            <div className="mt-6 space-y-2 border-t border-white/[0.08] pt-5 text-[12px] text-muted">
               <p className="flex items-center gap-2">
-                <BadgeCheck className="h-3.5 w-3.5 text-gold/70" strokeWidth={1.7} aria-hidden="true" />
+                <BadgeCheck className="h-3.5 w-3.5 text-gold" strokeWidth={1.7} aria-hidden="true" />
                 Pelanggan terverifikasi
               </p>
               <p className="pl-[22px]">Cabang {active.branch}</p>
@@ -81,9 +86,9 @@ export default function TestimonialCarousel({ items, className = '' }) {
           </div>
 
           <div className="hidden lg:block">
-            <p className="font-mono text-[8.5px] tracking-[0.16em] text-muted/40 uppercase">Testimoni pilihan</p>
+            <p className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">Testimoni pilihan</p>
             <p className="mt-2 font-serif text-3xl text-white/10">
-              {String(index + 1).padStart(2, '0')}
+              {String(safeIndex + 1).padStart(2, '0')}
               <span className="text-base text-white/20"> / {String(items.length).padStart(2, '0')}</span>
             </p>
           </div>
@@ -105,8 +110,8 @@ export default function TestimonialCarousel({ items, className = '' }) {
                   “{active.quote}”
                 </p>
                 <div className="mt-5 flex items-center gap-3">
-                  <span className="h-px w-7 bg-gold/60" aria-hidden="true" />
-                  <p className="text-[10px] tracking-[0.12em] text-gold-light/80">{active.highlight}</p>
+                  <span className="h-px w-7 bg-gold/70" aria-hidden="true" />
+                  <p className="text-[12px] tracking-[0.06em] text-gold-light">{active.highlight}</p>
                 </div>
               </motion.blockquote>
             </AnimatePresence>
@@ -139,18 +144,18 @@ export default function TestimonialCarousel({ items, className = '' }) {
                   type="button"
                   onClick={() => goTo(itemIndex)}
                   aria-label={`Tampilkan testimoni ${item.name}`}
-                  aria-current={itemIndex === index}
+                  aria-current={itemIndex === safeIndex}
                   className={`h-1 rounded-full transition-all duration-300 ${
-                    itemIndex === index ? 'w-6 bg-gold' : 'w-1.5 bg-white/20 hover:bg-gold/50'
+                    itemIndex === safeIndex ? 'w-6 bg-gold' : 'w-1.5 bg-white/20 hover:bg-gold/50'
                   }`}
                 />
               ))}
             </div>
 
-            <p className="text-[9px] tracking-[0.16em] text-muted/40 uppercase lg:hidden">
-              {index + 1} / {items.length}
+            <p className="text-[11px] tracking-[0.12em] text-muted uppercase lg:hidden">
+              {safeIndex + 1} / {items.length}
             </p>
-            <p className="hidden text-[9px] tracking-[0.16em] text-muted/40 uppercase lg:block">{active.date}</p>
+            <p className="hidden text-[11px] tracking-[0.12em] text-muted uppercase lg:block">{active.date}</p>
           </div>
         </div>
       </div>

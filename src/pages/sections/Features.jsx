@@ -52,7 +52,7 @@ export default function Features() {
           <Reveal delay={0.15} className="shrink-0">
             <Link
               to="/tentang"
-              className="group inline-flex items-center gap-2 font-mono text-[9px] tracking-[0.12em] text-gold-light uppercase"
+              className="group inline-flex items-center gap-2 font-mono text-[11.5px] tracking-[0.1em] text-gold-light uppercase"
             >
               Kenali standar kami
               <span className="grid h-8 w-8 place-items-center rounded-full border border-gold/30 transition group-hover:border-gold/70 group-hover:bg-gold/10">
@@ -84,7 +84,7 @@ export default function Features() {
                 <h3 className="mt-6 font-serif text-[1.8rem] leading-[1.1] tracking-[-0.03em] text-white">
                   Kemurnian tanpa kompromi
                 </h3>
-                <p className="mt-3 text-[13px] leading-relaxed text-muted">
+                <p className="mt-3 text-[14px] leading-relaxed text-white/85">
                   Setiap gram emas Emaspedia melewati uji kadar dengan mesin XRF dan disertai sertifikat.
                   Anda tidak hanya membeli logam mulia — Anda memiliki kepastian.
                 </p>
@@ -92,7 +92,7 @@ export default function Features() {
                   {['XRF Analyzer', '99,99% Fine Gold', 'Sertifikat Digital'].map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-gold/20 bg-ink/50 px-3 py-1.5 font-mono text-[8px] tracking-[0.06em] text-gold-light/90"
+                      className="rounded-full border border-gold/25 bg-ink/60 px-3 py-1.5 font-mono text-[11px] tracking-[0.04em] text-gold-light"
                     >
                       {tag}
                     </span>
@@ -107,7 +107,7 @@ export default function Features() {
                       />
                     ))}
                   </div>
-                  <p className="font-mono text-[8px] tracking-[0.1em] text-muted/50 uppercase">
+                  <p className="font-mono text-[11px] tracking-[0.08em] text-muted uppercase">
                     Fine gold 999.9 · sejak 2020
                   </p>
                 </div>
@@ -129,10 +129,10 @@ export default function Features() {
                       <span className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-white/[0.02] text-gold transition-colors duration-300 group-hover:border-gold/30 group-hover:bg-gold/[0.07]">
                         <Icon className="h-4.5 w-4.5" strokeWidth={1.5} aria-hidden="true" />
                       </span>
-                      <span className="font-mono text-[8.5px] tracking-[0.12em] text-muted/30">0{index + 2}</span>
+                      <span className="font-mono text-[11px] tracking-[0.1em] text-muted/85">0{index + 2}</span>
                     </div>
                     <h3 className="mt-5 font-serif text-[1.4rem] leading-snug text-white">{feature.title}</h3>
-                    <p className="mt-2 text-[12px] leading-relaxed text-muted/80">{feature.description}</p>
+                    <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{feature.description}</p>
                   </motion.article>
                 </Reveal>
               )
@@ -152,10 +152,10 @@ export default function Features() {
                     <span className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-white/[0.02] text-gold transition-colors duration-300 group-hover:border-gold/30 group-hover:bg-gold/[0.07]">
                       <Icon className="h-4.5 w-4.5" strokeWidth={1.5} aria-hidden="true" />
                     </span>
-                    <span className="font-mono text-[8.5px] tracking-[0.12em] text-muted/30">0{index + 4}</span>
+                    <span className="font-mono text-[11px] tracking-[0.1em] text-muted/85">0{index + 4}</span>
                   </div>
                   <h3 className="mt-5 font-serif text-[1.4rem] leading-snug text-white">{feature.title}</h3>
-                  <p className="mt-2 text-[12px] leading-relaxed text-muted/80">{feature.description}</p>
+                  <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{feature.description}</p>
                 </motion.article>
               </Reveal>
             )

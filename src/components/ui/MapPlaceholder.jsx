@@ -55,11 +55,11 @@ export default function MapPlaceholder({ className = '', label = 'Peta ilustrasi
       </div>
 
       <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 px-4 py-3">
-        <p className="text-[9px] tracking-[0.18em] text-muted/70 uppercase">{label}</p>
-        <span className="hidden text-[9px] tracking-[0.16em] text-gold/50 sm:block">6°12′S 106°49′E</span>
+        <p className="text-[11px] tracking-[0.14em] text-muted uppercase">{label}</p>
+        <span className="hidden text-[11px] tracking-[0.12em] text-gold/80 sm:block">6°12′S 106°49′E</span>
       </div>
 
-      <span className="absolute top-3 left-3 border border-gold/15 px-2 py-1 text-[8px] tracking-[0.2em] text-gold/50 uppercase">
+      <span className="absolute top-3 left-3 border border-gold/25 bg-ink/70 px-2.5 py-1 text-[11px] tracking-[0.14em] text-gold-light uppercase">
         Emaspedia
       </span>
     </div>

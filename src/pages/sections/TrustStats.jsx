@@ -1,35 +1,38 @@
+import { useSiteData } from '../../context/SiteDataContext'
 import Reveal from '../../components/ui/Reveal'
 import StatCounter from '../../components/ui/StatCounter'
 
-const stats = [
-  {
-    value: 6,
-    suffix: '+',
-    label: 'Tahun pengalaman',
-    description: 'Melayani pembeli dan penjual emas sejak 2020.',
-  },
-  {
-    value: 100,
-    suffix: '%',
-    label: 'Emas diuji XRF',
-    description: 'Setiap emas melewati uji kadar dengan mesin XRF sebelum transaksi.',
-  },
-  {
-    value: 99.99,
-    decimals: 2,
-    suffix: '%',
-    label: 'Kemurnian emas',
-    description: 'Diuji kadar dengan mesin XRF dan sertifikasi resmi.',
-  },
-  {
-    value: 4,
-    suffix: '',
-    label: 'Cabang resmi',
-    description: 'Seturan, Godean, Magelang, dan Klaten.',
-  },
-]
-
 export default function TrustStats() {
+  const { branches } = useSiteData()
+  const branchNames = branches.map((b) => b.shortName || b.city).join(', ')
+
+  const stats = [
+    {
+      value: 6,
+      suffix: '+',
+      label: 'Tahun pengalaman',
+      description: 'Melayani pembeli dan penjual emas sejak 2020.',
+    },
+    {
+      value: 100,
+      suffix: '%',
+      label: 'Emas diuji XRF',
+      description: 'Setiap emas melewati uji kadar dengan mesin XRF sebelum transaksi.',
+    },
+    {
+      value: 99.99,
+      decimals: 2,
+      suffix: '%',
+      label: 'Kemurnian emas',
+      description: 'Diuji kadar dengan mesin XRF dan sertifikasi resmi.',
+    },
+    {
+      value: branches.length,
+      suffix: '',
+      label: 'Cabang resmi',
+      description: branchNames ? `${branchNames}.` : 'Seturan, Godean, Magelang, dan Klaten.',
+    },
+  ]
   return (
     <section className="relative border-b border-white/[0.06]">
       <div className="container-lux py-14 md:py-16">
@@ -50,10 +53,10 @@ export default function TrustStats() {
                     className="gold-text"
                   />
                 </p>
-                <p className="mt-4 font-mono text-[9.5px] font-medium tracking-[0.14em] text-muted/60 uppercase">
+                <p className="mt-4 font-mono text-[11.5px] font-medium tracking-[0.12em] text-gold-light uppercase">
                   {stat.label}
                 </p>
-                <p className="mt-2 max-w-[220px] text-[11.5px] leading-relaxed text-muted/45">
+                <p className="mt-2 max-w-[240px] text-[13.5px] leading-relaxed text-muted">
                   {stat.description}
                 </p>
               </div>

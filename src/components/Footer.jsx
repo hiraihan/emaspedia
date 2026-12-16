@@ -1,6 +1,6 @@
 import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { brand, contactInfo, navLinks } from '../data/site'
+import { useSiteData } from '../context/SiteDataContext'
 import Logo from './Logo'
 import SocialLinks from './ui/SocialLinks'
 
@@ -15,13 +15,15 @@ const serviceLinks = [
 
 function ColumnTitle({ children }) {
   return (
-    <h3 className="font-mono text-[9.5px] font-medium tracking-[0.16em] text-muted/40 uppercase">
+    <h3 className="font-mono text-[11px] font-medium tracking-[0.14em] text-gold-light uppercase">
       {children}
     </h3>
   )
 }
 
 export default function Footer() {
+  const { brand, contactInfo, navLinks, trackMenuClick } = useSiteData()
+
   return (
     <footer className="relative overflow-hidden border-t border-white/[0.06] bg-ink">
       <div className="grid-lines absolute inset-0 opacity-20" aria-hidden="true" />
@@ -34,9 +36,9 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.5fr_0.7fr_0.9fr_1.1fr] lg:gap-10">
           <div className="col-span-2 lg:col-span-1">
             <Logo />
-            <p className="mt-6 max-w-[32ch] text-[13px] leading-[1.75] text-muted/70">{brand.description}</p>
+            <p className="mt-6 max-w-[34ch] text-[13.5px] leading-[1.75] text-muted">{brand.description}</p>
             <SocialLinks className="mt-6" />
-            <p className="mt-6 inline-flex items-center gap-2 font-mono text-[9.5px] tracking-[0.08em] text-muted/45 uppercase">
+            <p className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.08em] text-muted uppercase">
               <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
               Seturan · buka setiap hari
             </p>
@@ -49,7 +51,8 @@ export default function Footer() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="inline-block py-0.5 text-[13px] leading-snug text-muted/70 transition-colors hover:text-gold-light"
+                    onClick={() => trackMenuClick(link.id, link.label)}
+                    className="inline-block py-0.5 text-[13.5px] leading-snug text-muted transition-colors hover:text-gold-light"
                   >
                     {link.label}
                   </Link>
@@ -65,7 +68,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="inline-block py-0.5 text-[13px] leading-snug text-muted/70 transition-colors hover:text-gold-light"
+                    className="inline-block py-0.5 text-[13.5px] leading-snug text-muted transition-colors hover:text-gold-light"
                   >
                     {link.label}
                   </Link>
@@ -76,7 +79,7 @@ export default function Footer() {
 
           <div className="col-span-2 lg:col-span-1">
             <ColumnTitle>Hubungi Kami</ColumnTitle>
-            <ul className="mt-5 space-y-3.5 text-[13px] text-muted/70">
+            <ul className="mt-5 space-y-3.5 text-[13.5px] text-muted">
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold/60" strokeWidth={1.6} aria-hidden="true" />
                 <span className="leading-relaxed">{contactInfo.address}</span>
@@ -107,11 +110,11 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-white/[0.07] py-6 text-[11px] text-muted/40 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-white/[0.08] py-6 text-[12px] text-muted/85 sm:flex-row sm:items-center sm:justify-between">
           <p>© {currentYear} PT Emaspedia Mulia Abadi. Seluruh hak cipta dilindungi.</p>
           <p className="flex items-center gap-2">
-            <span className="h-1 w-1 rounded-full bg-gold/70" aria-hidden="true" />
-            Harga pada situs ini bersifat simulasi.
+            <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
+            Harga acuan per gram Emaspedia.
           </p>
         </div>
       </div>

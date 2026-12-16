@@ -15,9 +15,9 @@ function ChartTooltip({ active, payload, label }) {
 
   return (
     <div className="rounded-xl border border-gold/25 bg-ink/95 px-4 py-3 shadow-2xl backdrop-blur">
-      <p className="font-mono text-[8.5px] tracking-[0.14em] text-muted uppercase">{label}</p>
-      <p className="mt-1 font-serif text-[1.15rem] text-gold-light">{rupiah(payload[0].value)}</p>
-      <p className="font-mono text-[8px] text-muted/60">per gram · 24K</p>
+      <p className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">{label}</p>
+      <p className="mt-1 font-serif text-[1.2rem] text-gold-light">{rupiah(payload[0].value)}</p>
+      <p className="font-mono text-[11px] text-muted">per gram · 24K</p>
     </div>
   )
 }
@@ -52,7 +52,7 @@ export default function GoldPriceChart({
 
           <XAxis
             dataKey="label"
-            tick={{ fill: '#8d887b', fontSize: 10 }}
+            tick={{ fill: '#b8b8b8', fontSize: 11.5 }}
             axisLine={false}
             tickLine={false}
             tickMargin={12}
@@ -64,10 +64,10 @@ export default function GoldPriceChart({
             <YAxis
               domain={domain}
               tickFormatter={compactRupiah}
-              tick={{ fill: '#8d887b', fontSize: 10 }}
+              tick={{ fill: '#b8b8b8', fontSize: 11.5 }}
               axisLine={false}
               tickLine={false}
-              width={54}
+              width={60}
             />
           ) : null}
 

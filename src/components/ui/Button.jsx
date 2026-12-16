@@ -27,7 +27,7 @@ export default function Button({
   fullWidth = false,
   ...props
 }) {
-  const classes = `group relative inline-flex items-center justify-center gap-2 rounded-full font-sans font-medium tracking-[0.01em] transition-all duration-300 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 ${
+  const classes = `group relative inline-flex items-center justify-center gap-2 rounded-full font-sans font-medium tracking-[0.01em] whitespace-nowrap transition-all duration-300 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 ${
     sizes[size] ?? sizes.md
   } ${variants[variant] ?? variants.primary} ${fullWidth ? 'w-full' : ''} ${className}`
 

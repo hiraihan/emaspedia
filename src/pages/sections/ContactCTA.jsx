@@ -1,12 +1,14 @@
 import { ArrowRight, Phone } from 'lucide-react'
 import goldDetail from '../../assets/gold-detail.jpg'
-import { contactInfo } from '../../data/site'
+import { useSiteData } from '../../context/SiteDataContext'
 import Button from '../../components/ui/Button'
 import Reveal from '../../components/ui/Reveal'
 
 const assurances = ['Uji Kadar XRF', 'SNI Standard', 'Buyback hari yang sama']
 
 export default function ContactCTA() {
+  const { contactInfo } = useSiteData()
+
   return (
     <section className="relative pb-20 pt-4 md:pb-24">
       <div className="container-lux">
@@ -30,7 +32,7 @@ export default function ContactCTA() {
                 Mari mulai langkah pertama
                 <span className="gold-text block italic">menuju emas Anda.</span>
               </h2>
-              <p className="mt-5 max-w-[46ch] text-[14px] leading-[1.85] text-muted/75 sm:text-[14.5px]">
+              <p className="mt-5 max-w-[46ch] text-[14.5px] leading-[1.85] text-white/85 sm:text-[15px]">
                 Konsultasi privat tanpa biaya bersama advisor Emaspedia. Kami akan membantu Anda
                 memahami pilihan, bukan mendorong keputusan.
               </p>
@@ -50,7 +52,7 @@ export default function ContactCTA() {
                 </Button>
               </div>
 
-              <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[9px] tracking-[0.1em] text-white/40 uppercase">
+              <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[11px] tracking-[0.1em] text-white/80 uppercase">
                 {assurances.map((item, index) => (
                   <li key={item} className="flex items-center gap-5">
                     {index > 0 ? (

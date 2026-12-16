@@ -23,7 +23,7 @@ function RouteFallback() {
           <span className="absolute inset-0 animate-spin rounded-full border border-gold/20 border-t-gold [animation-duration:1.1s]" />
           <span className="h-2 w-2 rounded-full bg-gold/70" />
         </span>
-        <p className="text-[9px] tracking-[0.28em] text-muted/50 uppercase">Memuat halaman</p>
+        <p className="text-[11px] tracking-[0.22em] text-muted uppercase">Memuat halaman</p>
       </div>
     </div>
   )
