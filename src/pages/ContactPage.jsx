@@ -1,0 +1,167 @@
+import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react'
+import ContactForm from '../components/contact/ContactForm'
+import Button from '../components/ui/Button'
+import MapPlaceholder from '../components/ui/MapPlaceholder'
+import PageHero from '../components/ui/PageHero'
+import Reveal from '../components/ui/Reveal'
+import SocialLinks from '../components/ui/SocialLinks'
+import { contactInfo } from '../data/site'
+
+const contactCards = [
+  {
+    icon: MapPin,
+    label: 'Cabang Utama',
+    content: contactInfo.address,
+    wide: true,
+  },
+  {
+    icon: Phone,
+    label: 'Telepon',
+    content: contactInfo.phoneDisplay,
+    href: `tel:${contactInfo.phoneHref}`,
+  },
+  {
+    icon: Mail,
+    label: 'Email',
+    content: contactInfo.email,
+    href: `mailto:${contactInfo.email}`,
+  },
+  {
+    icon: Clock,
+    label: 'Jam Operasional',
+    content: contactInfo.operationalHours,
+    secondary: contactInfo.showroomHours,
+    wide: true,
+  },
+]
+
+export default function ContactPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Kontak"
+        current="Kontak"
+        title={
+          <>
+            Mari berbicara
+            <br />
+            tentang <span className="gold-text">emas Anda.</span>
+          </>
+        }
+        description="Pertanyaan tentang koleksi, buyback, atau perencanaan emas? Tim kami siap membantu dengan penjelasan yang tenang dan jelas."
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-4 py-2 font-mono text-[9px] tracking-[0.04em] text-muted/70">
+            <Clock className="h-3.5 w-3.5 text-gold" strokeWidth={1.6} aria-hidden="true" />
+            Respons dalam 1×24 jam kerja
+          </span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-4 py-2 font-mono text-[9px] tracking-[0.04em] text-muted/70">
+            <ShieldCheck className="h-3.5 w-3.5 text-gold" strokeWidth={1.6} aria-hidden="true" />
+            Konsultasi tanpa biaya
+          </span>
+        </div>
+      </PageHero>
+
+      <section className="section-pad relative overflow-hidden">
+        <div
+          className="pointer-events-none absolute top-24 right-[-8%] h-80 w-80 rounded-full bg-gold/[0.05] blur-[120px]"
+          aria-hidden="true"
+        />
+        <div className="container-lux relative grid items-start gap-6 lg:grid-cols-[0.82fr_1.18fr]">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            {contactCards.map((card, index) => {
+              const Icon = card.icon
+              const content = card.href ? (
+                <a href={card.href} className="transition hover:text-gold-light">
+                  {card.content}
+                </a>
+              ) : (
+                card.content
+              )
+
+              return (
+                <Reveal
+                  key={card.label}
+                  delay={index * 0.05}
+                  className={card.wide ? 'sm:col-span-2 lg:col-span-1 xl:col-span-2' : ''}
+                >
+                  <div className="card-lux h-full rounded-2xl p-5">
+                    <span className="grid h-9 w-9 place-items-center rounded-lg border border-gold/20 bg-gold/[0.06] text-gold">
+                      <Icon className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+                    </span>
+                    <p className="mt-4 font-mono text-[8px] font-medium tracking-[0.12em] text-muted/40 uppercase">
+                      {card.label}
+                    </p>
+                    <p className="mt-1.5 text-[12px] leading-relaxed text-white/85">{content}</p>
+                    {card.secondary ? (
+                      <p className="mt-1 text-[10px] text-muted/45">{card.secondary}</p>
+                    ) : null}
+                  </div>
+                </Reveal>
+              )
+            })}
+
+            <Reveal delay={0.25} className="sm:col-span-2 lg:col-span-1 xl:col-span-2">
+              <div className="card-lux flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5">
+                <div>
+                  <p className="font-mono text-[8px] font-medium tracking-[0.12em] text-muted/40 uppercase">Media Sosial</p>
+                  <p className="mt-1.5 text-[11px] text-muted/55">Ikuti koleksi dan kabar terbaru kami.</p>
+                </div>
+                <SocialLinks />
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.3} className="sm:col-span-2 lg:col-span-1 xl:col-span-2">
+              <div className="flex items-start gap-3 rounded-2xl border border-gold/15 bg-gold/[0.04] p-5">
+                <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-gold" strokeWidth={1.6} aria-hidden="true" />
+                <div>
+                  <p className="font-serif text-[1.1rem] text-white">Butuh respons lebih cepat?</p>
+                  <p className="mt-1 text-[10px] leading-relaxed text-muted/55">
+                    Hubungi layanan pelanggan kami di{' '}
+                    <a href={`tel:${contactInfo.phoneHref}`} className="text-gold-light/90 transition hover:text-gold">
+                      {contactInfo.phoneDisplay}
+                    </a>{' '}
+                    pada jam operasional.
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal delay={0.12}>
+            <ContactForm />
+          </Reveal>
+        </div>
+
+        <div className="container-lux relative mt-16">
+          <Reveal>
+            <div className="relative overflow-hidden rounded-2xl border border-white/10">
+              <MapPlaceholder className="h-[340px] w-full sm:h-[380px]" />
+              <div className="absolute right-4 bottom-4 left-4 sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-sm">
+                <div className="glass rounded-xl p-5">
+                  <p className="font-mono text-[8px] font-medium tracking-[0.14em] text-gold uppercase">Cabang Utama · Pusat</p>
+                  <p className="mt-2 font-serif text-[1.1rem] text-white">Kios Emaspedia Seturan</p>
+                  <p className="mt-1.5 text-[10.5px] leading-relaxed text-muted/65">{contactInfo.address}</p>
+                  <Button
+                    href={contactInfo.mapsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    variant="outline"
+                    size="sm"
+                    className="mt-4"
+                    iconRight={ArrowUpRight}
+                  >
+                    Buka Google Maps
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+          <p className="mt-3 text-center text-[9px] text-muted/30">
+            Tombol di atas membuka lokasi Kios Emaspedia Seturan langsung di Google Maps.
+          </p>
+        </div>
+      </section>
+    </>
+  )
+}

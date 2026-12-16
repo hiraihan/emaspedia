@@ -1,0 +1,198 @@
+import { useEffect, useRef, useState } from 'react'
+import { CheckCircle2, Loader2, Send } from 'lucide-react'
+import Button from '../ui/Button'
+
+const initialForm = { nama: '', email: '', subjek: '', pesan: '' }
+
+function validate(values) {
+  const errors = {}
+  if (values.nama.trim().length < 2) errors.nama = 'Nama minimal 2 karakter.'
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = 'Masukkan alamat email yang valid.'
+  if (values.subjek.trim().length < 3) errors.subjek = 'Subjek minimal 3 karakter.'
+  if (values.pesan.trim().length < 10) errors.pesan = 'Pesan minimal 10 karakter.'
+  return errors
+}
+
+export default function ContactForm() {
+  const [form, setForm] = useState(initialForm)
+  const [errors, setErrors] = useState({})
+  const [status, setStatus] = useState('idle')
+  const [firstName, setFirstName] = useState('')
+  const timerRef = useRef(null)
+
+  useEffect(() => () => clearTimeout(timerRef.current), [])
+
+  const updateField = (field) => (event) => {
+    setForm((current) => ({ ...current, [field]: event.target.value }))
+    if (errors[field]) setErrors((current) => ({ ...current, [field]: undefined }))
+  }
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    const nextErrors = validate(form)
+    setErrors(nextErrors)
+    if (Object.keys(nextErrors).length > 0) return
+
+    setStatus('sending')
+    timerRef.current = setTimeout(() => {
+      setFirstName(form.nama.trim().split(' ')[0])
+      setStatus('success')
+      setForm(initialForm)
+    }, 1100)
+  }
+
+  if (status === 'success') {
+    return (
+      <div className="card-lux relative flex min-h-[480px] flex-col items-center justify-center overflow-hidden rounded-2xl p-8 text-center">
+        <div className="gold-bg absolute inset-x-0 top-0 h-px opacity-50" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute top-1/3 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-gold/[0.08] blur-3xl"
+          aria-hidden="true"
+        />
+        <span className="relative grid h-16 w-16 place-items-center rounded-full border border-gold/30 bg-gold/[0.08] text-gold">
+          <span className="absolute inset-0 animate-ping rounded-full border border-gold/20 [animation-duration:3s]" />
+          <CheckCircle2 className="h-7 w-7" strokeWidth={1.4} aria-hidden="true" />
+        </span>
+        <h3 className="mt-6 font-serif text-[1.9rem] leading-tight text-white">Terima kasih, {firstName}.</h3>
+        <p className="mt-3 max-w-sm text-[12.5px] leading-relaxed text-muted/70">
+          Formulir ini masih berupa simulasi tampilan. Pada pengembangan berikutnya, pesan Anda akan
+          diteruskan langsung kepada tim Emaspedia.
+        </p>
+        <p className="mt-4 font-mono text-[8.5px] tracking-[0.1em] text-gold-light/60 uppercase">
+          Respons nyata dapat melalui halaman kontak ini
+        </p>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="mt-7"
+          onClick={() => setStatus('idle')}
+        >
+          Tulis Pesan Lain
+        </Button>
+      </div>
+    )
+  }
+
+  return (
+    <form onSubmit={handleSubmit} noValidate className="card-lux relative overflow-hidden rounded-2xl p-6 sm:p-8">
+      <div className="gold-bg absolute inset-x-0 top-0 h-px opacity-50" aria-hidden="true" />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="font-mono text-[8.5px] font-medium tracking-[0.14em] text-gold uppercase">Formulir Kontak</p>
+          <h2 className="mt-2.5 font-serif text-[1.75rem] leading-tight text-white sm:text-[2rem]">Ada yang bisa kami bantu?</h2>
+        </div>
+        <span className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1.5 font-mono text-[8px] tracking-[0.12em] text-muted/50 uppercase">
+          Demo frontend
+        </span>
+      </div>
+
+      <div className="mt-7 grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="contact-nama" className="label-lux">
+            Nama Lengkap
+          </label>
+          <input
+            id="contact-nama"
+            type="text"
+            value={form.nama}
+            onChange={updateField('nama')}
+            placeholder="Nama Anda"
+            autoComplete="name"
+            aria-invalid={Boolean(errors.nama)}
+            aria-describedby={errors.nama ? 'error-nama' : undefined}
+            className={`input-lux ${errors.nama ? 'border-danger/70' : ''}`}
+          />
+          {errors.nama ? (
+            <p id="error-nama" className="mt-1.5 text-[10px] text-danger">
+              {errors.nama}
+            </p>
+          ) : null}
+        </div>
+
+        <div>
+          <label htmlFor="contact-email" className="label-lux">
+            Alamat Email
+          </label>
+          <input
+            id="contact-email"
+            type="email"
+            value={form.email}
+            onChange={updateField('email')}
+            placeholder="nama@email.com"
+            autoComplete="email"
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'error-email' : undefined}
+            className={`input-lux ${errors.email ? 'border-danger/70' : ''}`}
+          />
+          {errors.email ? (
+            <p id="error-email" className="mt-1.5 text-[10px] text-danger">
+              {errors.email}
+            </p>
+          ) : null}
+        </div>
+      </div>
+
+      <div className="mt-4">
+        <label htmlFor="contact-subjek" className="label-lux">
+          Subjek
+        </label>
+        <input
+          id="contact-subjek"
+          type="text"
+          value={form.subjek}
+          onChange={updateField('subjek')}
+          placeholder="Contoh: Konsultasi pembelian emas batangan"
+          aria-invalid={Boolean(errors.subjek)}
+          aria-describedby={errors.subjek ? 'error-subjek' : undefined}
+          className={`input-lux ${errors.subjek ? 'border-danger/70' : ''}`}
+        />
+        {errors.subjek ? (
+          <p id="error-subjek" className="mt-1.5 text-[10px] text-danger">
+            {errors.subjek}
+          </p>
+        ) : null}
+      </div>
+
+      <div className="mt-4">
+        <div className="flex items-center justify-between">
+          <label htmlFor="contact-pesan" className="label-lux">
+            Pesan
+          </label>
+          <span className="text-[9px] text-muted/30">{form.pesan.length}/500</span>
+        </div>
+        <textarea
+          id="contact-pesan"
+          rows={5}
+          maxLength={500}
+          value={form.pesan}
+          onChange={updateField('pesan')}
+          placeholder="Ceritakan kebutuhan atau pertanyaan Anda..."
+          aria-invalid={Boolean(errors.pesan)}
+          aria-describedby={errors.pesan ? 'error-pesan' : undefined}
+          className={`input-lux resize-none ${errors.pesan ? 'border-danger/70' : ''}`}
+        />
+        {errors.pesan ? (
+          <p id="error-pesan" className="mt-1.5 text-[10px] text-danger">
+            {errors.pesan}
+          </p>
+        ) : null}
+      </div>
+
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-[260px] text-[9px] leading-relaxed text-muted/40">
+          Dengan mengirim pesan, Anda menyetujui penggunaan data untuk keperluan respons. Tidak ada data
+          yang dikirim pada versi demo ini.
+        </p>
+        <Button
+          type="submit"
+          disabled={status === 'sending'}
+          className="shrink-0"
+          icon={status === 'sending' ? Loader2 : Send}
+        >
+          {status === 'sending' ? 'Mengirim...' : 'Kirim Pesan'}
+        </Button>
+      </div>
+    </form>
+  )
+}
