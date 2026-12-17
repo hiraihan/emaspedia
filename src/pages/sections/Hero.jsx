@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, BadgeCheck, Calculator, Clock, Gem, MapPin, ScanLine, ShieldCheck, TrendingUp } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Calculator, Clock, Gem, HandCoins, MapPin, ScanLine, TrendingUp } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import storefront from '../../assets/storefront.webp'
 import { useSiteData } from '../../context/SiteDataContext'
@@ -9,7 +9,7 @@ import Button from '../../components/ui/Button'
 const stats = [
   { icon: Gem, value: '6+', label: 'Tahun pengalaman' },
   { icon: ScanLine, value: 'XRF', label: 'Uji kadar' },
-  { icon: ShieldCheck, value: '99,99%', label: 'Kemurnian emas' },
+  { icon: HandCoins, value: 'Bisa', label: 'Jual emas tanpa surat' },
 ]
 
 function splitHeadline(text) {
@@ -47,20 +47,21 @@ export default function Hero() {
 
   return (
     <section className="relative overflow-hidden bg-ink lg:min-h-[100svh]">
-      <div className="absolute inset-0 hidden lg:block" aria-hidden="true">
+      {/* Foto toko full-bleed (desktop), digeser ke kanan agar fasad tidak tertutup teks */}
+      <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
         <img
           src={storefront}
           alt=""
-          className="h-full w-full origin-top scale-[1.08] object-cover object-center"
+          className="absolute top-1/2 left-[72vw] h-full max-h-[1100px] w-auto max-w-none -translate-x-[48.5%] -translate-y-1/2 object-cover"
           fetchPriority="high"
         />
-        <div className="absolute inset-0 bg-ink/20" />
-        <div className="absolute inset-x-0 top-0 h-[34%] bg-gradient-to-b from-ink via-ink/70 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-[54%] bg-gradient-to-t from-ink via-ink/80 to-transparent" />
-        <div className="absolute inset-y-0 left-0 hidden w-[42%] bg-gradient-to-r from-ink/85 via-ink/30 to-transparent lg:block" />
+        <div className="absolute inset-0 bg-ink/10" />
+        <div className="absolute inset-x-0 top-0 h-[30%] bg-gradient-to-b from-ink via-ink/65 to-transparent" />
+        <div className="absolute inset-y-0 left-0 w-[56%] bg-gradient-to-r from-ink via-ink/85 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-[28%] bg-gradient-to-t from-ink via-ink/60 to-transparent" />
       </div>
 
-      <div className="container-lux relative pt-28 pb-12 sm:pb-14 lg:flex lg:min-h-[100svh] lg:flex-col lg:pb-10">
+      <div className="container-lux relative pt-28 pb-12 sm:pb-14 lg:flex lg:min-h-[100svh] lg:flex-col lg:pt-28 lg:pb-10">
         <motion.div
           variants={container}
           initial={reduceMotion ? false : 'hidden'}
@@ -72,7 +73,7 @@ export default function Hero() {
           </motion.p>
           <motion.h1
             variants={item}
-            className="mt-5 text-balance font-serif text-[clamp(1.95rem,3.9vw,3.5rem)] leading-[1.06] tracking-[-0.04em] text-white"
+            className="mt-5 text-balance font-serif text-[clamp(1.95rem,3.9vw,3.5rem)] leading-[1.06] tracking-[-0.04em] text-white lg:text-[clamp(2.15rem,3.4vw,3.3rem)]"
           >
             {headlinePrimary}
             {headlineAccent ? (
@@ -102,12 +103,12 @@ export default function Hero() {
           variants={containerDelayed}
           initial={reduceMotion ? false : 'hidden'}
           animate="show"
-          className="grid grid-cols-1 gap-8 pt-9 lg:mt-auto lg:grid-cols-[minmax(0,450px)_1fr] lg:items-end lg:pt-16"
+          className="grid grid-cols-1 gap-8 pt-9 lg:mt-auto lg:grid-cols-[minmax(0,450px)_1fr] lg:items-end lg:pt-12"
         >
           <div>
             <motion.p
               variants={item}
-              className="max-w-[46ch] text-[14.5px] leading-[1.85] text-white/90 sm:text-[15px]"
+              className="max-w-[46ch] text-[14.5px] leading-[1.85] text-white/90 sm:text-[15px] lg:max-w-[42ch]"
             >
               {hero.subheadline}
             </motion.p>

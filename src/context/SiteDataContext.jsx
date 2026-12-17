@@ -33,7 +33,7 @@ const DEFAULT_HERO = {
     'Harga buyback emas diperbarui harian pukul 09.00 WIB · Uji kadar XRF gratis di 4 cabang Emaspedia',
   headline: 'Kemilau yang abadi, nilai yang bertumbuh.',
   subheadline:
-    'Buyback emas & logam mulia, jual emas terpercaya. Sejak 2020, Emaspedia melayani Seturan, Godean, Magelang, dan Klaten dengan uji kadar XRF, harga transparan, serta standar kemurnian 99,99%.',
+    'Buyback emas & logam mulia, jual emas terpercaya. Sejak 2020, Emaspedia melayani Seturan, Godean, Magelang, dan Klaten dengan uji kadar XRF, harga transparan, dan menerima jual emas tanpa surat emas.',
   primaryCtaLabel: 'Lihat Harga Emas',
   secondaryCtaLabel: 'Hitung Emas',
   showLivePriceStrip: true,

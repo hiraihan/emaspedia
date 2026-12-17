@@ -38,10 +38,6 @@ export default function Footer() {
             <Logo />
             <p className="mt-6 max-w-[34ch] text-[13.5px] leading-[1.75] text-muted">{brand.description}</p>
             <SocialLinks className="mt-6" />
-            <p className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.08em] text-muted uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
-              Seturan · buka setiap hari
-            </p>
           </div>
 
           <div>
@@ -111,7 +107,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-3 border-t border-white/[0.08] py-6 text-[12px] text-muted/85 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {currentYear} PT Emaspedia Mulia Abadi. Seluruh hak cipta dilindungi.</p>
+          <p>© {currentYear} Emaspedia. Seluruh hak cipta dilindungi.</p>
           <p className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
             Harga acuan per gram Emaspedia.

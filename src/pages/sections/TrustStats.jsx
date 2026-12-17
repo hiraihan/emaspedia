@@ -20,11 +20,9 @@ export default function TrustStats() {
       description: 'Setiap emas melewati uji kadar dengan mesin XRF sebelum transaksi.',
     },
     {
-      value: 99.99,
-      decimals: 2,
-      suffix: '%',
-      label: 'Kemurnian emas',
-      description: 'Diuji kadar dengan mesin XRF dan sertifikasi resmi.',
+      text: 'Bisa',
+      label: 'Jual emas tanpa surat',
+      description: 'Emas tanpa surat atau sertifikat tetap kami terima, dengan kadar yang diuji XRF di depan Anda.',
     },
     {
       value: branches.length,
@@ -46,12 +44,16 @@ export default function TrustStats() {
                 }`}
               >
                 <p className="nums font-serif text-[2.4rem] leading-none text-white sm:text-[3.1rem] lg:text-[3.6rem]">
-                  <StatCounter
-                    value={stat.value}
-                    suffix={stat.suffix}
-                    decimals={stat.decimals ?? 0}
-                    className="gold-text"
-                  />
+                  {stat.text ? (
+                    <span className="gold-text">{stat.text}</span>
+                  ) : (
+                    <StatCounter
+                      value={stat.value}
+                      suffix={stat.suffix}
+                      decimals={stat.decimals ?? 0}
+                      className="gold-text"
+                    />
+                  )}
                 </p>
                 <p className="mt-4 font-mono text-[11.5px] font-medium tracking-[0.12em] text-gold-light uppercase">
                   {stat.label}
