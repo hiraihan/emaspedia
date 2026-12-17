@@ -7,7 +7,7 @@ import { SiteDataProvider } from './context/SiteDataContext'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <SiteDataProvider>
         <App />
       </SiteDataProvider>
