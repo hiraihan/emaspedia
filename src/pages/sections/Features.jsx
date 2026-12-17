@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowLeftRight, ArrowUpRight, BadgeCheck, Gem, MapPin, ScanLine } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import goldDetail from '../../assets/gold-detail.jpg'
+import xrfAnalyzer from '../../assets/xrf-analyzer.jpg'
 import Reveal from '../../components/ui/Reveal'
 import SectionHeading from '../../components/ui/SectionHeading'
 
@@ -70,9 +70,9 @@ export default function Features() {
               className="card-lux group relative h-full overflow-hidden rounded-2xl p-7 sm:p-8"
             >
               <img
-                src={goldDetail}
+                src={xrfAnalyzer}
                 alt=""
-                className="absolute inset-y-0 right-0 h-full w-1/2 object-cover opacity-35 transition-opacity duration-700 group-hover:opacity-50"
+                className="absolute inset-y-0 right-0 h-full w-1/2 object-cover object-[42%_center] opacity-40 transition-opacity duration-700 group-hover:opacity-60"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-coal via-coal/90 to-transparent" aria-hidden="true" />

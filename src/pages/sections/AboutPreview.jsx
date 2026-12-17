@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight, Gem, HeartHandshake, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import jewelry from '../../assets/jewelry.jpg'
+import brandLogo from '../../assets/logo-brand.webp'
 import Button from '../../components/ui/Button'
 import Reveal from '../../components/ui/Reveal'
 
@@ -31,27 +31,25 @@ export default function AboutPreview() {
           <div className="absolute -top-4 -left-4 h-28 w-28 border-t border-l border-gold/25" aria-hidden="true" />
           <div className="absolute -right-4 -bottom-4 h-28 w-28 border-r border-b border-gold/25" aria-hidden="true" />
 
-          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08]">
-            <img
-              src={jewelry}
-              alt="Koleksi perhiasan emas Emaspedia dengan detail rantai halus"
-              className="aspect-[4/5] w-full object-cover transition-transform duration-[2s] hover:scale-[1.03]"
-              loading="lazy"
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[radial-gradient(120%_100%_at_50%_0%,rgba(212,175,55,0.16),transparent_58%),linear-gradient(165deg,#161616,#0b0b0b)]">
+            <div className="flex aspect-[4/5] items-center justify-center p-8 sm:p-10">
+              <img
+                src={brandLogo}
+                alt="Logo Emaspedia — buyback emas & logam mulia"
+                className="max-h-full w-full object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.6)] transition-transform duration-[2s] hover:scale-[1.03]"
+                loading="lazy"
+              />
+            </div>
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/70 to-transparent"
+              aria-hidden="true"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" aria-hidden="true" />
           </div>
 
-          <div className="glass absolute -right-3 bottom-8 left-8 rounded-xl p-5 sm:-right-8 sm:left-auto sm:w-[270px]">
-            <p className="font-serif text-[1.45rem] leading-snug text-white italic">
+          <div className="glass relative z-10 mx-4 -mt-10 rounded-xl p-5 sm:mx-8">
+            <p className="text-center font-serif text-[1.35rem] leading-snug text-white italic sm:text-[1.45rem]">
               “Kemurnian adalah janji, bukan sekadar klaim.”
             </p>
-            <div className="mt-4 flex items-center gap-3 border-t border-white/10 pt-3">
-              <span className="h-8 w-8 rounded-full bg-gold/15 ring-1 ring-gold/30" aria-hidden="true" />
-              <div>
-                <p className="text-[12px] font-medium text-white">Ardhana Wijaya</p>
-                <p className="font-mono text-[11px] tracking-[0.1em] text-muted uppercase">Founder Emaspedia</p>
-              </div>
-            </div>
           </div>
         </Reveal>
 

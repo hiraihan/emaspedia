@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   Calculator,
@@ -22,6 +22,41 @@ import Button from '../ui/Button'
 const quickWeights = [0.5, 1, 2, 5, 10, 25, 50, 100]
 
 const withinRange = (value) => Math.min(Math.max(value, 0.5), 100)
+
+// Mengecilkan ukuran font nominal agar angka rupiah panjang tidak terpotong.
+function FitAmount({ value, className = '' }) {
+  const ref = useRef(null)
+
+  useLayoutEffect(() => {
+    const el = ref.current
+    const parent = el?.parentElement
+    if (!el || !parent) return undefined
+
+    const fit = () => {
+      el.style.fontSize = ''
+      const max = parent.clientWidth
+      if (!max) return
+      let size = parseFloat(getComputedStyle(el).fontSize)
+      let guard = 0
+      while (el.scrollWidth > max && size > 14 && guard < 60) {
+        size -= 1
+        el.style.fontSize = `${size}px`
+        guard += 1
+      }
+    }
+
+    fit()
+    const observer = new ResizeObserver(fit)
+    observer.observe(parent)
+    return () => observer.disconnect()
+  }, [value])
+
+  return (
+    <p ref={ref} className={className}>
+      {value}
+    </p>
+  )
+}
 
 // Menerima "10,5", "10.5", maupun "1.000,5".
 function parseAmount(raw) {
@@ -424,9 +459,10 @@ export default function GoldCalculator({ className = '' }) {
                 className="flex flex-1 flex-col pt-7"
               >
                 <p className="font-mono text-[11px] tracking-[0.1em] text-muted uppercase">Estimasi nilai emas</p>
-                <p className="gold-text nums mt-2 whitespace-nowrap font-serif text-[2rem] leading-none sm:text-[2.8rem]">
-                  {rupiah(result.value)}
-                </p>
+                <FitAmount
+                  value={rupiah(result.value)}
+                  className="gold-text nums mt-2 whitespace-nowrap font-serif text-[2rem] leading-none sm:text-[2.8rem]"
+                />
                 <p className="mt-2.5 text-[12px] leading-relaxed text-muted">
                   {formatGram(result.weight)} · {result.typeLabel} · {result.variantLabel}
                 </p>
