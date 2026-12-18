@@ -68,7 +68,9 @@ export default function AboutPreview() {
           </p>
           <p className="mt-4 text-[14.5px] leading-[1.8] text-muted sm:text-[15px]">
             Dari emas batangan untuk investasi hingga perhiasan untuk momen istimewa, setiap koleksi
-            dipilih dengan cermat dan disertai panduan yang jujur.
+            dipilih dengan cermat dan disertai panduan yang jujur. Kami juga menerima emas perhiasan
+            dan logam mulia dalam kondisi apa pun — tanpa surat sekalipun — dengan harga yang dihitung
+            dari kadar dan berat.
           </p>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-3">

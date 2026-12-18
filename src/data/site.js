@@ -24,7 +24,7 @@ export const contactInfo = {
 export const socials = [
   { name: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/official.emaspedia/' },
   { name: 'TikTok', icon: 'tiktok', href: 'https://www.tiktok.com/@emaspedia' },
-  { name: 'Facebook', icon: 'facebook', href: 'https://facebook.com/emaspedia' },
+  { name: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/emaspediaCom' },
 ]
 
 export const brand = {

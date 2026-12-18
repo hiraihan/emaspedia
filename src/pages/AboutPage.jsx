@@ -2,18 +2,22 @@ import {
   ArrowRight,
   Award,
   Check,
+  Coins,
   Compass,
   Eye,
   Gem,
+  HandCoins,
   HeartHandshake,
   Scale,
   ScanLine,
   ShieldCheck,
   Sparkles,
   Target,
+  Wallet,
 } from 'lucide-react'
-import jewelry from '../assets/jewelry.jpg'
+import brandLogo from '../assets/logo-brand.webp'
 import goldDetail from '../assets/gold-detail.jpg'
+import xrfAnalyzer from '../assets/xrf-analyzer.jpg'
 import Button from '../components/ui/Button'
 import PageHero from '../components/ui/PageHero'
 import Reveal from '../components/ui/Reveal'
@@ -86,6 +90,40 @@ const milestones = [
   },
 ]
 
+const services = [
+  {
+    icon: HandCoins,
+    title: 'Jual emas segala kondisi',
+    description:
+      'Perhiasan emas, emas tanpa surat, surat luar kota atau luar negeri, emas rusak berbagai kadar, hingga batangan bermerk maupun non-merk — kami beli sesuai kadar dan berat, tanpa potongan.',
+  },
+  {
+    icon: Coins,
+    title: 'Jual beli logam mulia',
+    description:
+      'Melayani jual beli logam mulia Antam, UBS, Dinar, King Halim, Gift Series, dan emas batangan lain dengan harga pasaran hari ini.',
+  },
+  {
+    icon: ScanLine,
+    title: 'Cek kadar & timbang gratis',
+    description:
+      'Timbang digital dilakukan di depan Anda dan kadar emas diuji dengan mesin XRF — gratis saat berkunjung ke cabang.',
+  },
+  {
+    icon: Wallet,
+    title: 'Pembayaran aman & COD',
+    description:
+      'Pembayaran tunai atau transfer M-Banking langsung di lokasi (BCA, BNI, Mandiri, BRI, BSI). Layanan COD tersedia untuk area Yogyakarta–Jawa Tengah.',
+  },
+]
+
+const servicePerks = [
+  'Harga terbaik sesuai kadar, bukan jenis, kondisi, atau model',
+  'Timbang digital di depan Anda',
+  'Toko fisik nyata di Google Maps',
+  'Cek kadar & timbang gratis',
+]
+
 const xrfPoints = [
   {
     title: 'Akurasi kadar',
@@ -138,22 +176,24 @@ export default function AboutPage() {
           <Reveal className="relative mx-auto w-full max-w-md lg:mx-0">
             <div className="absolute -top-4 -left-4 h-32 w-32 border-t border-l border-gold/25" aria-hidden="true" />
             <div className="absolute -right-4 -bottom-4 h-32 w-32 border-r border-b border-gold/25" aria-hidden="true" />
-            <div className="relative overflow-hidden rounded-2xl border border-white/[0.09]">
-              <img
-                src={jewelry}
-                alt="Koleksi perhiasan emas Emaspedia"
-                className="aspect-[4/5] w-full object-cover"
-                loading="lazy"
+            <div className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[radial-gradient(120%_100%_at_50%_0%,rgba(212,175,55,0.16),transparent_58%),linear-gradient(165deg,#161616,#0b0b0b)]">
+              <div className="flex aspect-[4/5] items-center justify-center p-8 sm:p-10">
+                <img
+                  src={brandLogo}
+                  alt="Logo Emaspedia — buyback emas & logam mulia"
+                  className="max-h-full w-full object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.6)] transition-transform duration-[2s] hover:scale-[1.03]"
+                  loading="lazy"
+                />
+              </div>
+              <div
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/70 to-transparent"
+                aria-hidden="true"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" aria-hidden="true" />
             </div>
-            <div className="glass absolute -right-3 bottom-8 left-8 rounded-xl p-5 sm:-right-8 sm:left-auto sm:w-[250px]">
+            <div className="glass relative z-10 mx-4 -mt-10 rounded-xl p-5 sm:mx-8">
               <Award className="h-5 w-5 text-gold" strokeWidth={1.5} aria-hidden="true" />
-              <p className="mt-3 font-serif text-[1.35rem] leading-snug text-white italic">
+              <p className="mt-3 text-center font-serif text-[1.35rem] leading-snug text-white italic sm:text-[1.45rem]">
                 “Kemurnian adalah janji, bukan sekadar klaim.”
-              </p>
-              <p className="mt-3 font-mono text-[11px] tracking-[0.08em] text-muted uppercase">
-                Ardhana Wijaya · Founder
               </p>
             </div>
           </Reveal>
@@ -171,7 +211,9 @@ export default function AboutPage() {
             <p className="mt-6 text-[14.5px] leading-relaxed text-white/90">
               Pendiri Emaspedia membuka cabang pertama di Seturan pada 2020 setelah melihat banyak orang
               membeli emas tanpa benar-benar memahami apa yang mereka miliki. Harga sering berubah tanpa
-              penjelasan, dan nilai buyback kerap menjadi kejutan.
+              penjelasan, dan nilai buyback kerap menjadi kejutan. Dari pengalaman itu, Emaspedia hadir
+              sebagai portal edukasi, informasi, dan layanan buyback emas perhiasan serta logam mulia
+              segala kondisi.
             </p>
             <p className="mt-4 text-[14.5px] leading-relaxed text-muted">
               Kami memilih arah yang berbeda: menjelaskan dengan sabar, menguji kadar dengan mesin XRF,
@@ -196,18 +238,67 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="section-pad relative overflow-hidden border-t border-white/[0.06]">
+        <div className="container-lux">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Layanan Kami"
+              title={
+                <>
+                  Ada yang bisa kami
+                  <br className="hidden sm:block" /> <span className="gold-text">bantu?</span>
+                </>
+              }
+              description="Solusi cepat, mudah, aman, dan terpercaya untuk kebutuhan emas Anda — mulai dari menjual emas tanpa surat hingga jual beli logam mulia."
+              className="max-w-2xl"
+            />
+          </Reveal>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {services.map((service, index) => {
+              const Icon = service.icon
+              return (
+                <Reveal key={service.title} delay={index * 0.06}>
+                  <div className="card-lux group h-full rounded-2xl p-6 transition-colors duration-300 hover:border-gold/30">
+                    <div className="flex items-start justify-between">
+                      <span className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-white/[0.02] text-gold transition group-hover:border-gold/30">
+                        <Icon className="h-4.5 w-4.5" strokeWidth={1.5} aria-hidden="true" />
+                      </span>
+                      <span className="font-mono text-[11px] tracking-[0.1em] text-muted/85">0{index + 1}</span>
+                    </div>
+                    <h3 className="mt-5 font-serif text-[1.25rem] leading-snug text-white">{service.title}</h3>
+                    <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{service.description}</p>
+                  </div>
+                </Reveal>
+              )
+            })}
+          </div>
+
+          <Reveal delay={0.1}>
+            <div className="mt-4 grid gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] px-6 py-5 sm:grid-cols-2 lg:grid-cols-4">
+              {servicePerks.map((perk) => (
+                <span key={perk} className="flex items-start gap-2 text-[12.5px] leading-relaxed text-white/80">
+                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" strokeWidth={2.2} aria-hidden="true" />
+                  {perk}
+                </span>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="relative overflow-hidden border-y border-white/[0.06] bg-deep py-20 md:py-28">
         <div className="grid-lines absolute inset-0 opacity-25" aria-hidden="true" />
         <div className="container-lux relative grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <Reveal>
             <div className="relative overflow-hidden rounded-2xl border border-white/10">
               <img
-                src={goldDetail}
+                src={xrfAnalyzer}
                 alt="Pengujian kadar emas dengan mesin XRF di Emaspedia"
                 className="h-[320px] w-full object-cover sm:h-[380px]"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" aria-hidden="true" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" aria-hidden="true" />
               <div className="absolute right-5 bottom-5 left-5 flex items-center gap-3 rounded-xl border border-gold/25 bg-ink/70 p-4 backdrop-blur">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-gold/30 bg-gold/10 text-gold">
                   <ScanLine className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
@@ -394,12 +485,12 @@ export default function AboutPage() {
             <div className="relative overflow-hidden rounded-2xl border border-white/10">
               <img
                 src={goldDetail}
-                alt="Detail perhiasan emas dengan latar gelap"
-                className="h-[380px] w-full object-cover sm:h-[420px]"
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-ink/20" aria-hidden="true" />
-              <div className="absolute inset-0 flex items-center p-8 sm:p-12 lg:p-16">
+              <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/30" aria-hidden="true" />
+              <div className="relative flex items-center p-8 sm:p-12 lg:min-h-[420px] lg:p-16">
                 <div className="max-w-lg">
                   <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.1em] text-gold uppercase">
                     <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />

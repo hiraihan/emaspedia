@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, BadgeCheck, Calculator, Clock, Gem, HandCoins, MapPin, ScanLine, TrendingUp } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Calculator, Gem, HandCoins, MapPin, ScanLine, TrendingUp } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import storefront from '../../assets/storefront.webp'
 import { useSiteData } from '../../context/SiteDataContext'
@@ -176,10 +176,6 @@ export default function Hero() {
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-3 w-3 text-gold/70" strokeWidth={1.6} aria-hidden="true" />
                 {branches.length} cabang resmi
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3 w-3 text-gold/70" strokeWidth={1.6} aria-hidden="true" />
-                Buka setiap hari
               </span>
             </motion.div>
           </div>
