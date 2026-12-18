@@ -69,7 +69,7 @@ function parseAmount(raw) {
 }
 
 export default function GoldCalculator({ className = '' }) {
-  const { bullionBars, jewelryKarats, variantsFor, findVariant, contactInfo } = useSiteData()
+  const { bullionBars, jewelryKarats, variantsFor, findVariant, contactInfo, trackPriceCheck } = useSiteData()
   const uid = useId().replace(/:/g, '')
   const [metalType, setMetalType] = useState('bullion')
   const [variantId, setVariantId] = useState(bullionBars[0]?.id ?? 'lm-antam-2026')
@@ -119,6 +119,7 @@ export default function GoldCalculator({ className = '' }) {
       purity: variant.purity,
       signature,
     })
+    trackPriceCheck('/kalkulator', `Kalkulator ${metalTypeLabel(metalType)} ${variant.label}`)
   }
 
   const handleReset = () => {

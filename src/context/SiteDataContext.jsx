@@ -27,6 +27,85 @@ import {
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
 
+const ROUTE_MENU_META = {
+  '/': { menuId: 'menu-beranda', menuLabel: 'Beranda' },
+  '/harga-emas': { menuId: 'menu-harga', menuLabel: 'Harga Emas' },
+  '/kalkulator': { menuId: 'menu-kalkulator', menuLabel: 'Kalkulator Emas' },
+  '/testimoni': { menuId: 'menu-testimoni', menuLabel: 'Testimoni' },
+  '/lokasi-cabang': { menuId: 'menu-cabang', menuLabel: 'Lokasi Cabang' },
+  '/tentang': { menuId: 'menu-tentang', menuLabel: 'Tentang Kami' },
+  '/kontak': { menuId: 'menu-kontak', menuLabel: 'Kontak' },
+}
+
+function generateClientId(prefix) {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return `${prefix}-${crypto.randomUUID()}`
+  }
+  return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
+}
+
+function getVisitorId() {
+  try {
+    let vid = localStorage.getItem('emaspedia_vid')
+    if (!vid) {
+      vid = generateClientId('v')
+      localStorage.setItem('emaspedia_vid', vid)
+    }
+    return vid
+  } catch {
+    return generateClientId('v')
+  }
+}
+
+function getSessionId() {
+  try {
+    let sid = sessionStorage.getItem('emaspedia_sid')
+    if (!sid) {
+      sid = generateClientId('s')
+      sessionStorage.setItem('emaspedia_sid', sid)
+    }
+    return sid
+  } catch {
+    return generateClientId('s')
+  }
+}
+
+function detectChannel() {
+  try {
+    const saved = sessionStorage.getItem('emaspedia_channel')
+    if (saved) return saved
+
+    const params = new URLSearchParams(window.location.search)
+    const utm = (params.get('utm_source') || '').toLowerCase()
+    const ref = (document.referrer || '').toLowerCase()
+
+    let channel = 'organic'
+    if (utm.includes('ig') || utm.includes('instagram') || ref.includes('instagram.com') || ref.includes('l.instagram.com')) {
+      channel = 'instagram'
+    } else if (utm.includes('wa') || utm.includes('whatsapp') || ref.includes('wa.me') || ref.includes('whatsapp.com')) {
+      channel = 'whatsapp'
+    }
+
+    sessionStorage.setItem('emaspedia_channel', channel)
+    return channel
+  } catch {
+    return 'organic'
+  }
+}
+
+function detectDeviceType() {
+  if (typeof window === 'undefined') return 'desktop'
+  if (window.innerWidth < 768) return 'mobile'
+  if (typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) {
+    return 'mobile'
+  }
+  return 'desktop'
+}
+
+function resolveMenuMeta(pathname) {
+  return ROUTE_MENU_META[pathname] ?? { menuId: 'menu-beranda', menuLabel: 'Beranda' }
+}
+
 const DEFAULT_HERO = {
   announcementEnabled: false,
   announcementText:
@@ -273,23 +352,98 @@ export function SiteDataProvider({ children }) {
     }
   }, [])
 
-  const trackMenuClick = useCallback((menuId, menuLabel) => {
-    if (!menuId || !menuLabel) return
+  const trackEvent = useCallback(({ eventType, path, menuId, menuLabel, durationSec = 0 }) => {
+    if (!eventType) return
+    const targetPath = path || (typeof window !== 'undefined' ? window.location.pathname : '/')
+    const meta = resolveMenuMeta(targetPath)
     try {
-      void fetch(`${API_BASE}/api/v1/public/events/menu-click`, {
+      void fetch(`${API_BASE}/api/v1/public/events/track`, {
         method: 'POST',
         keepalive: true,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          menuId,
-          menuLabel,
-          source: 'Website Publik',
+          eventType,
+          visitorId: getVisitorId(),
+          sessionId: getSessionId(),
+          path: targetPath,
+          menuId: menuId || meta.menuId,
+          menuLabel: menuLabel || meta.menuLabel,
+          channel: detectChannel(),
+          deviceType: detectDeviceType(),
+          durationSec: Math.max(0, Math.round(durationSec)),
         }),
       })
     } catch {
       // Non-blocking analytics
     }
   }, [])
+
+  const trackMenuClick = useCallback(
+    (menuId, menuLabel) => {
+      if (!menuId || !menuLabel) return
+      trackEvent({
+        eventType: 'menu_click',
+        path: typeof window !== 'undefined' ? window.location.pathname : '/',
+        menuId,
+        menuLabel,
+      })
+    },
+    [trackEvent],
+  )
+
+  const trackPageView = useCallback(
+    (pathname) => {
+      const meta = resolveMenuMeta(pathname)
+      trackEvent({
+        eventType: 'page_view',
+        path: pathname,
+        menuId: meta.menuId,
+        menuLabel: meta.menuLabel,
+      })
+    },
+    [trackEvent],
+  )
+
+  const trackPriceCheck = useCallback(
+    (pathname, label = 'Cek Harga Emas') => {
+      const meta = resolveMenuMeta(pathname)
+      trackEvent({
+        eventType: 'price_check',
+        path: pathname,
+        menuId: meta.menuId,
+        menuLabel: label,
+      })
+    },
+    [trackEvent],
+  )
+
+  const trackWhatsappClick = useCallback(
+    (pathname, label = 'Klik Konsultasi WhatsApp') => {
+      const meta = resolveMenuMeta(pathname)
+      trackEvent({
+        eventType: 'whatsapp_click',
+        path: pathname,
+        menuId: meta.menuId,
+        menuLabel: label,
+      })
+    },
+    [trackEvent],
+  )
+
+  const trackPageDuration = useCallback(
+    (pathname, durationSec) => {
+      if (!durationSec || durationSec < 2) return
+      const meta = resolveMenuMeta(pathname)
+      trackEvent({
+        eventType: 'page_duration',
+        path: pathname,
+        menuId: meta.menuId,
+        menuLabel: meta.menuLabel,
+        durationSec,
+      })
+    },
+    [trackEvent],
+  )
 
   const submitContact = useCallback(async ({ nama, whatsapp, subjek, pesan }) => {
     const res = await fetch(`${API_BASE}/api/v1/public/contact`, {
@@ -407,9 +561,22 @@ export function SiteDataProvider({ children }) {
       testimonials,
       testimonialSummary,
       trackMenuClick,
+      trackPageView,
+      trackPriceCheck,
+      trackWhatsappClick,
+      trackPageDuration,
       submitContact,
     }
-  }, [liveData, isLiveSynced, trackMenuClick, submitContact])
+  }, [
+    liveData,
+    isLiveSynced,
+    trackMenuClick,
+    trackPageView,
+    trackPriceCheck,
+    trackWhatsappClick,
+    trackPageDuration,
+    submitContact,
+  ])
 
   return <SiteDataContext.Provider value={value}>{children}</SiteDataContext.Provider>
 }

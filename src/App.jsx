@@ -5,6 +5,7 @@ import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import PageTransition from './components/PageTransition'
 import ScrollToTop from './components/ScrollToTop'
+import { useSiteData } from './context/SiteDataContext'
 import Home from './pages/Home'
 
 const GoldPricePage = lazy(() => import('./pages/GoldPricePage'))
@@ -31,6 +32,7 @@ function RouteFallback() {
 
 function App() {
   const location = useLocation()
+  const { trackPageView, trackPriceCheck, trackWhatsappClick, trackPageDuration } = useSiteData()
 
   useEffect(() => {
     const routeTitles = {
@@ -44,6 +46,51 @@ function App() {
     }
     document.title = routeTitles[location.pathname] ?? 'Halaman Tidak Ditemukan — Emaspedia'
   }, [location.pathname])
+
+  useEffect(() => {
+    const path = location.pathname
+    trackPageView(path)
+    if (path === '/harga-emas') {
+      trackPriceCheck(path, 'Cek Halaman Harga Emas')
+    }
+
+    const enteredAt = Date.now()
+    let sent = false
+    const flushDuration = () => {
+      if (sent) return
+      sent = true
+      const sec = Math.round((Date.now() - enteredAt) / 1000)
+      trackPageDuration(path, sec)
+    }
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        flushDuration()
+      }
+    }
+
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+      flushDuration()
+    }
+  }, [location.pathname, trackPageView, trackPriceCheck, trackPageDuration])
+
+  useEffect(() => {
+    const onDocumentClick = (event) => {
+      const target = event.target
+      if (!(target instanceof Element)) return
+      const anchor = target.closest('a[href]')
+      if (!anchor) return
+      const href = anchor.getAttribute('href') || ''
+      if (href.includes('wa.me') || href.includes('whatsapp.com')) {
+        const label = (anchor.textContent || '').trim() || 'Klik Konsultasi WhatsApp'
+        trackWhatsappClick(window.location.pathname, label)
+      }
+    }
+    document.addEventListener('click', onDocumentClick, { capture: true })
+    return () => document.removeEventListener('click', onDocumentClick, { capture: true })
+  }, [trackWhatsappClick])
 
   return (
     <div className="flex min-h-screen flex-col bg-ink">
