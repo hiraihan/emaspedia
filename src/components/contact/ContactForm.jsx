@@ -3,12 +3,16 @@ import { CheckCircle2, Loader2, Send } from 'lucide-react'
 import { useSiteData } from '../../context/SiteDataContext'
 import Button from '../ui/Button'
 
-const initialForm = { nama: '', email: '', subjek: '', pesan: '' }
+const initialForm = { nama: '', whatsapp: '', subjek: '', pesan: '' }
 
 function validate(values) {
   const errors = {}
   if (values.nama.trim().length < 2) errors.nama = 'Nama minimal 2 karakter.'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = 'Masukkan alamat email yang valid.'
+  const rawWa = values.whatsapp.trim()
+  const waDigits = rawWa.replace(/\D/g, '')
+  if (!rawWa || /[^0-9+\s()-]/.test(rawWa) || waDigits.length < 9 || waDigits.length > 15) {
+    errors.whatsapp = 'Masukkan nomor WhatsApp yang valid (contoh: 0812-3456-7890).'
+  }
   if (values.subjek.trim().length < 3) errors.subjek = 'Subjek minimal 3 karakter.'
   if (values.pesan.trim().length < 10) errors.pesan = 'Pesan minimal 10 karakter.'
   return errors
@@ -66,7 +70,7 @@ export default function ContactForm() {
         <h3 className="mt-6 font-serif text-[1.9rem] leading-tight text-white">Terima kasih, {firstName}.</h3>
         <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-muted">
           Pesan Anda telah diteruskan ke dashboard tim Emaspedia. Advisor kami akan meninjau dan
-          merespons melalui email atau kontak yang Anda berikan.
+          merespons melalui nomor WhatsApp yang Anda berikan.
         </p>
         <p className="mt-4 font-mono text-[11px] tracking-[0.08em] text-gold-light uppercase">
           Terkirim ke sistem Emaspedia
@@ -130,23 +134,24 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="contact-email" className="label-lux">
-            Alamat Email
+          <label htmlFor="contact-whatsapp" className="label-lux">
+            Nomor WhatsApp
           </label>
           <input
-            id="contact-email"
-            type="email"
-            value={form.email}
-            onChange={updateField('email')}
-            placeholder="nama@email.com"
-            autoComplete="email"
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? 'error-email' : undefined}
-            className={`input-lux ${errors.email ? 'border-danger/70' : ''}`}
+            id="contact-whatsapp"
+            type="tel"
+            inputMode="tel"
+            value={form.whatsapp}
+            onChange={updateField('whatsapp')}
+            placeholder="Contoh: 0812-3456-7890"
+            autoComplete="tel"
+            aria-invalid={Boolean(errors.whatsapp)}
+            aria-describedby={errors.whatsapp ? 'error-whatsapp' : undefined}
+            className={`input-lux ${errors.whatsapp ? 'border-danger/70' : ''}`}
           />
-          {errors.email ? (
-            <p id="error-email" className="mt-1.5 text-[12px] text-danger">
-              {errors.email}
+          {errors.whatsapp ? (
+            <p id="error-whatsapp" className="mt-1.5 text-[12px] text-danger">
+              {errors.whatsapp}
             </p>
           ) : null}
         </div>

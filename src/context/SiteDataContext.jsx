@@ -291,13 +291,13 @@ export function SiteDataProvider({ children }) {
     }
   }, [])
 
-  const submitContact = useCallback(async ({ nama, email, subjek, pesan }) => {
+  const submitContact = useCallback(async ({ nama, whatsapp, subjek, pesan }) => {
     const res = await fetch(`${API_BASE}/api/v1/public/contact`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name: nama,
-        email,
+        whatsapp,
         subject: subjek,
         message: pesan,
       }),
