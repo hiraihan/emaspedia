@@ -22,7 +22,7 @@ function ColumnTitle({ children }) {
 }
 
 export default function Footer() {
-  const { brand, contactInfo, navLinks, trackMenuClick } = useSiteData()
+  const { brand, contactInfo, navLinks } = useSiteData()
 
   return (
     <footer className="relative overflow-hidden border-t border-white/[0.06] bg-ink">
@@ -47,7 +47,6 @@ export default function Footer() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    onClick={() => trackMenuClick(link.id, link.label)}
                     className="inline-block py-0.5 text-[13.5px] leading-snug text-muted transition-colors hover:text-gold-light"
                   >
                     {link.label}

@@ -26,7 +26,7 @@ function splitHeadline(text) {
 }
 
 export default function Hero() {
-  const { hero, brand, gold, priceForWeight, branches, trackMenuClick } = useSiteData()
+  const { hero, brand, gold, priceForWeight, branches } = useSiteData()
   const reduceMotion = useReducedMotion()
   const [headlinePrimary, headlineAccent] = splitHeadline(hero.headline)
 
@@ -122,7 +122,6 @@ export default function Hero() {
                 size="lg"
                 iconRight={ArrowRight}
                 className="w-full sm:w-auto"
-                onClick={() => trackMenuClick('menu-harga', hero.primaryCtaLabel)}
               >
                 {hero.primaryCtaLabel}
               </Button>
@@ -132,7 +131,6 @@ export default function Hero() {
                 variant="ghost"
                 icon={Calculator}
                 className="w-full sm:w-auto"
-                onClick={() => trackMenuClick('menu-kalkulator', hero.secondaryCtaLabel)}
               >
                 {hero.secondaryCtaLabel}
               </Button>

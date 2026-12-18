@@ -30,9 +30,31 @@ function RouteFallback() {
   )
 }
 
+const APP_BASE_PATH = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
+
+const ROUTE_MENU_META = {
+  '/': { menuId: 'menu-beranda', menuLabel: 'Beranda' },
+  '/harga-emas': { menuId: 'menu-harga', menuLabel: 'Harga Emas' },
+  '/kalkulator': { menuId: 'menu-kalkulator', menuLabel: 'Kalkulator Emas' },
+  '/testimoni': { menuId: 'menu-testimoni', menuLabel: 'Testimoni' },
+  '/lokasi-cabang': { menuId: 'menu-cabang', menuLabel: 'Lokasi Cabang' },
+  '/tentang': { menuId: 'menu-tentang', menuLabel: 'Tentang Kami' },
+  '/kontak': { menuId: 'menu-kontak', menuLabel: 'Kontak' },
+}
+
+function normalizeRoutePath(rawPathname) {
+  let clean = String(rawPathname || '/')
+  if (APP_BASE_PATH && APP_BASE_PATH !== '/' && (clean === APP_BASE_PATH || clean.startsWith(`${APP_BASE_PATH}/`))) {
+    clean = clean.slice(APP_BASE_PATH.length) || '/'
+  }
+  if (!clean.startsWith('/')) clean = `/${clean}`
+  if (clean.length > 1 && clean.endsWith('/')) clean = clean.slice(0, -1)
+  return clean
+}
+
 function App() {
   const location = useLocation()
-  const { trackPageView, trackPriceCheck, trackWhatsappClick, trackPageDuration } = useSiteData()
+  const { trackMenuClick, trackPageView, trackPriceCheck, trackWhatsappClick, trackPageDuration } = useSiteData()
 
   useEffect(() => {
     const routeTitles = {
@@ -85,12 +107,26 @@ function App() {
       const href = anchor.getAttribute('href') || ''
       if (href.includes('wa.me') || href.includes('whatsapp.com')) {
         const label = (anchor.textContent || '').trim() || 'Klik Konsultasi WhatsApp'
-        trackWhatsappClick(window.location.pathname, label)
+        trackWhatsappClick(location.pathname, label)
+        return
+      }
+
+      if (anchor.hasAttribute('download') || anchor.getAttribute('target') === '_blank') return
+      try {
+        const url = new URL(anchor.href, window.location.href)
+        if (url.origin !== window.location.origin) return
+        const destPath = normalizeRoutePath(url.pathname)
+        const meta = ROUTE_MENU_META[destPath]
+        if (meta) {
+          trackMenuClick(meta.menuId, meta.menuLabel, destPath)
+        }
+      } catch {
+        // ignore invalid href
       }
     }
     document.addEventListener('click', onDocumentClick, { capture: true })
     return () => document.removeEventListener('click', onDocumentClick, { capture: true })
-  }, [trackWhatsappClick])
+  }, [location.pathname, trackMenuClick, trackWhatsappClick])
 
   return (
     <div className="flex min-h-screen flex-col bg-ink">

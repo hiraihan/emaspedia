@@ -102,8 +102,25 @@ function detectDeviceType() {
   return 'desktop'
 }
 
+const BASE_PATH = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
+
+function normalizeAppPath(rawPath) {
+  let clean = String(rawPath || '/').split('?')[0].split('#')[0]
+  if (BASE_PATH && BASE_PATH !== '/' && (clean === BASE_PATH || clean.startsWith(`${BASE_PATH}/`))) {
+    clean = clean.slice(BASE_PATH.length) || '/'
+  }
+  if (!clean.startsWith('/')) {
+    clean = `/${clean}`
+  }
+  if (clean.length > 1 && clean.endsWith('/')) {
+    clean = clean.slice(0, -1)
+  }
+  return clean
+}
+
 function resolveMenuMeta(pathname) {
-  return ROUTE_MENU_META[pathname] ?? { menuId: 'menu-beranda', menuLabel: 'Beranda' }
+  const normalized = normalizeAppPath(pathname)
+  return ROUTE_MENU_META[normalized] ?? { menuId: 'menu-beranda', menuLabel: 'Beranda' }
 }
 
 const DEFAULT_HERO = {
@@ -354,12 +371,13 @@ export function SiteDataProvider({ children }) {
 
   const trackEvent = useCallback(({ eventType, path, menuId, menuLabel, durationSec = 0 }) => {
     if (!eventType) return
-    const targetPath = path || (typeof window !== 'undefined' ? window.location.pathname : '/')
+    const targetPath = normalizeAppPath(path || (typeof window !== 'undefined' ? window.location.pathname : '/'))
     const meta = resolveMenuMeta(targetPath)
+    const shouldKeepAlive = eventType === 'page_duration' || eventType === 'whatsapp_click'
     try {
       void fetch(`${API_BASE}/api/v1/public/events/track`, {
         method: 'POST',
-        keepalive: true,
+        keepalive: shouldKeepAlive,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           eventType,
@@ -379,11 +397,11 @@ export function SiteDataProvider({ children }) {
   }, [])
 
   const trackMenuClick = useCallback(
-    (menuId, menuLabel) => {
+    (menuId, menuLabel, targetPath) => {
       if (!menuId || !menuLabel) return
       trackEvent({
         eventType: 'menu_click',
-        path: typeof window !== 'undefined' ? window.location.pathname : '/',
+        path: targetPath ? normalizeAppPath(targetPath) : undefined,
         menuId,
         menuLabel,
       })

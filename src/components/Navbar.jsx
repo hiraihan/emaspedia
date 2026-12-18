@@ -7,7 +7,7 @@ import Logo from './Logo'
 import Button from './ui/Button'
 
 export default function Navbar() {
-  const { navLinks, contactInfo, hero, trackMenuClick } = useSiteData()
+  const { navLinks, contactInfo, hero } = useSiteData()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
@@ -70,7 +70,6 @@ export default function Navbar() {
                 key={link.to}
                 to={link.to}
                 end={link.to === '/'}
-                onClick={() => trackMenuClick(link.id, link.label)}
                 className={({ isActive }) =>
                   `inline-flex h-9 shrink-0 items-center rounded-full px-2 text-[12.5px] tracking-[-0.005em] whitespace-nowrap transition-colors duration-300 xl:px-2.5 xl:text-[13px] 2xl:px-3 2xl:text-[13.5px] ${
                     isActive
@@ -98,7 +97,6 @@ export default function Navbar() {
                 to="/kontak"
                 size="sm"
                 iconRight={ArrowUpRight}
-                onClick={() => trackMenuClick('menu-kontak', 'Konsultasi')}
               >
                 Konsultasi
               </Button>
@@ -156,10 +154,7 @@ export default function Navbar() {
                       <NavLink
                         to={link.to}
                         end={link.to === '/'}
-                        onClick={() => {
-                          setOpen(false)
-                          trackMenuClick(link.id, link.label)
-                        }}
+                        onClick={() => setOpen(false)}
                         className={({ isActive }) =>
                           `group flex items-center gap-3.5 rounded-xl px-3.5 py-3.5 transition-colors duration-300 ${
                             isActive
