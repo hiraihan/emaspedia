@@ -13,10 +13,9 @@ import {
 import {
   metalTypeLabel,
   metalTypes,
-  purityLabel,
 } from '../../data/metals'
 import { useSiteData } from '../../context/SiteDataContext'
-import { formatGram, formatNumber, rupiah } from '../../utils/format'
+import { formatGram, rupiah } from '../../utils/format'
 import Button from '../ui/Button'
 
 const quickWeights = [0.5, 1, 2, 5, 10, 25, 50, 100]
@@ -116,7 +115,6 @@ export default function GoldCalculator({ className = '' }) {
       type: metalType,
       typeLabel: metalTypeLabel(metalType),
       variantLabel: variant.label,
-      purity: variant.purity,
       signature,
     })
     trackPriceCheck('/kalkulator', `Kalkulator ${metalTypeLabel(metalType)} ${variant.label}`)
@@ -227,13 +225,15 @@ export default function GoldCalculator({ className = '' }) {
                       }`}
                     >
                       <span className="block truncate text-[12.5px] font-medium">{bar.label}</span>
-                      <span
-                        className={`mt-0.5 block truncate font-mono text-[11px] ${
-                          active ? 'text-gold-light' : 'text-muted'
-                        }`}
-                      >
-                        {bar.detail}
-                      </span>
+                      {bar.detail ? (
+                        <span
+                          className={`mt-0.5 block truncate font-mono text-[11px] ${
+                            active ? 'text-gold-light' : 'text-muted'
+                          }`}
+                        >
+                          {bar.detail}
+                        </span>
+                      ) : null}
                       <span
                         className={`mt-1 block font-mono text-[11.5px] ${
                           active ? 'text-gold-light' : 'text-white/85'
@@ -262,13 +262,6 @@ export default function GoldCalculator({ className = '' }) {
                       }`}
                     >
                       <span className="block font-sans text-[13px] font-semibold">{item.label}</span>
-                      <span
-                        className={`mt-0.5 block font-mono text-[11px] ${
-                          active ? 'text-gold-light' : 'text-muted'
-                        }`}
-                      >
-                        {formatNumber(item.purity * 100, 1)}%
-                      </span>
                     </button>
                   )
                 })}
@@ -398,7 +391,7 @@ export default function GoldCalculator({ className = '' }) {
                 <div className="min-w-0">
                   <p className="truncate font-serif text-[15.5px] text-white">{rupiah(variant.pricePerGram)}</p>
                   <p className="mt-0.5 truncate font-mono text-[11px] text-muted">
-                    {variant.label} · {purityLabel(variant.purity)} · buyback
+                    {variant.label} · buyback
                   </p>
                 </div>
                 <span className="shrink-0 rounded-full border border-gold/30 bg-gold/[0.08] px-2.5 py-1 font-mono text-[11px] tracking-[0.06em] text-gold-light uppercase">
@@ -480,10 +473,6 @@ export default function GoldCalculator({ className = '' }) {
                   <div className="flex justify-between gap-4">
                     <span className="text-muted">{result.type === 'bullion' ? 'Merek / seri' : 'Kadar'}</span>
                     <span className="text-white">{result.variantLabel}</span>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <span className="text-muted">Kadar logam</span>
-                    <span className="text-white">{purityLabel(result.purity)}</span>
                   </div>
                   <div className="flex justify-between gap-4">
                     <span className="text-muted">Berat</span>

@@ -8,7 +8,6 @@ export const weightOptions = [0.5, 1, 2, 5, 10, 25, 50, 100, 250, 1000]
 
 export const gold = {
   label: 'Emas Batangan 24K',
-  purity: '99,99%',
   updatedAt: '10 Desember 2026, 09.15 WIB',
   updatedTime: '09.15 WIB',
   disclaimer:

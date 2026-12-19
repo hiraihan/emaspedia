@@ -33,6 +33,19 @@ export function formatPercent(value, withSign = true) {
   return `${sign}${number.toFixed(2).replace('.', ',')}%`
 }
 
+export function stripPurityPercent(label) {
+  if (!label) return ''
+  return String(label)
+    .replace(/\b(?:kadar|kemurnian)\s+\d+(?:[.,]\d+)?\s*%/gi, '')
+    .replace(/\d+(?:[.,]\d+)?\s*%/g, '')
+    .replace(/\(\s*\)/g, '')
+    .replace(/(?:\s+[·•|/—–-]\s+){2,}/g, ' · ')
+    .replace(/(\s*[·•|]\s*){2,}/g, ' · ')
+    .replace(/^[\s·•|/—–-]+|[\s·•|/—–-]+$/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+}
+
 export function formatDate(date = new Date()) {
   return new Intl.DateTimeFormat('id-ID', {
     day: 'numeric',

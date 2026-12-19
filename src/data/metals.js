@@ -1,9 +1,6 @@
 import { gold } from './gold'
-import { formatNumber } from '../utils/format'
 
 const roundTo = (value, step = 1000) => Math.round(value / step) * step
-
-export const purityLabel = (purity) => `${formatNumber(purity * 100, purity >= 0.999 ? 2 : 1)}%`
 
 const bullionBase = gold.buybackPerGram
 
@@ -66,7 +63,7 @@ export const jewelryKarats = [
   ...item,
   id: `k${item.karat}`,
   label: `${item.karat}K`,
-  detail: `Kadar ${purityLabel(item.purity)}`,
+  detail: 'Perhiasan',
   pricePerGram: roundTo(jewelryBase * (item.karat / 24)),
 }))
 

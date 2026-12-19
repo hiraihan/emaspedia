@@ -8,7 +8,7 @@ import Reveal from '../components/ui/Reveal'
 import SectionHeading from '../components/ui/SectionHeading'
 import Button from '../components/ui/Button'
 import { useSiteData } from '../context/SiteDataContext'
-import { formatPercent, rupiah } from '../utils/format'
+import { formatPercent, rupiah, stripPurityPercent } from '../utils/format'
 
 export default function GoldPricePage() {
   const { gold, goldPrices, goldSeries, marketStats, isLiveSynced } = useSiteData()
@@ -210,6 +210,7 @@ export default function GoldPricePage() {
                       {filteredPrices.map((item) => {
                         const diff = (item.sellPrice ?? 0) - (item.previousSellPrice ?? item.sellPrice ?? 0)
                         const pct = item.previousSellPrice > 0 ? (diff / item.previousSellPrice) * 100 : 0
+                        const note = stripPurityPercent(item.purityLabel)
                         return (
                           <tr
                             key={item.id}
@@ -219,9 +220,11 @@ export default function GoldPricePage() {
                               <span className="font-serif text-[15px] font-medium text-white">
                                 {item.karat}
                               </span>
-                              <span className="mt-0.5 block text-[12px] text-muted">
-                                {item.purityLabel}
-                              </span>
+                              {note ? (
+                                <span className="mt-0.5 block text-[12px] text-muted">
+                                  {note}
+                                </span>
+                              ) : null}
                             </td>
                             <td className="px-5 py-4">
                               <span className="inline-flex rounded-full border border-gold/25 bg-gold/[0.06] px-2.5 py-1 font-mono text-[11px] text-gold-light">

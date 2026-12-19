@@ -12,8 +12,8 @@ import {
 import {
   bullionBars as defaultBullionBars,
   jewelryKarats as defaultJewelryKarats,
-  purityLabel,
 } from '../data/metals'
+import { stripPurityPercent } from '../utils/format'
 import {
   brand as defaultBrand,
   contactInfo as defaultContactInfo,
@@ -153,23 +153,23 @@ const DEFAULT_NAV_LINKS = defaultNavLinks.map((link) => {
 })
 
 const DEFAULT_GOLD_PRICES = [
-  { id: 'lm-antam-2026', karat: 'Antam 2026', purityLabel: '99,99% · Certicard baru', purityRatio: 0.9999, category: 'Logam Mulia', sellPrice: 1485000, buybackPrice: 1372000, previousSellPrice: 1472500, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'lm-antam-retro', karat: 'Antam Retro', purityLabel: '99,99% · Non-RM', purityRatio: 0.9999, category: 'Logam Mulia', sellPrice: 1463000, buybackPrice: 1351000, previousSellPrice: 1451000, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'lm-antam-old', karat: 'Antam Old', purityLabel: '99,99% · Seri lama', purityRatio: 0.9999, category: 'Logam Mulia', sellPrice: 1440000, buybackPrice: 1331000, previousSellPrice: 1428000, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'lm-harta-ubs', karat: 'Harta / UBS', purityLabel: '99,9% · Galeri24 & ritel', purityRatio: 0.999, category: 'Logam Mulia', sellPrice: 1455000, buybackPrice: 1345000, previousSellPrice: 1443000, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'lm-brand-lain', karat: 'Brand lain', purityLabel: '99,9% · Tanpa sertifikat', purityRatio: 0.999, category: 'Logam Mulia', sellPrice: 1418000, buybackPrice: 1310000, previousSellPrice: 1406000, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'k24', karat: '24K', purityLabel: 'Kadar 99,9%', purityRatio: 0.999, category: 'Perhiasan', sellPrice: 1365000, buybackPrice: 1262000, previousSellPrice: 1354000, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'k23', karat: '23K', purityLabel: 'Kadar 95,8%', purityRatio: 0.958, category: 'Perhiasan', sellPrice: 1308000, buybackPrice: 1209000, previousSellPrice: 1297000, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'k22', karat: '22K', purityLabel: 'Kadar 91,6%', purityRatio: 0.916, category: 'Perhiasan', sellPrice: 1251000, buybackPrice: 1157000, previousSellPrice: 1241000, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'k21', karat: '21K', purityLabel: 'Kadar 87,5%', purityRatio: 0.875, category: 'Perhiasan', sellPrice: 1194000, buybackPrice: 1104000, previousSellPrice: 1184000, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'k20', karat: '20K', purityLabel: 'Kadar 83,3%', purityRatio: 0.833, category: 'Perhiasan', sellPrice: 1137000, buybackPrice: 1052000, previousSellPrice: 1128000, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'k18', karat: '18K', purityLabel: 'Kadar 75,0%', purityRatio: 0.75, category: 'Perhiasan', sellPrice: 1024000, buybackPrice: 947000, previousSellPrice: 1015000, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'k17', karat: '17K', purityLabel: 'Kadar 70,8%', purityRatio: 0.708, category: 'Perhiasan', sellPrice: 967000, buybackPrice: 894000, previousSellPrice: 959000, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'k16', karat: '16K', purityLabel: 'Kadar 66,7%', purityRatio: 0.667, category: 'Perhiasan', sellPrice: 910000, buybackPrice: 841000, previousSellPrice: 902000, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'k14', karat: '14K', purityLabel: 'Kadar 58,5%', purityRatio: 0.585, category: 'Perhiasan', sellPrice: 796000, buybackPrice: 736000, previousSellPrice: 789000, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'k12', karat: '12K', purityLabel: 'Kadar 50,0%', purityRatio: 0.5, category: 'Perhiasan', sellPrice: 683000, buybackPrice: 631000, previousSellPrice: 677000, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'k10', karat: '10K', purityLabel: 'Kadar 41,7%', purityRatio: 0.417, category: 'Perhiasan', sellPrice: 569000, buybackPrice: 526000, previousSellPrice: 564000, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'k8', karat: '8K', purityLabel: 'Kadar 33,3%', purityRatio: 0.333, category: 'Perhiasan', sellPrice: 455000, buybackPrice: 421000, previousSellPrice: 451000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'lm-antam-2026', karat: 'Antam 2026', purityLabel: 'Certicard baru', purityRatio: 0.9999, category: 'Logam Mulia', sellPrice: 1485000, buybackPrice: 1372000, previousSellPrice: 1472500, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'lm-antam-retro', karat: 'Antam Retro', purityLabel: 'Non-RM', purityRatio: 0.9999, category: 'Logam Mulia', sellPrice: 1463000, buybackPrice: 1351000, previousSellPrice: 1451000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'lm-antam-old', karat: 'Antam Old', purityLabel: 'Seri lama', purityRatio: 0.9999, category: 'Logam Mulia', sellPrice: 1440000, buybackPrice: 1331000, previousSellPrice: 1428000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'lm-harta-ubs', karat: 'Harta / UBS', purityLabel: 'Galeri24 & ritel', purityRatio: 0.999, category: 'Logam Mulia', sellPrice: 1455000, buybackPrice: 1345000, previousSellPrice: 1443000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'lm-brand-lain', karat: 'Brand lain', purityLabel: 'Tanpa sertifikat', purityRatio: 0.999, category: 'Logam Mulia', sellPrice: 1418000, buybackPrice: 1310000, previousSellPrice: 1406000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'k24', karat: '24K', purityLabel: '', purityRatio: 0.999, category: 'Perhiasan', sellPrice: 1365000, buybackPrice: 1262000, previousSellPrice: 1354000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'k23', karat: '23K', purityLabel: '', purityRatio: 0.958, category: 'Perhiasan', sellPrice: 1308000, buybackPrice: 1209000, previousSellPrice: 1297000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'k22', karat: '22K', purityLabel: '', purityRatio: 0.916, category: 'Perhiasan', sellPrice: 1251000, buybackPrice: 1157000, previousSellPrice: 1241000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'k21', karat: '21K', purityLabel: '', purityRatio: 0.875, category: 'Perhiasan', sellPrice: 1194000, buybackPrice: 1104000, previousSellPrice: 1184000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'k20', karat: '20K', purityLabel: '', purityRatio: 0.833, category: 'Perhiasan', sellPrice: 1137000, buybackPrice: 1052000, previousSellPrice: 1128000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'k18', karat: '18K', purityLabel: '', purityRatio: 0.75, category: 'Perhiasan', sellPrice: 1024000, buybackPrice: 947000, previousSellPrice: 1015000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'k17', karat: '17K', purityLabel: '', purityRatio: 0.708, category: 'Perhiasan', sellPrice: 967000, buybackPrice: 894000, previousSellPrice: 959000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'k16', karat: '16K', purityLabel: '', purityRatio: 0.667, category: 'Perhiasan', sellPrice: 910000, buybackPrice: 841000, previousSellPrice: 902000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'k14', karat: '14K', purityLabel: '', purityRatio: 0.585, category: 'Perhiasan', sellPrice: 796000, buybackPrice: 736000, previousSellPrice: 789000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'k12', karat: '12K', purityLabel: '', purityRatio: 0.5, category: 'Perhiasan', sellPrice: 683000, buybackPrice: 631000, previousSellPrice: 677000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'k10', karat: '10K', purityLabel: '', purityRatio: 0.417, category: 'Perhiasan', sellPrice: 569000, buybackPrice: 526000, previousSellPrice: 564000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'k8', karat: '8K', purityLabel: '', purityRatio: 0.333, category: 'Perhiasan', sellPrice: 455000, buybackPrice: 421000, previousSellPrice: 451000, updatedAt: '16 Des 2026, 09.15' },
 ]
 
 const roundTo = (value, step = 500) => Math.round(value / step) * step
@@ -285,18 +285,14 @@ function buildMetalsModel(goldPrices) {
 
   const bullionBars =
     bullionRows.length > 0
-      ? bullionRows.map((p) => {
-          const detailParts = String(p.purityLabel || '').split('·')
-          const detail = detailParts.length > 1 ? detailParts.slice(1).join('·').trim() : p.purityLabel
-          return {
-            id: p.id,
-            label: p.karat,
-            detail: detail || `${purityLabel(p.purityRatio)}`,
-            purity: p.purityRatio,
-            pricePerGram: p.buybackPrice,
-            sellPrice: p.sellPrice,
-          }
-        })
+      ? bullionRows.map((p) => ({
+          id: p.id,
+          label: p.karat,
+          detail: stripPurityPercent(p.purityLabel),
+          purity: p.purityRatio,
+          pricePerGram: p.buybackPrice,
+          sellPrice: p.sellPrice,
+        }))
       : defaultBullionBars
 
   const jewelryKarats =
@@ -308,7 +304,7 @@ function buildMetalsModel(goldPrices) {
             id: p.id,
             karat,
             label: p.karat,
-            detail: p.purityLabel || `Kadar ${purityLabel(p.purityRatio)}`,
+            detail: stripPurityPercent(p.purityLabel),
             purity: p.purityRatio,
             pricePerGram: p.buybackPrice,
             sellPrice: p.sellPrice,
@@ -531,10 +527,15 @@ export function SiteDataProvider({ children }) {
         ].filter(Boolean)
       : defaultSocials
 
-    const goldPrices =
+    const rawGoldPrices =
       Array.isArray(liveData?.goldPrices) && liveData.goldPrices.length > 0
         ? liveData.goldPrices
         : DEFAULT_GOLD_PRICES
+
+    const goldPrices = rawGoldPrices.map((p) => ({
+      ...p,
+      purityLabel: stripPurityPercent(p.purityLabel),
+    }))
 
     const goldModel = buildGoldModel(goldPrices)
     const metalsModel = buildMetalsModel(goldPrices)
