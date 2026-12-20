@@ -2,10 +2,28 @@ import { useMemo, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Clock, MapPin, MessageCircle, Sparkles } from 'lucide-react'
 import { googleMapsUrl, whatsappUrl } from '../../data/branches'
+import { fillTemplate } from '../../data/siteCustomization'
 import { useSiteData } from '../../context/SiteDataContext'
 import Button from '../ui/Button'
 import MapPlaceholder from '../ui/MapPlaceholder'
 import Modal from '../ui/Modal'
+
+const DEFAULT_MAP_COORDS = '6°12′S 106°49′E'
+
+function buildBranchWhatsappHref(branch, template, brandName, fillTokens) {
+  const baseUrl = whatsappUrl(branch)
+  const raw = String(template ?? '').trim()
+  if (!raw) return baseUrl
+  const text = fillTokens(
+    fillTemplate(raw, {
+      branchName: branch.name ?? '',
+      branchCity: branch.city ?? '',
+      branchShortName: branch.shortName || branch.city || '',
+      brandName: brandName ?? '',
+    }),
+  ).trim()
+  return text ? `${baseUrl}?text=${encodeURIComponent(text)}` : baseUrl
+}
 
 function HoursList({ hours, className = '' }) {
   return (
@@ -21,10 +39,14 @@ function HoursList({ hours, className = '' }) {
 }
 
 export default function BranchExplorer({ limit = null, showFilters = true, className = '' }) {
-  const { branches, branchRegions } = useSiteData()
+  const { branches, branchRegions, brand, customization, fillTokens } = useSiteData()
   const [region, setRegion] = useState('Semua')
   const [selected, setSelected] = useState(null)
   const reduceMotion = useReducedMotion()
+
+  const branchVisitTemplate = customization.whatsapp.branchVisit
+  const customMapCoords = fillTokens(customization.pages.branches.mapCoordinates).trim()
+  const hasCustomMapCoords = Boolean(customMapCoords && customMapCoords !== DEFAULT_MAP_COORDS)
 
   const filtered = useMemo(() => {
     const list = region === 'Semua' ? branches : branches.filter((branch) => branch.region === region)
@@ -72,6 +94,11 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
           >
             <div className="relative h-36 overflow-hidden border-b border-edge">
               <MapPlaceholder className="h-full w-full" label="" showBadge={false} />
+              {hasCustomMapCoords ? (
+                <span className="pointer-events-none absolute right-4 bottom-3 hidden rounded bg-surface-inset px-1.5 font-mono text-[11px] tracking-[0.12em] text-accent-ink sm:block">
+                  {customMapCoords}
+                </span>
+              ) : null}
               <div
                 className="absolute inset-0 bg-gradient-to-t from-surface/95 via-surface/35 to-transparent"
                 aria-hidden="true"
@@ -108,7 +135,7 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
                   </div>
                 </div>
                 <a
-                  href={whatsappUrl(branch)}
+                  href={buildBranchWhatsappHref(branch, branchVisitTemplate, brand.name, fillTokens)}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-2 transition hover:text-accent-ink"
@@ -152,7 +179,7 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
                 Buka di Google Maps
               </Button>
               <Button
-                href={whatsappUrl(selected)}
+                href={buildBranchWhatsappHref(selected, branchVisitTemplate, brand.name, fillTokens)}
                 target="_blank"
                 rel="noreferrer"
                 variant="outline"
@@ -167,7 +194,14 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
       >
         {selected ? (
           <div>
-            <MapPlaceholder className="h-44 w-full rounded-2xl border border-edge sm:h-52" />
+            <div className="relative">
+              <MapPlaceholder className="h-44 w-full rounded-2xl border border-edge sm:h-52" />
+              {hasCustomMapCoords ? (
+                <span className="pointer-events-none absolute right-4 bottom-3 hidden rounded bg-surface-inset px-1.5 font-mono text-[11px] tracking-[0.12em] text-accent-ink sm:block">
+                  {customMapCoords}
+                </span>
+              ) : null}
+            </div>
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
               <div>
                 <p className="mb-2 flex items-center gap-2 font-mono text-[11px] tracking-[0.1em] text-accent-ink uppercase">
@@ -186,7 +220,7 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
                 </p>
                 <HoursList hours={selected.hours} className="text-[13px] leading-relaxed text-fg" />
                 <a
-                  href={whatsappUrl(selected)}
+                  href={buildBranchWhatsappHref(selected, branchVisitTemplate, brand.name, fillTokens)}
                   target="_blank"
                   rel="noreferrer"
                   className="mt-3 flex items-center gap-2 text-[13px] text-accent-ink transition hover:text-accent"

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { CheckCircle2, Loader2, Send } from 'lucide-react'
+import { fillTemplate } from '../../data/siteCustomization'
 import { useSiteData } from '../../context/SiteDataContext'
 import Button from '../ui/Button'
 
@@ -19,12 +20,16 @@ function validate(values) {
 }
 
 export default function ContactForm() {
-  const { submitContact } = useSiteData()
+  const { submitContact, customization, fillTokens } = useSiteData()
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
   const [submitError, setSubmitError] = useState('')
   const [status, setStatus] = useState('idle')
   const [firstName, setFirstName] = useState('')
+
+  const formCfg = customization.pages.contact.form
+  const badgeText = fillTokens(formCfg.badge)
+  const successBadgeText = fillTokens(formCfg.successBadge)
 
   const updateField = (field) => (event) => {
     setForm((current) => ({ ...current, [field]: event.target.value }))
@@ -66,14 +71,17 @@ export default function ContactForm() {
           <span className="absolute inset-0 animate-ping rounded-full border border-positive-border [animation-duration:3s]" />
           <CheckCircle2 className="h-7 w-7" strokeWidth={1.4} aria-hidden="true" />
         </span>
-        <h3 className="mt-6 font-serif text-[1.9rem] leading-tight text-fg">Terima kasih, {firstName}.</h3>
+        <h3 className="mt-6 font-serif text-[1.9rem] leading-tight text-fg">
+          {fillTokens(fillTemplate(formCfg.successTitle, { firstName }))}
+        </h3>
         <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-fg-muted">
-          Pesan Anda telah diteruskan ke dashboard tim Emaspedia. Advisor kami akan meninjau dan
-          merespons melalui nomor WhatsApp yang Anda berikan.
+          {fillTokens(formCfg.successBody)}
         </p>
-        <p className="mt-4 font-mono text-[11px] font-medium tracking-[0.08em] text-positive uppercase">
-          Terkirim ke sistem Emaspedia
-        </p>
+        {successBadgeText ? (
+          <p className="mt-4 font-mono text-[11px] font-medium tracking-[0.08em] text-positive uppercase">
+            {successBadgeText}
+          </p>
+        ) : null}
         <Button
           type="button"
           variant="outline"
@@ -81,7 +89,7 @@ export default function ContactForm() {
           className="mt-7"
           onClick={() => setStatus('idle')}
         >
-          Tulis Pesan Lain
+          {fillTokens(formCfg.successResetLabel)}
         </Button>
       </div>
     )
@@ -96,15 +104,17 @@ export default function ContactForm() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-accent-ink uppercase">
-            Formulir Kontak
+            {fillTokens(formCfg.eyebrow)}
           </p>
           <h2 className="mt-2.5 font-serif text-[1.75rem] leading-tight text-fg sm:text-[2rem]">
-            Ada yang bisa kami bantu?
+            {fillTokens(formCfg.title)}
           </h2>
         </div>
-        <span className="rounded-full border border-secondary-border bg-secondary-soft px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-secondary-ink uppercase">
-          Terhubung ke Tim
-        </span>
+        {badgeText ? (
+          <span className="rounded-full border border-secondary-border bg-secondary-soft px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-secondary-ink uppercase">
+            {badgeText}
+          </span>
+        ) : null}
       </div>
 
       {submitError ? (
@@ -211,7 +221,7 @@ export default function ContactForm() {
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-[300px] text-[11.5px] leading-relaxed text-fg-muted">
-          Dengan mengirim pesan, Anda menyetujui penggunaan data untuk keperluan respons oleh advisor Emaspedia.
+          {fillTokens(formCfg.consentText)}
         </p>
         <Button
           type="submit"
@@ -219,7 +229,7 @@ export default function ContactForm() {
           className="shrink-0"
           icon={status === 'sending' ? Loader2 : Send}
         >
-          {status === 'sending' ? 'Mengirim...' : 'Kirim Pesan'}
+          {status === 'sending' ? 'Mengirim...' : fillTokens(formCfg.submitLabel)}
         </Button>
       </div>
     </form>

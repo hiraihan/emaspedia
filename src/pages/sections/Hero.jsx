@@ -1,16 +1,25 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, BadgeCheck, Calculator, Gem, HandCoins, MapPin, ScanLine, TrendingUp } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { ArrowRight, Calculator, TrendingUp } from 'lucide-react'
 import storefront from '../../assets/storefront.webp'
 import { useSiteData } from '../../context/SiteDataContext'
 import { formatPercent, rupiah } from '../../utils/format'
-import Button from '../../components/ui/Button'
+import CmsIcon, { CmsButton, CmsLink } from '../../components/ui/CmsIcon'
 
-const stats = [
-  { icon: Gem, value: '6+', label: 'Tahun pengalaman' },
-  { icon: ScanLine, value: 'XRF', label: 'Uji kadar' },
-  { icon: HandCoins, value: 'Bisa', label: 'Jual emas tanpa surat' },
-]
+const LEGACY_SEEDED_HERO_IMAGE = '/assets/images/hero_gold_atelier_1797324171065.jpg'
+const UNSAFE_IMAGE_SCHEME_RE = /^(?:javascript|vbscript|data\s*:\s*text\/html):/i
+
+function resolveHeroImage(customImageUrl, liveHeroImage, fallback) {
+  const safe = (url) => {
+    const trimmed = String(url ?? '').trim()
+    if (!trimmed || UNSAFE_IMAGE_SCHEME_RE.test(trimmed)) return ''
+    return trimmed
+  }
+  const fromCustomization = safe(customImageUrl)
+  if (fromCustomization) return fromCustomization
+  const fromHero = safe(liveHeroImage)
+  if (fromHero && fromHero !== LEGACY_SEEDED_HERO_IMAGE) return fromHero
+  return fallback
+}
 
 function splitHeadline(text) {
   const raw = String(text ?? '').trim()
@@ -26,9 +35,16 @@ function splitHeadline(text) {
 }
 
 export default function Hero() {
-  const { hero, brand, gold, priceForWeight, branches } = useSiteData()
+  const { hero, brand, gold, priceForWeight, customization, fillTokens } = useSiteData()
   const reduceMotion = useReducedMotion()
   const [headlinePrimary, headlineAccent] = splitHeadline(hero.headline)
+  const heroCfg = customization.home.hero
+
+  const kickerText = fillTokens(heroCfg.kicker).trim() || brand.tagline
+  const heroImageSrc = resolveHeroImage(heroCfg.imageUrl, hero.heroImage, storefront)
+  const heroImageAlt = fillTokens(heroCfg.imageAlt)
+  const visibleStats = (heroCfg.miniStats ?? []).filter((stat) => stat && stat.enabled !== false)
+  const visibleBadges = (heroCfg.badges ?? []).filter((badge) => badge && badge.enabled !== false)
 
   const container = {
     hidden: {},
@@ -50,7 +66,7 @@ export default function Hero() {
       {/* Foto toko full-bleed (desktop), digeser ke kanan agar fasad tidak tertutup teks */}
       <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
         <img
-          src={storefront}
+          src={heroImageSrc}
           alt=""
           className="absolute top-1/2 left-[72vw] h-full max-h-[1100px] w-auto max-w-none -translate-x-[48.5%] -translate-y-1/2 object-cover"
           fetchPriority="high"
@@ -69,7 +85,7 @@ export default function Hero() {
           className="max-w-3xl"
         >
           <motion.p variants={item} className="kicker">
-            {brand.tagline}
+            {kickerText}
           </motion.p>
           <motion.h1
             variants={item}
@@ -84,8 +100,8 @@ export default function Hero() {
 
         <div className="relative mt-5 -mx-6 h-[230px] overflow-hidden sm:-mx-8 sm:h-[320px] lg:hidden">
           <img
-            src={storefront}
-            alt="Cabang Emaspedia saat malam hari"
+            src={heroImageSrc}
+            alt={heroImageAlt}
             className="h-full w-full object-cover object-[center_70%]"
             fetchPriority="high"
           />
@@ -117,97 +133,114 @@ export default function Hero() {
               variants={item}
               className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center"
             >
-              <Button
-                to="/harga-emas"
+              <CmsButton
+                href={heroCfg.primaryCtaHref}
+                fallbackHref="/harga-emas"
                 size="lg"
                 iconRight={ArrowRight}
                 className="w-full sm:w-auto"
               >
                 {hero.primaryCtaLabel}
-              </Button>
-              <Button
-                to="/kalkulator"
+              </CmsButton>
+              <CmsButton
+                href={heroCfg.secondaryCtaHref}
+                fallbackHref="/kalkulator"
                 size="lg"
                 variant="ghost"
                 icon={Calculator}
                 className="w-full sm:w-auto"
               >
                 {hero.secondaryCtaLabel}
-              </Button>
+              </CmsButton>
             </motion.div>
 
-            <motion.div
-              variants={item}
-              className="mt-8 grid grid-cols-3 gap-3 sm:flex sm:items-start sm:gap-7"
-            >
-              {stats.map((stat, index) => {
-                const Icon = stat.icon
-                return (
+            {visibleStats.length > 0 ? (
+              <motion.div
+                variants={item}
+                className="mt-8 grid grid-cols-3 gap-3 sm:flex sm:items-start sm:gap-7"
+              >
+                {visibleStats.map((stat, index) => (
                   <div
-                    key={stat.label}
+                    key={stat.id || `${stat.label}-${index}`}
                     className={`flex items-start gap-2 sm:gap-2.5 ${
                       index > 0 ? 'sm:border-l sm:border-edge sm:pl-7' : ''
                     }`}
                   >
-                    <Icon className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} aria-hidden="true" />
+                    <CmsIcon
+                      name={stat.icon}
+                      className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
                     <div>
                       <p className="font-sans text-[16px] leading-none font-semibold text-fg sm:text-[17px]">
-                        {stat.value}
+                        {fillTokens(stat.value)}
                       </p>
                       <p className="mt-1.5 font-mono text-[11px] leading-[1.4] tracking-[0.06em] text-fg-muted uppercase">
-                        {stat.label}
+                        {fillTokens(stat.label)}
                       </p>
                     </div>
                   </div>
-                )
-              })}
-            </motion.div>
+                ))}
+              </motion.div>
+            ) : null}
 
-            <motion.div
-              variants={item}
-              className="mt-6 flex flex-wrap items-center gap-2.5 font-mono text-[11px] tracking-[0.06em] uppercase"
-            >
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-secondary-border bg-secondary-soft px-3 py-1 font-medium text-secondary-ink">
-                <BadgeCheck className="h-3.5 w-3.5 text-secondary" strokeWidth={1.8} aria-hidden="true" />
-                SNI Standard
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-secondary-border bg-secondary-soft px-3 py-1 font-medium text-secondary-ink">
-                <MapPin className="h-3.5 w-3.5 text-secondary" strokeWidth={1.8} aria-hidden="true" />
-                {branches.length} cabang resmi
-              </span>
-            </motion.div>
+            {visibleBadges.length > 0 ? (
+              <motion.div
+                variants={item}
+                className="mt-6 flex flex-wrap items-center gap-2.5 font-mono text-[11px] tracking-[0.06em] uppercase"
+              >
+                {visibleBadges.map((badge, index) => (
+                  <span
+                    key={badge.id || `${badge.label}-${index}`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-secondary-border bg-secondary-soft px-3 py-1 font-medium text-secondary-ink"
+                  >
+                    <CmsIcon
+                      name={badge.icon}
+                      className="h-3.5 w-3.5 text-secondary"
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                    {fillTokens(badge.label)}
+                  </span>
+                ))}
+              </motion.div>
+            ) : null}
           </div>
 
-          <motion.div variants={item} className="hidden justify-self-end lg:block">
-            <div className="glass flex items-center gap-6 rounded-xl border-t-2 border-t-card-top-accent px-5 py-4">
-              <div>
-                <p className="font-mono text-[11px] tracking-[0.1em] text-fg-muted uppercase">
-                  Harga 1 gram · 24K
-                </p>
-                <p className="nums mt-1.5 font-serif text-[1.6rem] leading-none text-fg">
-                  {rupiah(priceForWeight(1))}
-                </p>
+          {heroCfg.showPriceCard !== false ? (
+            <motion.div variants={item} className="hidden justify-self-end lg:block">
+              <div className="glass flex items-center gap-6 rounded-xl border-t-2 border-t-card-top-accent px-5 py-4">
+                <div>
+                  <p className="font-mono text-[11px] tracking-[0.1em] text-fg-muted uppercase">
+                    {fillTokens(heroCfg.priceCardLabel)}
+                  </p>
+                  <p className="nums mt-1.5 font-serif text-[1.6rem] leading-none text-fg">
+                    {rupiah(priceForWeight(1))}
+                  </p>
+                </div>
+                <span className="h-10 w-px bg-edge-strong" aria-hidden="true" />
+                <div className="flex flex-col items-start gap-1.5">
+                  <span
+                    className={`inline-flex items-center gap-1 font-mono text-[11.5px] font-medium ${
+                      gold.dayChangePct < 0 ? 'text-danger' : 'text-positive'
+                    }`}
+                  >
+                    <TrendingUp className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                    {formatPercent(gold.dayChangePct)}
+                  </span>
+                  <CmsLink
+                    href={heroCfg.priceCardLinkHref}
+                    fallbackHref="/harga-emas"
+                    className="group inline-flex items-center gap-1 font-mono text-[11px] tracking-[0.06em] text-fg-secondary uppercase transition hover:text-accent-ink"
+                  >
+                    {fillTokens(heroCfg.priceCardLinkLabel)}
+                    <ArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                  </CmsLink>
+                </div>
               </div>
-              <span className="h-10 w-px bg-edge-strong" aria-hidden="true" />
-              <div className="flex flex-col items-start gap-1.5">
-                <span
-                  className={`inline-flex items-center gap-1 font-mono text-[11.5px] font-medium ${
-                    gold.dayChangePct < 0 ? 'text-danger' : 'text-positive'
-                  }`}
-                >
-                  <TrendingUp className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-                  {formatPercent(gold.dayChangePct)}
-                </span>
-                <Link
-                  to="/harga-emas"
-                  className="group inline-flex items-center gap-1 font-mono text-[11px] tracking-[0.06em] text-fg-secondary uppercase transition hover:text-accent-ink"
-                >
-                  Hari ini
-                  <ArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          ) : null}
         </motion.div>
       </div>
     </section>

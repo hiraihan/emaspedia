@@ -1,28 +1,28 @@
-import { ArrowRight, ArrowUpRight, Gem, HeartHandshake, ShieldCheck } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import brandLogo from '../../assets/logo-brand.webp'
-import Button from '../../components/ui/Button'
+import CmsIcon, { CmsButton, CmsLink, CmsSplitHeading } from '../../components/ui/CmsIcon'
 import Reveal from '../../components/ui/Reveal'
+import { useSiteData } from '../../context/SiteDataContext'
 
-const values = [
-  {
-    icon: ShieldCheck,
-    title: 'Integritas',
-    description: 'Setiap angka dan sertifikat dapat dipertanggungjawabkan.',
-  },
-  {
-    icon: Gem,
-    title: 'Kemurnian',
-    description: 'Standar fine gold yang diuji kadar dengan mesin XRF.',
-  },
-  {
-    icon: HeartHandshake,
-    title: 'Warisan',
-    description: 'Membantu Anda membangun nilai untuk generasi berikutnya.',
-  },
-]
+const UNSAFE_IMAGE_SCHEME_RE = /^(?:javascript|vbscript|data\s*:\s*text\/html):/i
+
+function resolveImageUrl(customUrl, fallback) {
+  const trimmed = String(customUrl ?? '').trim()
+  if (!trimmed || UNSAFE_IMAGE_SCHEME_RE.test(trimmed)) return fallback
+  return trimmed
+}
 
 export default function AboutPreview() {
+  const { customization, fillTokens } = useSiteData()
+  const cfg = customization.home.aboutPreview
+  const imageSrc = resolveImageUrl(cfg.imageUrl, brandLogo)
+  const quoteText = fillTokens(cfg.quote)
+  const paragraph1 = fillTokens(cfg.paragraph1)
+  const paragraph2 = fillTokens(cfg.paragraph2)
+  const visibleValues = (cfg.values ?? []).filter((value) => value && value.enabled !== false)
+  const primaryCtaLabel = fillTokens(cfg.primaryCtaLabel)
+  const secondaryCtaLabel = fillTokens(cfg.secondaryCtaLabel)
+
   return (
     <section className="relative overflow-hidden border-b border-edge-subtle bg-surface-inset py-20 md:py-32">
       <div className="grid-lines absolute inset-0 opacity-25" aria-hidden="true" />
@@ -40,8 +40,8 @@ export default function AboutPreview() {
           >
             <div className="flex aspect-[4/5] items-center justify-center p-8 sm:p-10">
               <img
-                src={brandLogo}
-                alt="Logo Emaspedia — buyback emas & logam mulia"
+                src={imageSrc}
+                alt={fillTokens(cfg.imageAlt)}
                 className="max-h-full w-full object-contain drop-shadow-2xl transition-transform duration-[2s] hover:scale-[1.03]"
                 loading="lazy"
               />
@@ -52,58 +52,69 @@ export default function AboutPreview() {
             />
           </div>
 
-          <div className="glass relative z-10 mx-4 -mt-10 rounded-xl border-t-2 border-t-card-top-accent p-5 sm:mx-8">
-            <p className="text-center font-serif text-[1.35rem] leading-snug text-fg italic sm:text-[1.45rem]">
-              “Kemurnian adalah janji, bukan sekadar klaim.”
-            </p>
-          </div>
+          {quoteText ? (
+            <div className="glass relative z-10 mx-4 -mt-10 rounded-xl border-t-2 border-t-card-top-accent p-5 sm:mx-8">
+              <p className="text-center font-serif text-[1.35rem] leading-snug text-fg italic sm:text-[1.45rem]">
+                {quoteText}
+              </p>
+            </div>
+          ) : null}
         </Reveal>
 
         <Reveal delay={0.12}>
-          <p className="kicker">Tentang Emaspedia</p>
+          {fillTokens(cfg.eyebrow) ? <p className="kicker">{fillTokens(cfg.eyebrow)}</p> : null}
 
           <h2 className="mt-5 text-balance font-serif text-[2rem] leading-[1.08] tracking-[-0.035em] text-fg sm:text-[2.6rem] lg:text-[2.9rem]">
-            Bukan sekadar toko emas.
-            <span className="mt-1 block text-fg-secondary italic">Sebuah rumah untuk nilai Anda.</span>
+            <CmsSplitHeading
+              title={fillTokens(cfg.title)}
+              titleAccent={fillTokens(cfg.titleAccent)}
+              accentBlock
+              accentClassName="mt-1 block text-fg-secondary italic"
+            />
           </h2>
 
-          <p className="mt-6 text-[14.5px] leading-[1.8] text-fg-secondary sm:text-[15px]">
-            Berdiri sejak 2020, Emaspedia lahir dari keyakinan sederhana: emas seharusnya dapat dimiliki
-            dengan tenang. Kami memadukan pengetahuan pasar, uji kadar XRF, dan layanan yang personal —
-            agar setiap keputusan Anda terasa yakin.
-          </p>
-          <p className="mt-4 text-[14.5px] leading-[1.8] text-fg-muted sm:text-[15px]">
-            Dari emas batangan untuk investasi hingga perhiasan untuk momen istimewa, setiap koleksi
-            dipilih dengan cermat dan disertai panduan yang jujur. Kami juga menerima emas perhiasan
-            dan logam mulia dalam kondisi apa pun — tanpa surat sekalipun — dengan harga yang dihitung
-            dari kadar dan berat.
-          </p>
+          {paragraph1 ? (
+            <p className="mt-6 text-[14.5px] leading-[1.8] text-fg-secondary sm:text-[15px]">
+              {paragraph1}
+            </p>
+          ) : null}
+          {paragraph2 ? (
+            <p className="mt-4 text-[14.5px] leading-[1.8] text-fg-muted sm:text-[15px]">
+              {paragraph2}
+            </p>
+          ) : null}
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {values.map((value) => {
-              const Icon = value.icon
-              return (
-                <div key={value.title} className="border-l-2 border-accent-border pl-4">
-                  <Icon className="h-4.5 w-4.5 text-accent-ink" strokeWidth={1.6} aria-hidden="true" />
-                  <p className="mt-3 font-serif text-[1.15rem] leading-snug text-fg">{value.title}</p>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-fg-muted">{value.description}</p>
+          {visibleValues.length > 0 ? (
+            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+              {visibleValues.map((value, index) => (
+                <div key={value.id || `${value.title}-${index}`} className="border-l-2 border-accent-border pl-4">
+                  <CmsIcon name={value.icon} className="h-4.5 w-4.5 text-accent-ink" strokeWidth={1.6} aria-hidden="true" />
+                  <p className="mt-3 font-serif text-[1.15rem] leading-snug text-fg">{fillTokens(value.title)}</p>
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-fg-muted">{fillTokens(value.description)}</p>
                 </div>
-              )
-            })}
-          </div>
+              ))}
+            </div>
+          ) : null}
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <Button to="/tentang" variant="outline" iconRight={ArrowRight}>
-              Kisah Kami
-            </Button>
-            <Link
-              to="/lokasi-cabang"
-              className="group inline-flex items-center gap-1.5 font-mono text-[11.5px] tracking-[0.08em] text-fg-muted uppercase transition hover:text-accent-ink"
-            >
-              Kunjungi Cabang
-              <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-            </Link>
-          </div>
+          {primaryCtaLabel || secondaryCtaLabel ? (
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              {primaryCtaLabel ? (
+                <CmsButton href={cfg.primaryCtaHref} fallbackHref="/tentang" variant="outline" iconRight={ArrowRight}>
+                  {primaryCtaLabel}
+                </CmsButton>
+              ) : null}
+              {secondaryCtaLabel ? (
+                <CmsLink
+                  href={cfg.secondaryCtaHref}
+                  fallbackHref="/lokasi-cabang"
+                  className="group inline-flex items-center gap-1.5 font-mono text-[11.5px] tracking-[0.08em] text-fg-muted uppercase transition hover:text-accent-ink"
+                >
+                  {secondaryCtaLabel}
+                  <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                </CmsLink>
+              ) : null}
+            </div>
+          ) : null}
         </Reveal>
       </div>
     </section>

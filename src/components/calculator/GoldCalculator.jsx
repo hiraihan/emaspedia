@@ -14,11 +14,10 @@ import {
   metalTypeLabel,
   metalTypes,
 } from '../../data/metals'
+import { fillTemplate } from '../../data/siteCustomization'
 import { useSiteData } from '../../context/SiteDataContext'
 import { formatGram, rupiah } from '../../utils/format'
 import Button from '../ui/Button'
-
-const quickWeights = [0.5, 1, 2, 5, 10, 25, 50, 100]
 
 const withinRange = (value) => Math.min(Math.max(value, 0.5), 100)
 
@@ -68,7 +67,16 @@ function parseAmount(raw) {
 }
 
 export default function GoldCalculator({ className = '' }) {
-  const { bullionBars, jewelryKarats, variantsFor, findVariant, contactInfo, trackPriceCheck } = useSiteData()
+  const {
+    bullionBars,
+    jewelryKarats,
+    variantsFor,
+    findVariant,
+    contactInfo,
+    trackPriceCheck,
+    customization,
+    fillTokens,
+  } = useSiteData()
   const uid = useId().replace(/:/g, '')
   const [metalType, setMetalType] = useState('bullion')
   const [variantId, setVariantId] = useState(bullionBars[0]?.id ?? 'lm-antam-2026')
@@ -78,12 +86,19 @@ export default function GoldCalculator({ className = '' }) {
   const [result, setResult] = useState(null)
   const [errors, setErrors] = useState({})
 
+  const calcCfg = customization.home.calculator
+  const allowManualPrice = calcCfg.allowManualPrice !== false
+  const isManualPriceActive = allowManualPrice && manualPrice
+  const quickWeights = (Array.isArray(calcCfg.quickWeights) ? calcCfg.quickWeights : [])
+    .map(Number)
+    .filter((value) => Number.isFinite(value) && value > 0)
+
   const variant = findVariant(metalType, variantId)
-  const pricePerGram = manualPrice ? parseAmount(manualPriceValue) : variant.pricePerGram
+  const pricePerGram = isManualPriceActive ? parseAmount(manualPriceValue) : variant.pricePerGram
   const numericWeight = parseAmount(weight)
   const sliderValue = Number.isFinite(numericWeight) ? withinRange(numericWeight) : 0.5
   const sliderProgress = ((sliderValue - 0.5) / 99.5) * 100
-  const signature = `${metalType}|${variant.id}|${weight}|${pricePerGram}|${manualPrice}`
+  const signature = `${metalType}|${variant.id}|${weight}|${pricePerGram}|${isManualPriceActive}`
   const isStale = Boolean(result) && result.signature !== signature
 
   const selectType = (type) => {
@@ -130,11 +145,23 @@ export default function GoldCalculator({ className = '' }) {
     setErrors({})
   }
 
-  const waLink = `https://wa.me/${contactInfo.whatsappHref}?text=${encodeURIComponent(
-    result
-      ? `Halo Emaspedia, saya ingin konsultasi estimasi ${result.typeLabel} ${result.variantLabel} seberat ${formatGram(result.weight)} (${rupiah(result.value)}).`
-      : 'Halo Emaspedia, saya ingin konsultasi nilai emas saya.',
-  )}`
+  const waMessage = result
+    ? fillTokens(
+        fillTemplate(customization.whatsapp.calculatorResult, {
+          type: result.typeLabel,
+          variant: result.variantLabel,
+          weight: formatGram(result.weight),
+          value: rupiah(result.value),
+        }),
+      )
+    : fillTokens(customization.whatsapp.calculatorEmpty)
+
+  const waLink = waMessage.trim()
+    ? `https://wa.me/${contactInfo.whatsappHref}?text=${encodeURIComponent(waMessage)}`
+    : `https://wa.me/${contactInfo.whatsappHref}`
+
+  const widgetBadgeText = fillTokens(calcCfg.widgetBadge)
+  const disclaimerText = fillTokens(calcCfg.disclaimer)
 
   return (
     <div className={`card-lux relative overflow-hidden rounded-2xl border-t-2 border-t-card-top-accent ${className}`}>
@@ -150,14 +177,20 @@ export default function GoldCalculator({ className = '' }) {
               <Calculator className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
             </span>
             <div>
-              <p className="font-mono text-[11px] tracking-[0.12em] text-accent-ink uppercase">Simulasi Nilai</p>
-              <h3 className="mt-1.5 font-serif text-[1.55rem] leading-none text-fg">Kalkulator Emas</h3>
+              <p className="font-mono text-[11px] tracking-[0.12em] text-accent-ink uppercase">
+                {fillTokens(calcCfg.widgetKicker)}
+              </p>
+              <h3 className="mt-1.5 font-serif text-[1.55rem] leading-none text-fg">
+                {fillTokens(calcCfg.widgetTitle)}
+              </h3>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-secondary-border bg-secondary-soft px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.06em] text-secondary-ink uppercase">
-            <Sparkles className="h-3 w-3 text-secondary" aria-hidden="true" />
-            Logam mulia & perhiasan
-          </span>
+          {widgetBadgeText ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-secondary-border bg-secondary-soft px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.06em] text-secondary-ink uppercase">
+              <Sparkles className="h-3 w-3 text-secondary" aria-hidden="true" />
+              {widgetBadgeText}
+            </span>
+          ) : null}
         </div>
       </div>
 
@@ -302,22 +335,24 @@ export default function GoldCalculator({ className = '' }) {
               </p>
             ) : null}
 
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {quickWeights.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => setWeight(String(option))}
-                  className={`rounded-lg border px-2.5 py-1.5 text-[11.5px] transition ${
-                    Number(numericWeight) === option
-                      ? 'border-secondary-border bg-secondary-soft font-medium text-secondary-ink'
-                      : 'border-edge bg-surface-inset/50 text-fg-muted hover:border-secondary-border hover:bg-secondary-soft/60 hover:text-secondary-ink'
-                  }`}
-                >
-                  {formatGram(option)}
-                </button>
-              ))}
-            </div>
+            {quickWeights.length > 0 ? (
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {quickWeights.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => setWeight(String(option))}
+                    className={`rounded-lg border px-2.5 py-1.5 text-[11.5px] transition ${
+                      Number(numericWeight) === option
+                        ? 'border-secondary-border bg-secondary-soft font-medium text-secondary-ink'
+                        : 'border-edge bg-surface-inset/50 text-fg-muted hover:border-secondary-border hover:bg-secondary-soft/60 hover:text-secondary-ink'
+                    }`}
+                  >
+                    {formatGram(option)}
+                  </button>
+                ))}
+              </div>
+            ) : null}
 
             <input
               type="range"
@@ -341,19 +376,21 @@ export default function GoldCalculator({ className = '' }) {
               <label htmlFor={`price-${uid}`} className="font-mono text-[11px] tracking-[0.1em] text-fg-muted uppercase">
                 Harga acuan per gram
               </label>
-              <button
-                type="button"
-                onClick={() => {
-                  setManualPrice((current) => !current)
-                  setManualPriceValue(String(pricePerGram || variant.pricePerGram))
-                }}
-                className="font-mono text-[11px] text-accent-ink underline-offset-2 transition hover:text-accent hover:underline"
-              >
-                {manualPrice ? 'Pakai harga acuan' : 'Ubah manual'}
-              </button>
+              {allowManualPrice ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setManualPrice((current) => !current)
+                    setManualPriceValue(String(pricePerGram || variant.pricePerGram))
+                  }}
+                  className="font-mono text-[11px] text-accent-ink underline-offset-2 transition hover:text-accent hover:underline"
+                >
+                  {isManualPriceActive ? 'Pakai harga acuan' : 'Ubah manual'}
+                </button>
+              ) : null}
             </div>
 
-            {manualPrice ? (
+            {isManualPriceActive ? (
               <>
                 <div className="relative">
                   <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[12px] text-fg-muted">
@@ -402,7 +439,7 @@ export default function GoldCalculator({ className = '' }) {
 
           <div className="mt-7 flex items-center gap-2.5">
             <Button type="submit" icon={Calculator} fullWidth>
-              Hitung Estimasi
+              {fillTokens(calcCfg.submitLabel)}
             </Button>
             <button
               type="button"
@@ -439,9 +476,9 @@ export default function GoldCalculator({ className = '' }) {
                   <span className="absolute inset-0 animate-ping rounded-full border border-accent-border [animation-duration:3s]" />
                   <Coins className="h-6 w-6" strokeWidth={1.3} aria-hidden="true" />
                 </span>
-                <p className="mt-5 font-serif text-[1.3rem] text-fg">Nilai emas Anda</p>
+                <p className="mt-5 font-serif text-[1.3rem] text-fg">{fillTokens(calcCfg.emptyTitle)}</p>
                 <p className="mt-2 max-w-[250px] text-[13px] leading-relaxed text-fg-muted">
-                  Pilih logam mulia atau perhiasan, isi berat, lalu tekan hitung untuk melihat estimasi.
+                  {fillTokens(calcCfg.emptyDescription)}
                 </p>
                 <p className="nums mt-5 font-serif text-[1.8rem] text-fg-faint">Rp —</p>
               </motion.div>
@@ -500,15 +537,17 @@ export default function GoldCalculator({ className = '' }) {
                   className="mt-4 inline-flex items-center justify-center gap-2 rounded-full border border-accent-border bg-accent-soft px-4 py-2.5 text-[13px] font-medium text-accent-ink transition hover:border-accent hover:bg-accent-solid hover:text-accent-solid-fg"
                 >
                   <MessageCircle className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-                  Konsultasi via WhatsApp
+                  {fillTokens(calcCfg.whatsappCtaLabel)}
                 </a>
 
-                <div className="mt-auto flex items-start gap-2 pt-4">
-                  <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={1.6} aria-hidden="true" />
-                  <p className="text-[11.5px] leading-relaxed text-fg-muted">
-                    Estimasi bukan penawaran final. Harga transaksi dikonfirmasi oleh advisor Emaspedia.
-                  </p>
-                </div>
+                {disclaimerText ? (
+                  <div className="mt-auto flex items-start gap-2 pt-4">
+                    <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={1.6} aria-hidden="true" />
+                    <p className="text-[11.5px] leading-relaxed text-fg-muted">
+                      {disclaimerText}
+                    </p>
+                  </div>
+                ) : null}
               </motion.div>
             )}
           </AnimatePresence>

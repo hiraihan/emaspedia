@@ -1,14 +1,44 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Menu, Phone, X } from 'lucide-react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useSiteData } from '../context/SiteDataContext'
 import Logo from './Logo'
 import ThemeToggle from './ThemeToggle'
 import Button from './ui/Button'
 
+function classifyHref(rawHref) {
+  const href = String(rawHref ?? '').trim()
+  if (!href) return null
+  const lower = href.toLowerCase()
+  if (
+    lower.startsWith('javascript:') ||
+    lower.startsWith('vbscript:') ||
+    lower.startsWith('data:text/html')
+  ) {
+    return null
+  }
+  if (lower.startsWith('http://') || lower.startsWith('https://') || href.startsWith('//')) {
+    return { kind: 'external', href }
+  }
+  if (lower.startsWith('mailto:') || lower.startsWith('tel:') || href.startsWith('#')) {
+    return { kind: 'anchor', href }
+  }
+  return { kind: 'internal', href: href.startsWith('/') ? href : `/${href}` }
+}
+
+function buttonTargetProps(target) {
+  if (target.kind === 'internal') {
+    return { to: target.href }
+  }
+  if (target.kind === 'external') {
+    return { href: target.href, target: '_blank', rel: 'noopener noreferrer' }
+  }
+  return { href: target.href }
+}
+
 export default function Navbar() {
-  const { navLinks, contactInfo, hero } = useSiteData()
+  const { navLinks, contactInfo, hero, customization, fillTokens } = useSiteData()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
@@ -44,8 +74,20 @@ export default function Navbar() {
     return () => query.removeEventListener('change', onChange)
   }, [])
 
+  const header = customization.header
+  const allowThemeSwitch = customization.appearance.allowVisitorThemeSwitch !== false
+  const showPhone = header.showPhone !== false
+  const ctaVisible = header.ctaVisible !== false
+  const desktopCtaLabel = fillTokens(header.ctaLabel || 'Konsultasi')
+  const desktopCtaTarget = classifyHref(header.ctaHref) ?? { kind: 'internal', href: '/kontak' }
+  const mobileCtaLabel = fillTokens(header.mobileCtaLabel || 'Hubungi Emaspedia')
+  const mobileCtaTarget =
+    classifyHref(header.mobileCtaHref || header.ctaHref) ?? { kind: 'internal', href: '/kontak' }
+
   const solid = scrolled || open
   const hasAnnouncement = Boolean(hero?.announcementEnabled && hero?.announcementText?.trim())
+  const announcementLinkLabel = fillTokens(header.announcementLinkLabel ?? '').trim()
+  const announcementLink = announcementLinkLabel ? classifyHref(header.announcementLinkHref) : null
 
   return (
     <>
@@ -60,7 +102,32 @@ export default function Navbar() {
 
         {hasAnnouncement ? (
           <div className="border-b border-accent-border bg-accent-soft/95 px-4 py-2 text-center font-mono text-[11.5px] tracking-[0.04em] text-accent-ink">
-            {hero.announcementText}
+            {announcementLink ? (
+              <>
+                <span>{fillTokens(hero.announcementText)}</span>{' '}
+                {announcementLink.kind === 'internal' ? (
+                  <Link
+                    to={announcementLink.href}
+                    className="ml-1.5 inline-flex items-center gap-0.5 font-semibold underline decoration-accent-border underline-offset-4 transition-colors hover:text-fg"
+                  >
+                    {announcementLinkLabel}
+                    <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <a
+                    href={announcementLink.href}
+                    target={announcementLink.kind === 'external' ? '_blank' : undefined}
+                    rel={announcementLink.kind === 'external' ? 'noopener noreferrer' : undefined}
+                    className="ml-1.5 inline-flex items-center gap-0.5 font-semibold underline decoration-accent-border underline-offset-4 transition-colors hover:text-fg"
+                  >
+                    {announcementLinkLabel}
+                    <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  </a>
+                )}
+              </>
+            ) : (
+              fillTokens(hero.announcementText)
+            )}
           </div>
         ) : null}
 
@@ -90,21 +157,25 @@ export default function Navbar() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 xl:gap-3">
-            <a
-              href={`tel:${contactInfo.phoneHref}`}
-              className="hidden shrink-0 items-center gap-1.5 font-mono text-[11.5px] tracking-[0.02em] whitespace-nowrap text-fg-muted transition hover:text-accent-ink xl:inline-flex"
-            >
-              <Phone className="h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={1.6} aria-hidden="true" />
-              <span>{contactInfo.phoneDisplay}</span>
-            </a>
+            {showPhone ? (
+              <a
+                href={`tel:${contactInfo.phoneHref}`}
+                className="hidden shrink-0 items-center gap-1.5 font-mono text-[11.5px] tracking-[0.02em] whitespace-nowrap text-fg-muted transition hover:text-accent-ink xl:inline-flex"
+              >
+                <Phone className="h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={1.6} aria-hidden="true" />
+                <span>{contactInfo.phoneDisplay}</span>
+              </a>
+            ) : null}
 
-            <ThemeToggle compact align="right" />
+            {allowThemeSwitch ? <ThemeToggle compact align="right" /> : null}
 
-            <span className="hidden shrink-0 sm:block">
-              <Button to="/kontak" size="sm" iconRight={ArrowUpRight}>
-                Konsultasi
-              </Button>
-            </span>
+            {ctaVisible ? (
+              <span className="hidden shrink-0 sm:block">
+                <Button {...buttonTargetProps(desktopCtaTarget)} size="sm" iconRight={ArrowUpRight}>
+                  {desktopCtaLabel}
+                </Button>
+              </span>
+            ) : null}
 
             <button
               type="button"
@@ -188,23 +259,37 @@ export default function Navbar() {
                   ))}
                 </nav>
 
-                <div className="mt-5">
-                  <ThemeToggle inline />
-                </div>
+                {allowThemeSwitch ? (
+                  <div className="mt-5">
+                    <ThemeToggle inline />
+                  </div>
+                ) : null}
               </div>
 
-              <div className="grid gap-3.5 pt-5">
-                <Button to="/kontak" size="lg" fullWidth iconRight={ArrowUpRight}>
-                  Hubungi Emaspedia
-                </Button>
-                <a
-                  href={`tel:${contactInfo.phoneHref}`}
-                  className="flex items-center justify-center gap-2 font-mono text-[12px] tracking-[0.06em] text-fg-muted transition hover:text-accent-ink"
-                >
-                  <Phone className="h-3.5 w-3.5 text-accent" strokeWidth={1.6} aria-hidden="true" />
-                  {contactInfo.phoneDisplay}
-                </a>
-              </div>
+              {ctaVisible || showPhone ? (
+                <div className="grid gap-3.5 pt-5">
+                  {ctaVisible ? (
+                    <Button
+                      {...buttonTargetProps(mobileCtaTarget)}
+                      size="lg"
+                      fullWidth
+                      iconRight={ArrowUpRight}
+                      onClick={() => setOpen(false)}
+                    >
+                      {mobileCtaLabel}
+                    </Button>
+                  ) : null}
+                  {showPhone ? (
+                    <a
+                      href={`tel:${contactInfo.phoneHref}`}
+                      className="flex items-center justify-center gap-2 font-mono text-[12px] tracking-[0.06em] text-fg-muted transition hover:text-accent-ink"
+                    >
+                      <Phone className="h-3.5 w-3.5 text-accent" strokeWidth={1.6} aria-hidden="true" />
+                      {contactInfo.phoneDisplay}
+                    </a>
+                  ) : null}
+                </div>
+              ) : null}
             </div>
           </motion.div>
         ) : null}

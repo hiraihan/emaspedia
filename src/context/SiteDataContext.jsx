@@ -13,7 +13,9 @@ import {
   bullionBars as defaultBullionBars,
   jewelryKarats as defaultJewelryKarats,
 } from '../data/metals'
-import { stripPurityPercent } from '../utils/format'
+import { rupiah, stripPurityPercent } from '../utils/format'
+import { fillTemplate, mergeSiteCustomization } from '../data/siteCustomization'
+import { ThemeContext } from './themeContext'
 import {
   brand as defaultBrand,
   contactInfo as defaultContactInfo,
@@ -26,6 +28,7 @@ import {
 } from '../data/testimonials'
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
+const CURRENT_YEAR = String(new Date().getFullYear())
 
 const ROUTE_MENU_META = {
   '/': { menuId: 'menu-beranda', menuLabel: 'Beranda' },
@@ -315,16 +318,49 @@ function buildMetalsModel(goldPrices) {
   return { bullionBars, jewelryKarats }
 }
 
+function isPlainObject(value) {
+  return Boolean(value && typeof value === 'object' && !Array.isArray(value))
+}
+
+function getAllowedPreviewOrigins() {
+  const origins = new Set()
+  if (typeof window !== 'undefined' && window.location?.origin) {
+    origins.add(window.location.origin)
+  }
+  const configured = String(import.meta.env.VITE_DASHBOARD_ORIGIN ?? '')
+  for (const raw of configured.split(',')) {
+    const trimmed = raw.trim()
+    if (!trimmed) continue
+    try {
+      origins.add(new URL(trimmed).origin)
+    } catch {
+      // Ignore malformed origin entries
+    }
+  }
+  const isLocalHost =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  if (import.meta.env.DEV || isLocalHost) {
+    origins.add('http://localhost:3000')
+    origins.add('http://127.0.0.1:3000')
+  }
+  return origins
+}
+
 const SiteDataContext = createContext(null)
 
 export function SiteDataProvider({ children }) {
+  const themeCtx = useContext(ThemeContext)
   const [liveData, setLiveData] = useState(null)
+  const [previewDraft, setPreviewDraft] = useState(null)
   const [isLiveSynced, setIsLiveSynced] = useState(false)
   const lastFetchedAtRef = useRef(0)
 
   useEffect(() => {
     const controller = new AbortController()
     let active = true
+    const allowedOrigins = getAllowedPreviewOrigins()
+    const isInIframe = typeof window !== 'undefined' && window.parent && window.parent !== window
 
     const loadSiteData = async (signal) => {
       try {
@@ -345,14 +381,54 @@ export function SiteDataProvider({ children }) {
 
     void loadSiteData(controller.signal)
 
+    if (isInIframe) {
+      let targetOrigin = '*'
+      let shouldNotify = true
+      if (document.referrer) {
+        try {
+          const refOrigin = new URL(document.referrer).origin
+          if (allowedOrigins.has(refOrigin)) {
+            targetOrigin = refOrigin
+          } else {
+            shouldNotify = false
+          }
+        } catch {
+          // Keep '*' fallback when referrer cannot be parsed
+        }
+      }
+      if (shouldNotify) {
+        try {
+          window.parent.postMessage({ type: 'emaspedia:preview-ready' }, targetOrigin)
+        } catch {
+          // Ignore postMessage failures
+        }
+      }
+    }
+
     const onFocus = () => {
       if (Date.now() - lastFetchedAtRef.current > 15_000) {
         void loadSiteData()
       }
     }
     const onMessage = (event) => {
-      if (event?.data?.type === 'emaspedia:refresh') {
+      const data = event?.data
+      if (!data || typeof data !== 'object') return
+
+      if (data.type === 'emaspedia:refresh') {
         void loadSiteData()
+        return
+      }
+
+      if (data.type === 'emaspedia:preview-draft') {
+        if (!isInIframe || event.source !== window.parent || !allowedOrigins.has(event.origin)) {
+          return
+        }
+        const payload = data.payload
+        if (payload === null) {
+          setPreviewDraft(null)
+        } else if (isPlainObject(payload)) {
+          setPreviewDraft(payload)
+        }
       }
     }
     window.addEventListener('focus', onFocus)
@@ -493,9 +569,29 @@ export function SiteDataProvider({ children }) {
           }))
         : DEFAULT_NAV_LINKS
 
-    const hero = liveData?.hero ? { ...DEFAULT_HERO, ...liveData.hero } : DEFAULT_HERO
+    const previewHero = isPlainObject(previewDraft?.hero) ? previewDraft.hero : null
+    const hero =
+      liveData?.hero || previewHero
+        ? { ...DEFAULT_HERO, ...(liveData?.hero ?? {}), ...(previewHero ?? {}) }
+        : DEFAULT_HERO
 
-    const site = liveData?.site
+    const previewSite =
+      isPlainObject(previewDraft?.site) && Object.keys(previewDraft.site).length > 0
+        ? previewDraft.site
+        : null
+    const site =
+      liveData?.site || previewSite
+        ? { ...(liveData?.site ?? {}), ...(previewSite ?? {}) }
+        : null
+
+    const rawCustomization =
+      previewDraft &&
+      Object.prototype.hasOwnProperty.call(previewDraft, 'customization') &&
+      previewDraft.customization !== undefined
+        ? previewDraft.customization
+        : liveData?.customization
+    const customization = mergeSiteCustomization(rawCustomization)
+
     const brand = site
       ? {
           name: site.brandName || defaultBrand.name,
@@ -519,7 +615,10 @@ export function SiteDataProvider({ children }) {
         }
       : defaultContactInfo
 
-    const socials = site
+    const hasSocialFields =
+      site &&
+      (site.instagramUrl !== undefined || site.tiktokUrl !== undefined || site.facebookUrl !== undefined)
+    const socials = hasSocialFields
       ? [
           site.instagramUrl ? { name: 'Instagram', icon: 'instagram', href: site.instagramUrl } : null,
           site.tiktokUrl ? { name: 'TikTok', icon: 'tiktok', href: site.tiktokUrl } : null,
@@ -563,8 +662,33 @@ export function SiteDataProvider({ children }) {
 
     const testimonialSummary = liveData?.testimonialSummary ?? defaultTestimonialSummary
 
+    const branchNames =
+      branches
+        .map((b) => b.shortName || b.city)
+        .filter(Boolean)
+        .join(', ') || 'Seturan, Godean, Magelang, dan Klaten'
+
+    const tokenVars = {
+      year: CURRENT_YEAR,
+      brandName: brand.name,
+      branchCount: String(branches.length),
+      branchNames,
+      phone: contactInfo.phoneDisplay,
+      whatsapp: contactInfo.whatsappDisplay,
+      buybackPrice: rupiah(goldModel.gold.buybackPerGram),
+      updatedAt: goldModel.gold.updatedAt,
+      reviewCount: Number(testimonialSummary?.total ?? 0).toLocaleString('id-ID'),
+      averageRating: Number(testimonialSummary?.average ?? 0).toFixed(1).replace('.', ','),
+    }
+
+    const fillTokens = (str, extraVars) =>
+      fillTemplate(str, extraVars ? { ...tokenVars, ...extraVars } : tokenVars)
+
     return {
       isLiveSynced,
+      isPreviewMode: Boolean(previewDraft),
+      customization,
+      fillTokens,
       navLinks,
       hero,
       brand,
@@ -588,6 +712,7 @@ export function SiteDataProvider({ children }) {
     }
   }, [
     liveData,
+    previewDraft,
     isLiveSynced,
     trackMenuClick,
     trackPageView,
@@ -597,9 +722,31 @@ export function SiteDataProvider({ children }) {
     submitContact,
   ])
 
+  const syncAdminThemePolicy = themeCtx?.syncAdminThemePolicy
+  const isPreviewMode = value.isPreviewMode
+  const adminDefaultTheme = value.customization.appearance.defaultTheme
+  const allowVisitorThemeSwitch = value.customization.appearance.allowVisitorThemeSwitch
+
+  useEffect(() => {
+    if (!syncAdminThemePolicy) return
+    if (!isLiveSynced && !isPreviewMode) return
+    syncAdminThemePolicy({
+      defaultTheme: adminDefaultTheme,
+      allowVisitorThemeSwitch,
+      isPreview: isPreviewMode,
+    })
+  }, [
+    syncAdminThemePolicy,
+    isLiveSynced,
+    isPreviewMode,
+    adminDefaultTheme,
+    allowVisitorThemeSwitch,
+  ])
+
   return <SiteDataContext.Provider value={value}>{children}</SiteDataContext.Provider>
 }
 
+// oxlint-disable-next-line react/only-export-components
 export function useSiteData() {
   const ctx = useContext(SiteDataContext)
   if (!ctx) {

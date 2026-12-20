@@ -3,10 +3,13 @@ import { useSiteData } from '../../context/SiteDataContext'
 import { formatPercent, rupiah } from '../../utils/format'
 
 export default function PriceTicker() {
-  const { gold, goldPrices, hero } = useSiteData()
+  const { gold, goldPrices, hero, customization, fillTokens } = useSiteData()
 
   if (!hero.showLivePriceStrip || goldPrices.length === 0) return null
 
+  const tickerCfg = customization.home.priceTicker
+  const buybackPrefix = fillTokens(tickerCfg.buybackPrefix)
+  const badgeLabel = fillTokens(tickerCfg.badgeLabel)
   const items = [...goldPrices, ...goldPrices]
 
   return (
@@ -29,7 +32,7 @@ export default function PriceTicker() {
                   {rupiah(item.sellPrice)}
                 </span>
                 <span className="nums font-mono text-[11.5px] font-medium text-accent-ink">
-                  Buyback {rupiah(item.buybackPrice)}
+                  {buybackPrefix} {rupiah(item.buybackPrice)}
                 </span>
                 {pct !== 0 ? (
                   <span
@@ -58,7 +61,7 @@ export default function PriceTicker() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
           </span>
-          Harga Hari Ini
+          {badgeLabel}
         </span>
       </div>
       <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-surface-inset to-transparent" />

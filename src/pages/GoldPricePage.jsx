@@ -1,19 +1,29 @@
 import { useMemo, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Calculator, Clock, Info, Minus, ShieldCheck, TrendingDown, TrendingUp } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Calculator, Clock, Info, Minus, TrendingDown, TrendingUp } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import GoldPriceCard from '../components/gold/GoldPriceCard'
 import LazyGoldPriceChart from '../components/gold/LazyGoldPriceChart'
+import CmsIcon, { CmsButton, CmsSplitHeading } from '../components/ui/CmsIcon'
 import PageHero from '../components/ui/PageHero'
 import Reveal from '../components/ui/Reveal'
 import SectionHeading from '../components/ui/SectionHeading'
-import Button from '../components/ui/Button'
 import { useSiteData } from '../context/SiteDataContext'
 import { formatPercent, rupiah, stripPurityPercent } from '../utils/format'
 
 export default function GoldPricePage() {
-  const { gold, goldPrices, goldSeries, marketStats, isLiveSynced } = useSiteData()
+  const { gold, goldPrices, goldSeries, marketStats, isLiveSynced, customization, fillTokens } = useSiteData()
   const [rangeKey, setRangeKey] = useState('1M')
   const [categoryFilter, setCategoryFilter] = useState('Semua')
+
+  const pageCfg = customization.pages.goldPrice
+  const heroCfg = pageCfg.hero
+  const tableCfg = pageCfg.table
+  const bottomCta = pageCfg.bottomCta
+  const visibleInfoCards = (pageCfg.infoCards ?? []).filter((item) => item && item.enabled !== false)
+  const tableCtaLabel = fillTokens(tableCfg.ctaLabel)
+  const bottomTitle = fillTokens(bottomCta.title)
+  const bottomDesc = fillTokens(bottomCta.description)
+  const bottomCtaLabel = fillTokens(bottomCta.ctaLabel)
 
   const series = goldSeries.find((item) => item.id === rangeKey) ?? goldSeries[2]
   const positive = series.change >= 0
@@ -32,16 +42,15 @@ export default function GoldPricePage() {
   return (
     <>
       <PageHero
-        eyebrow="Harga Emas Hari Ini"
-        current="Harga Emas"
+        eyebrow={fillTokens(heroCfg.eyebrow)}
+        current={fillTokens(heroCfg.breadcrumb)}
         title={
-          <>
-            Harga yang jelas,
-            <br />
-            untuk keputusan yang <span className="gold-text">tenang.</span>
-          </>
+          <CmsSplitHeading
+            title={fillTokens(heroCfg.title)}
+            titleAccent={fillTokens(heroCfg.titleAccent)}
+          />
         }
-        description="Daftar lengkap harga beli dan buyback per gram untuk seluruh seri Logam Mulia dan kadar Perhiasan resmi Emaspedia."
+        description={fillTokens(heroCfg.description)}
       >
         <div className="flex flex-wrap items-center justify-center gap-3">
           <span className="inline-flex items-center gap-2 rounded-full border border-edge bg-surface-elevated px-4 py-2 font-mono text-[11.5px] tracking-[0.04em] text-fg-muted">
@@ -50,7 +59,7 @@ export default function GoldPricePage() {
           </span>
           <span className="inline-flex items-center gap-2 rounded-full border border-secondary-border bg-secondary-soft px-4 py-2 font-mono text-[11.5px] font-medium tracking-[0.04em] text-secondary-ink">
             <Info className="h-3.5 w-3.5 text-secondary" strokeWidth={1.6} aria-hidden="true" />
-            {isLiveSynced ? 'Tersinkron dengan dashboard Emaspedia' : 'Acuan harga Emaspedia per gram'}
+            {isLiveSynced ? fillTokens(heroCfg.syncedPillLabel) : fillTokens(heroCfg.fallbackPillLabel)}
           </span>
         </div>
       </PageHero>
@@ -67,7 +76,7 @@ export default function GoldPricePage() {
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-accent-ink uppercase">
-                      Pergerakan Harga · 24K / gram
+                      {fillTokens(pageCfg.chartTitle)}
                     </p>
                     <p className="mt-2 font-serif text-[2.2rem] leading-none text-fg sm:text-[2.5rem]">
                       {rupiah(gold.sellPerGram)}
@@ -122,9 +131,11 @@ export default function GoldPricePage() {
                   </div>
                 </div>
 
-                <p className="mt-3 text-[11.5px] text-fg-faint">
-                  Grafik pergerakan acuan 24K per gram untuk referensi pemantauan tren.
-                </p>
+                {fillTokens(pageCfg.chartFootnote) ? (
+                  <p className="mt-3 text-[11.5px] text-fg-faint">
+                    {fillTokens(pageCfg.chartFootnote)}
+                  </p>
+                ) : null}
               </div>
             </Reveal>
           </div>
@@ -150,9 +161,9 @@ export default function GoldPricePage() {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <Reveal>
                 <SectionHeading
-                  eyebrow="Daftar Harga Lengkap"
-                  title="Harga emas per kadar & seri"
-                  description="Seluruh seri Logam Mulia dan kadar Perhiasan per gram sesuai pembaruan resmi dari dashboard Emaspedia."
+                  eyebrow={fillTokens(tableCfg.eyebrow)}
+                  title={fillTokens(tableCfg.title)}
+                  description={fillTokens(tableCfg.description)}
                 />
               </Reveal>
               <Reveal delay={0.1} className="flex flex-wrap items-center gap-3">
@@ -177,9 +188,11 @@ export default function GoldPricePage() {
                     </button>
                   ))}
                 </div>
-                <Button to="/kalkulator" variant="ghost" size="sm" icon={Calculator}>
-                  Hitung nilai emas
-                </Button>
+                {tableCtaLabel ? (
+                  <CmsButton href={tableCfg.ctaHref} fallbackHref="/kalkulator" variant="ghost" size="sm" icon={Calculator}>
+                    {tableCtaLabel}
+                  </CmsButton>
+                ) : null}
               </Reveal>
             </div>
 
@@ -278,60 +291,46 @@ export default function GoldPricePage() {
                   </table>
                 </div>
               </div>
-              <p className="mt-3 flex items-center gap-2 text-[12px] text-fg-muted">
-                <Info className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                Seluruh harga merupakan acuan per gram. Konfirmasi transaksi final dilakukan oleh advisor Emaspedia.
-              </p>
+              {fillTokens(tableCfg.disclaimer) ? (
+                <p className="mt-3 flex items-center gap-2 text-[12px] text-fg-muted">
+                  <Info className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                  {fillTokens(tableCfg.disclaimer)}
+                </p>
+              ) : null}
             </Reveal>
           </div>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
-            {[
-              {
-                icon: TrendingUp,
-                title: 'Harga beli',
-                description:
-                  'Harga yang berlaku saat Anda membeli emas dari Emaspedia, sudah termasuk standar kualitas dan sertifikasi.',
-              },
-              {
-                icon: ShieldCheck,
-                title: 'Harga buyback',
-                description:
-                  'Harga pembelian kembali oleh Emaspedia. Transparan, tanpa potongan tersembunyi, dan dibayarkan pada hari yang sama.',
-              },
-              {
-                icon: Clock,
-                title: 'Waktu pembaruan',
-                description:
-                  'Acuan harga diperbarui secara berkala dari dashboard Emaspedia untuk menjaga transparansi di seluruh cabang.',
-              },
-            ].map((item, index) => {
-              const Icon = item.icon
-              return (
-                <Reveal key={item.title} delay={index * 0.06}>
+          {visibleInfoCards.length > 0 ? (
+            <div className="mt-12 grid gap-4 md:grid-cols-3">
+              {visibleInfoCards.map((item, index) => (
+                <Reveal key={item.id || `${item.title}-${index}`} delay={index * 0.06}>
                   <div className="h-full rounded-xl border border-edge bg-surface p-5">
-                    <Icon className="h-5 w-5 text-accent-ink" strokeWidth={1.6} aria-hidden="true" />
-                    <h3 className="mt-4 font-serif text-[1.2rem] leading-snug text-fg">{item.title}</h3>
-                    <p className="mt-2 text-[13.5px] leading-relaxed text-fg-muted">{item.description}</p>
+                    <CmsIcon name={item.icon} className="h-5 w-5 text-accent-ink" strokeWidth={1.6} aria-hidden="true" />
+                    <h3 className="mt-4 font-serif text-[1.2rem] leading-snug text-fg">{fillTokens(item.title)}</h3>
+                    <p className="mt-2 text-[13.5px] leading-relaxed text-fg-muted">{fillTokens(item.description)}</p>
                   </div>
                 </Reveal>
-              )
-            })}
-          </div>
-
-          <Reveal className="mt-10">
-            <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-accent-border border-t-2 border-t-card-top-accent bg-accent-soft p-6 sm:flex-row sm:items-center">
-              <div>
-                <p className="font-serif text-[1.25rem] text-fg">Ingin menghitung nilai emas Anda?</p>
-                <p className="mt-1 text-[13.5px] text-fg-secondary">
-                  Gunakan kalkulator simulasi untuk memperkirakan nilai berdasarkan berat dan kadar.
-                </p>
-              </div>
-              <Button to="/kalkulator" iconRight={ArrowRight} className="shrink-0">
-                Buka Kalkulator
-              </Button>
+              ))}
             </div>
-          </Reveal>
+          ) : null}
+
+          {bottomTitle || bottomDesc || bottomCtaLabel ? (
+            <Reveal className="mt-10">
+              <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-accent-border border-t-2 border-t-card-top-accent bg-accent-soft p-6 sm:flex-row sm:items-center">
+                <div>
+                  {bottomTitle ? <p className="font-serif text-[1.25rem] text-fg">{bottomTitle}</p> : null}
+                  {bottomDesc ? (
+                    <p className="mt-1 text-[13.5px] text-fg-secondary">{bottomDesc}</p>
+                  ) : null}
+                </div>
+                {bottomCtaLabel ? (
+                  <CmsButton href={bottomCta.ctaHref} fallbackHref="/kalkulator" iconRight={ArrowRight} className="shrink-0">
+                    {bottomCtaLabel}
+                  </CmsButton>
+                ) : null}
+              </div>
+            </Reveal>
+          ) : null}
         </div>
       </section>
     </>

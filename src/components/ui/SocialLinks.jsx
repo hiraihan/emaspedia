@@ -28,18 +28,33 @@ function BrandIcon({ name, className = '' }) {
   }
 }
 
+function isSafeExternalHref(rawHref) {
+  const href = String(rawHref ?? '').trim()
+  if (!href) return false
+  const lower = href.toLowerCase()
+  return (
+    !lower.startsWith('javascript:') &&
+    !lower.startsWith('vbscript:') &&
+    !lower.startsWith('data:text/html')
+  )
+}
+
 export default function SocialLinks({ className = '' }) {
-  const { socials } = useSiteData()
+  const { socials, brand } = useSiteData()
+  const safeSocials = socials.filter((social) => isSafeExternalHref(social?.href))
+  if (safeSocials.length === 0) return null
+
+  const brandLabel = brand?.name || 'Emaspedia'
 
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
-      {socials.map((social) => (
+      {safeSocials.map((social) => (
         <a
           key={social.name}
-          href={social.href}
+          href={social.href.trim()}
           target="_blank"
-          rel="noreferrer"
-          aria-label={`Emaspedia di ${social.name}`}
+          rel="noopener noreferrer"
+          aria-label={`${brandLabel} di ${social.name}`}
           className="grid h-9 w-9 place-items-center rounded-full border border-edge bg-surface-inset/60 text-fg-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-border hover:bg-accent-soft hover:text-accent-ink"
         >
           <BrandIcon name={social.icon} className="h-4 w-4" />

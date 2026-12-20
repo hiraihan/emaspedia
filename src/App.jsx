@@ -6,6 +6,7 @@ import Navbar from './components/Navbar'
 import PageTransition from './components/PageTransition'
 import ScrollToTop from './components/ScrollToTop'
 import { useSiteData } from './context/SiteDataContext'
+import { DEFAULT_SITE_CUSTOMIZATION } from './data/siteCustomization'
 import Home from './pages/Home'
 
 const GoldPricePage = lazy(() => import('./pages/GoldPricePage'))
@@ -52,22 +53,88 @@ function normalizeRoutePath(rawPathname) {
   return clean
 }
 
+function isSafeUrl(url) {
+  const trimmed = String(url ?? '').trim()
+  if (!trimmed) return false
+  const lower = trimmed.toLowerCase()
+  return (
+    !lower.startsWith('javascript:') &&
+    !lower.startsWith('vbscript:') &&
+    !lower.startsWith('data:text/html')
+  )
+}
+
+function syncMetaTag(attrName, attrValue, nextValue) {
+  const selector = `meta[${attrName}="${attrValue}"]`
+  const existing = document.head.querySelector(selector)
+  const normalized = typeof nextValue === 'string' ? nextValue.trim() : ''
+
+  if (!normalized) {
+    if (existing?.dataset?.cmsManaged === 'true') {
+      existing.remove()
+    }
+    return
+  }
+
+  if (existing) {
+    if (existing.getAttribute('content') !== normalized) {
+      existing.setAttribute('content', normalized)
+    }
+    return
+  }
+
+  const meta = document.createElement('meta')
+  meta.setAttribute(attrName, attrValue)
+  meta.setAttribute('content', normalized)
+  meta.dataset.cmsManaged = 'true'
+  document.head.appendChild(meta)
+}
+
 function App() {
   const location = useLocation()
-  const { trackMenuClick, trackPageView, trackPriceCheck, trackWhatsappClick, trackPageDuration } = useSiteData()
+  const {
+    customization,
+    fillTokens,
+    trackMenuClick,
+    trackPageView,
+    trackPriceCheck,
+    trackWhatsappClick,
+    trackPageDuration,
+  } = useSiteData()
+
+  const seo = customization.seo
 
   useEffect(() => {
-    const routeTitles = {
-      '/': 'Emaspedia — Buyback Emas & Logam Mulia Terpercaya',
-      '/harga-emas': 'Harga Emas Hari Ini — Emaspedia',
-      '/kalkulator': 'Kalkulator Nilai Emas — Emaspedia',
-      '/testimoni': 'Testimoni Pelanggan — Emaspedia',
-      '/lokasi-cabang': 'Lokasi Cabang — Emaspedia',
-      '/tentang': 'Tentang Kami — Emaspedia',
-      '/kontak': 'Kontak — Emaspedia',
+    const normalizedPath = normalizeRoutePath(location.pathname)
+    const routeTitles = seo?.routeTitles ?? {}
+    const defaultRouteTitles = DEFAULT_SITE_CUSTOMIZATION.seo.routeTitles
+    const isKnownRoute = Object.prototype.hasOwnProperty.call(defaultRouteTitles, normalizedPath)
+    const rawTitle = isKnownRoute
+      ? routeTitles[location.pathname]?.trim() ||
+        routeTitles[normalizedPath]?.trim() ||
+        defaultRouteTitles[normalizedPath]
+      : routeTitles['*']?.trim() || defaultRouteTitles['*']
+    const nextTitle = fillTokens(rawTitle)
+    if (document.title !== nextTitle) {
+      document.title = nextTitle
     }
-    document.title = routeTitles[location.pathname] ?? 'Halaman Tidak Ditemukan — Emaspedia'
-  }, [location.pathname])
+  }, [location.pathname, seo?.routeTitles, fillTokens])
+
+  useEffect(() => {
+    syncMetaTag('name', 'description', fillTokens(seo?.metaDescription ?? ''))
+    syncMetaTag('property', 'og:title', fillTokens(seo?.ogTitle ?? ''))
+    syncMetaTag('property', 'og:description', fillTokens(seo?.ogDescription ?? ''))
+    const safeOgImage = isSafeUrl(seo?.ogImage) ? seo.ogImage.trim() : ''
+    syncMetaTag('property', 'og:image', safeOgImage)
+    syncMetaTag('name', 'keywords', fillTokens(seo?.keywords ?? ''))
+  }, [
+    seo?.metaDescription,
+    seo?.ogTitle,
+    seo?.ogDescription,
+    seo?.ogImage,
+    seo?.keywords,
+    fillTokens,
+  ])
 
   useEffect(() => {
     const path = location.pathname

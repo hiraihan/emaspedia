@@ -1,3 +1,4 @@
+import { useSiteData } from '../context/SiteDataContext'
 import Hero from './sections/Hero'
 import PriceTicker from './sections/PriceTicker'
 import TrustStats from './sections/TrustStats'
@@ -9,19 +10,31 @@ import TestimonialsSection from './sections/TestimonialsSection'
 import BranchesSection from './sections/BranchesSection'
 import ContactCTA from './sections/ContactCTA'
 
+const HOME_SECTION_COMPONENTS = {
+  hero: Hero,
+  priceTicker: PriceTicker,
+  trustStats: TrustStats,
+  pricePreview: PricePreview,
+  features: Features,
+  calculator: CalculatorSection,
+  aboutPreview: AboutPreview,
+  testimonials: TestimonialsSection,
+  branches: BranchesSection,
+  contactCta: ContactCTA,
+}
+
 export default function Home() {
+  const { customization } = useSiteData()
+  const sections = customization.home.sections
+
   return (
     <>
-      <Hero />
-      <PriceTicker />
-      <TrustStats />
-      <PricePreview />
-      <Features />
-      <CalculatorSection />
-      <AboutPreview />
-      <TestimonialsSection />
-      <BranchesSection />
-      <ContactCTA />
+      {sections.map((section) => {
+        if (!section?.enabled) return null
+        const SectionComponent = HOME_SECTION_COMPONENTS[section.id]
+        if (!SectionComponent) return null
+        return <SectionComponent key={section.id} />
+      })}
     </>
   )
 }

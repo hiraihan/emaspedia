@@ -38,8 +38,15 @@
             glacier: { dark: false, canvas: '#D0F2FC' },
             terracotta: { dark: false, canvas: '#F5E9E0' }
           };
-          var saved = localStorage.getItem('emaspedia_web_theme');
-          var theme = saved && Object.prototype.hasOwnProperty.call(themes, saved) ? saved : 'dark';
+          var locked = localStorage.getItem('emaspedia_web_theme_locked') === '1';
+          var saved = locked ? null : localStorage.getItem('emaspedia_web_theme');
+          var adminDefault = localStorage.getItem('emaspedia_web_theme_default');
+          var theme =
+            saved && Object.prototype.hasOwnProperty.call(themes, saved)
+              ? saved
+              : adminDefault && Object.prototype.hasOwnProperty.call(themes, adminDefault)
+                ? adminDefault
+                : 'dark';
           var entry = themes[theme];
           var root = document.documentElement;
           root.dataset.theme = theme;

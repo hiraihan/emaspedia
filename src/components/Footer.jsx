@@ -4,14 +4,25 @@ import { useSiteData } from '../context/SiteDataContext'
 import Logo from './Logo'
 import SocialLinks from './ui/SocialLinks'
 
-const currentYear = new Date().getFullYear()
-
-const serviceLinks = [
-  { label: 'Harga Emas Hari Ini', to: '/harga-emas' },
-  { label: 'Kalkulator Nilai Emas', to: '/kalkulator' },
-  { label: 'Buyback & Tukar Tambah', to: '/kontak' },
-  { label: 'Sertifikasi Kemurnian XRF', to: '/tentang' },
-]
+function classifyHref(rawHref) {
+  const href = String(rawHref ?? '').trim()
+  if (!href) return null
+  const lower = href.toLowerCase()
+  if (
+    lower.startsWith('javascript:') ||
+    lower.startsWith('vbscript:') ||
+    lower.startsWith('data:text/html')
+  ) {
+    return null
+  }
+  if (lower.startsWith('http://') || lower.startsWith('https://') || href.startsWith('//')) {
+    return { kind: 'external', href }
+  }
+  if (lower.startsWith('mailto:') || lower.startsWith('tel:') || href.startsWith('#')) {
+    return { kind: 'anchor', href }
+  }
+  return { kind: 'internal', href: href.startsWith('/') ? href : `/${href}` }
+}
 
 function ColumnTitle({ children }) {
   return (
@@ -22,7 +33,17 @@ function ColumnTitle({ children }) {
 }
 
 export default function Footer() {
-  const { brand, contactInfo, navLinks } = useSiteData()
+  const { brand, contactInfo, navLinks, customization, fillTokens } = useSiteData()
+  const footer = customization.footer
+
+  const visibleServiceLinks = Array.isArray(footer.serviceLinks)
+    ? footer.serviceLinks.filter((link) => link && link.enabled !== false && String(link.label ?? '').trim())
+    : []
+
+  const watermarkText = fillTokens(footer.watermarkText ?? '').trim()
+  const showWatermark = footer.showWatermark !== false && Boolean(watermarkText)
+  const copyrightText = fillTokens(footer.copyrightText ?? '')
+  const bottomNote = fillTokens(footer.bottomNote ?? '').trim()
 
   return (
     <footer className="relative overflow-hidden border-t border-edge bg-surface">
@@ -44,7 +65,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <ColumnTitle>Navigasi</ColumnTitle>
+            <ColumnTitle>{fillTokens(footer.navTitle || 'Navigasi')}</ColumnTitle>
             <ul className="mt-5 space-y-2.5">
               {navLinks.map((link) => (
                 <li key={link.to}>
@@ -60,23 +81,45 @@ export default function Footer() {
           </div>
 
           <div>
-            <ColumnTitle>Layanan</ColumnTitle>
+            <ColumnTitle>{fillTokens(footer.servicesTitle || 'Layanan')}</ColumnTitle>
             <ul className="mt-5 space-y-2.5">
-              {serviceLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    to={link.to}
-                    className="inline-block py-0.5 text-[13.5px] leading-snug text-fg-muted transition-colors hover:text-accent-ink"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+              {visibleServiceLinks.map((link, index) => {
+                const label = fillTokens(link.label)
+                const target = classifyHref(link.href)
+                const itemKey = link.id || `${link.label}-${index}`
+                return (
+                  <li key={itemKey}>
+                    {target ? (
+                      target.kind === 'internal' ? (
+                        <Link
+                          to={target.href}
+                          className="inline-block py-0.5 text-[13.5px] leading-snug text-fg-muted transition-colors hover:text-accent-ink"
+                        >
+                          {label}
+                        </Link>
+                      ) : (
+                        <a
+                          href={target.href}
+                          target={target.kind === 'external' ? '_blank' : undefined}
+                          rel={target.kind === 'external' ? 'noopener noreferrer' : undefined}
+                          className="inline-block py-0.5 text-[13.5px] leading-snug text-fg-muted transition-colors hover:text-accent-ink"
+                        >
+                          {label}
+                        </a>
+                      )
+                    ) : (
+                      <span className="inline-block py-0.5 text-[13.5px] leading-snug text-fg-muted">
+                        {label}
+                      </span>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
           </div>
 
           <div className="col-span-2 lg:col-span-1">
-            <ColumnTitle>Hubungi Kami</ColumnTitle>
+            <ColumnTitle>{fillTokens(footer.contactTitle || 'Hubungi Kami')}</ColumnTitle>
             <ul className="mt-5 space-y-3.5 text-[13.5px] text-fg-muted">
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={1.6} aria-hidden="true" />
@@ -102,18 +145,26 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mask-fade-b mt-14 overflow-hidden select-none sm:mt-16" aria-hidden="true">
-          <p className="bg-gradient-to-b from-fg/[0.10] to-transparent bg-clip-text text-center font-serif text-[clamp(52px,14.2vw,210px)] leading-[0.85] font-medium tracking-[-0.055em] text-transparent">
-            EMASPEDIA
-          </p>
-        </div>
+        {showWatermark ? (
+          <div className="mask-fade-b mt-14 overflow-hidden select-none sm:mt-16" aria-hidden="true">
+            <p className="bg-gradient-to-b from-fg/[0.10] to-transparent bg-clip-text text-center font-serif text-[clamp(52px,14.2vw,210px)] leading-[0.85] font-medium tracking-[-0.055em] text-transparent">
+              {watermarkText}
+            </p>
+          </div>
+        ) : null}
 
-        <div className="flex flex-col gap-3 border-t border-edge py-6 text-[12px] text-fg-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {currentYear} Emaspedia. Seluruh hak cipta dilindungi.</p>
-          <p className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-            Harga acuan per gram Emaspedia.
-          </p>
+        <div
+          className={`flex flex-col gap-3 border-t border-edge py-6 text-[12px] text-fg-muted sm:flex-row sm:items-center sm:justify-between ${
+            showWatermark ? '' : 'mt-14 sm:mt-16'
+          }`}
+        >
+          <p>{copyrightText}</p>
+          {bottomNote ? (
+            <p className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+              {bottomNote}
+            </p>
+          ) : null}
         </div>
       </div>
     </footer>

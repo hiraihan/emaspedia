@@ -1,14 +1,23 @@
-import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import ContactForm from '../components/contact/ContactForm'
 import Button from '../components/ui/Button'
+import CmsIcon, { CmsSplitHeading } from '../components/ui/CmsIcon'
 import MapPlaceholder from '../components/ui/MapPlaceholder'
 import PageHero from '../components/ui/PageHero'
 import Reveal from '../components/ui/Reveal'
 import SocialLinks from '../components/ui/SocialLinks'
 import { useSiteData } from '../context/SiteDataContext'
 
+const DEFAULT_MAP_COORDS = '6°12′S 106°49′E'
+
 export default function ContactPage() {
-  const { contactInfo } = useSiteData()
+  const { contactInfo, customization, fillTokens } = useSiteData()
+  const pageCfg = customization.pages.contact
+  const heroCfg = pageCfg.hero
+  const visiblePills = (heroCfg.pills ?? []).filter((pill) => pill && pill.enabled !== false)
+  const mapFootnote = fillTokens(pageCfg.mapFootnote)
+  const customMapCoords = fillTokens(customization.pages.branches.mapCoordinates).trim()
+  const hasCustomMapCoords = Boolean(customMapCoords && customMapCoords !== DEFAULT_MAP_COORDS)
 
   const contactCards = [
     {
@@ -41,27 +50,41 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Kontak"
-        current="Kontak"
+        eyebrow={fillTokens(heroCfg.eyebrow)}
+        current={fillTokens(heroCfg.breadcrumb)}
         title={
-          <>
-            Mari berbicara
-            <br />
-            tentang <span className="gold-text">emas Anda.</span>
-          </>
+          <CmsSplitHeading
+            title={fillTokens(heroCfg.title)}
+            titleAccent={fillTokens(heroCfg.titleAccent)}
+          />
         }
-        description="Pertanyaan tentang koleksi, buyback, atau perencanaan emas? Tim kami siap membantu dengan penjelasan yang tenang dan jelas."
+        description={fillTokens(heroCfg.description)}
       >
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-edge bg-surface-elevated px-4 py-2 font-mono text-[11.5px] tracking-[0.04em] text-fg-muted">
-            <Clock className="h-3.5 w-3.5 text-accent" strokeWidth={1.6} aria-hidden="true" />
-            Respons dalam 1×24 jam kerja
-          </span>
-          <span className="inline-flex items-center gap-2 rounded-full border border-secondary-border bg-secondary-soft px-4 py-2 font-mono text-[11.5px] font-medium tracking-[0.04em] text-secondary-ink">
-            <ShieldCheck className="h-3.5 w-3.5 text-secondary" strokeWidth={1.6} aria-hidden="true" />
-            Konsultasi tanpa biaya
-          </span>
-        </div>
+        {visiblePills.length > 0 ? (
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {visiblePills.map((pill, index) => {
+              const isSecondary = index % 2 === 1
+              return (
+                <span
+                  key={pill.id || `${pill.label}-${index}`}
+                  className={
+                    isSecondary
+                      ? 'inline-flex items-center gap-2 rounded-full border border-secondary-border bg-secondary-soft px-4 py-2 font-mono text-[11.5px] font-medium tracking-[0.04em] text-secondary-ink'
+                      : 'inline-flex items-center gap-2 rounded-full border border-edge bg-surface-elevated px-4 py-2 font-mono text-[11.5px] tracking-[0.04em] text-fg-muted'
+                  }
+                >
+                  <CmsIcon
+                    name={pill.icon}
+                    className={`h-3.5 w-3.5 ${isSecondary ? 'text-secondary' : 'text-accent'}`}
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
+                  {fillTokens(pill.label)}
+                </span>
+              )
+            })}
+          </div>
+        ) : null}
       </PageHero>
 
       <section className="section-pad relative overflow-hidden">
@@ -106,8 +129,10 @@ export default function ContactPage() {
             <Reveal delay={0.25} className="sm:col-span-2 lg:col-span-1 xl:col-span-2">
               <div className="card-lux flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5">
                 <div>
-                  <p className="font-mono text-[11px] font-medium tracking-[0.1em] text-accent-ink uppercase">Media Sosial</p>
-                  <p className="mt-1.5 text-[13px] text-fg-muted">Ikuti koleksi dan kabar terbaru kami.</p>
+                  <p className="font-mono text-[11px] font-medium tracking-[0.1em] text-accent-ink uppercase">
+                    {fillTokens(pageCfg.socialTitle)}
+                  </p>
+                  <p className="mt-1.5 text-[13px] text-fg-muted">{fillTokens(pageCfg.socialSubtitle)}</p>
                 </div>
                 <SocialLinks />
               </div>
@@ -117,13 +142,13 @@ export default function ContactPage() {
               <div className="flex items-start gap-3 rounded-2xl border border-accent-border bg-accent-soft p-5">
                 <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent-ink" strokeWidth={1.6} aria-hidden="true" />
                 <div>
-                  <p className="font-serif text-[1.15rem] text-fg">Butuh respons lebih cepat?</p>
+                  <p className="font-serif text-[1.15rem] text-fg">{fillTokens(pageCfg.quickResponseTitle)}</p>
                   <p className="mt-1 text-[13px] leading-relaxed text-fg-secondary">
-                    Hubungi layanan pelanggan kami di{' '}
+                    {fillTokens(pageCfg.quickResponsePrefix)}{' '}
                     <a href={`tel:${contactInfo.phoneHref}`} className="font-medium text-accent-ink transition hover:text-accent">
                       {contactInfo.phoneDisplay}
                     </a>{' '}
-                    pada jam operasional.
+                    {fillTokens(pageCfg.quickResponseSuffix)}
                   </p>
                 </div>
               </div>
@@ -139,10 +164,17 @@ export default function ContactPage() {
           <Reveal>
             <div className="relative overflow-hidden rounded-2xl border border-edge">
               <MapPlaceholder className="h-[340px] w-full sm:h-[380px]" />
+              {hasCustomMapCoords ? (
+                <span className="pointer-events-none absolute right-4 bottom-3 hidden rounded bg-surface-inset px-1.5 font-mono text-[11px] tracking-[0.12em] text-accent-ink sm:block">
+                  {customMapCoords}
+                </span>
+              ) : null}
               <div className="absolute right-4 bottom-4 left-4 sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-sm">
                 <div className="glass rounded-xl border-t-2 border-t-card-top-accent p-5">
-                  <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-accent-ink uppercase">Cabang Utama · Pusat</p>
-                  <p className="mt-2 font-serif text-[1.15rem] text-fg">Kios Emaspedia Seturan</p>
+                  <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-accent-ink uppercase">
+                    {fillTokens(pageCfg.mapCardEyebrow)}
+                  </p>
+                  <p className="mt-2 font-serif text-[1.15rem] text-fg">{fillTokens(pageCfg.mapCardTitle)}</p>
                   <p className="mt-1.5 text-[12.5px] leading-relaxed text-fg-muted">{contactInfo.address}</p>
                   <Button
                     href={contactInfo.mapsUrl}
@@ -153,15 +185,17 @@ export default function ContactPage() {
                     className="mt-4"
                     iconRight={ArrowUpRight}
                   >
-                    Buka Google Maps
+                    {fillTokens(pageCfg.mapCardCtaLabel)}
                   </Button>
                 </div>
               </div>
             </div>
           </Reveal>
-          <p className="mt-3 text-center text-[11.5px] text-fg-faint">
-            Tombol di atas membuka lokasi Kios Emaspedia Seturan langsung di Google Maps.
-          </p>
+          {mapFootnote ? (
+            <p className="mt-3 text-center text-[11.5px] text-fg-faint">
+              {mapFootnote}
+            </p>
+          ) : null}
         </div>
       </section>
     </>

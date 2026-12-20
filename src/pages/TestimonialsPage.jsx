@@ -1,7 +1,7 @@
 import { ArrowRight, BadgeCheck, Star } from 'lucide-react'
 import TestimonialCard from '../components/testimonials/TestimonialCard'
 import TestimonialCarousel from '../components/testimonials/TestimonialCarousel'
-import Button from '../components/ui/Button'
+import { CmsButton, CmsSplitHeading } from '../components/ui/CmsIcon'
 import PageHero from '../components/ui/PageHero'
 import Reveal from '../components/ui/Reveal'
 import SectionHeading from '../components/ui/SectionHeading'
@@ -9,21 +9,29 @@ import StarRating from '../components/ui/StarRating'
 import { useSiteData } from '../context/SiteDataContext'
 
 export default function TestimonialsPage() {
-  const { testimonials, testimonialSummary } = useSiteData()
+  const { testimonials, testimonialSummary, customization, fillTokens } = useSiteData()
+  const pageCfg = customization.pages.testimonials
+  const heroCfg = pageCfg.hero
+  const storiesCfg = pageCfg.stories
+  const bottomCta = pageCfg.bottomCta
+  const verifiedBadgeLabel = fillTokens(heroCfg.verifiedBadgeLabel)
+  const summaryFootnote = fillTokens(pageCfg.summaryFootnote)
+  const bottomTitle = fillTokens(bottomCta.title)
+  const bottomDesc = fillTokens(bottomCta.description)
+  const bottomCtaLabel = fillTokens(bottomCta.ctaLabel)
 
   return (
     <>
       <PageHero
-        eyebrow="Testimoni Pelanggan"
-        current="Testimoni"
+        eyebrow={fillTokens(heroCfg.eyebrow)}
+        current={fillTokens(heroCfg.breadcrumb)}
         title={
-          <>
-            Kepercayaan yang
-            <br />
-            hadir dari <span className="gold-text">pengalaman.</span>
-          </>
+          <CmsSplitHeading
+            title={fillTokens(heroCfg.title)}
+            titleAccent={fillTokens(heroCfg.titleAccent)}
+          />
         }
-        description="Kami tidak meminta pelanggan untuk sekadar membeli. Kami ingin mereka merasa yakin. Inilah cerita mereka."
+        description={fillTokens(heroCfg.description)}
       >
         <div className="flex flex-wrap items-center justify-center gap-3">
           <div className="flex items-center gap-3 rounded-full border border-edge bg-surface-elevated py-2 pr-5 pl-3">
@@ -38,10 +46,12 @@ export default function TestimonialsPage() {
               {testimonialSummary.total.toLocaleString('id-ID')} ulasan
             </p>
           </div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-secondary-border bg-secondary-soft px-4 py-2 font-mono text-[11.5px] font-medium text-secondary-ink">
-            <BadgeCheck className="h-3.5 w-3.5 text-secondary" strokeWidth={1.6} aria-hidden="true" />
-            Pelanggan terverifikasi
-          </span>
+          {verifiedBadgeLabel ? (
+            <span className="inline-flex items-center gap-2 rounded-full border border-secondary-border bg-secondary-soft px-4 py-2 font-mono text-[11.5px] font-medium text-secondary-ink">
+              <BadgeCheck className="h-3.5 w-3.5 text-secondary" strokeWidth={1.6} aria-hidden="true" />
+              {verifiedBadgeLabel}
+            </span>
+          ) : null}
         </div>
       </PageHero>
 
@@ -54,7 +64,9 @@ export default function TestimonialsPage() {
           <div className="grid items-center gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12">
             <Reveal>
               <div className="card-lux relative overflow-hidden rounded-2xl border-t-2 border-t-card-top-accent p-6 sm:p-7">
-                <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-accent-ink uppercase">Rating keseluruhan</p>
+                <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-accent-ink uppercase">
+                  {fillTokens(pageCfg.summaryTitle)}
+                </p>
                 <div className="mt-4 flex items-end gap-3">
                   <p className="gold-text nums font-serif text-[3.4rem] leading-none">
                     {testimonialSummary.average.toFixed(1).replace('.', ',')}
@@ -63,7 +75,7 @@ export default function TestimonialsPage() {
                 </div>
                 <StarRating rating={5} size="md" className="mt-3" />
                 <p className="mt-2 text-[12px] text-fg-muted">
-                  Berdasarkan {testimonialSummary.total.toLocaleString('id-ID')} ulasan terverifikasi
+                  {fillTokens(pageCfg.summarySubtitle)}
                 </p>
 
                 <div className="mt-6 space-y-2.5 border-t border-edge pt-5">
@@ -84,10 +96,12 @@ export default function TestimonialsPage() {
                   ))}
                 </div>
 
-                <p className="mt-5 flex items-center gap-2 text-[11.5px] text-fg-muted">
-                  <BadgeCheck className="h-3.5 w-3.5 text-accent" strokeWidth={1.6} aria-hidden="true" />
-                  Ulasan dikumpulkan dari pelanggan cabang
-                </p>
+                {summaryFootnote ? (
+                  <p className="mt-5 flex items-center gap-2 text-[11.5px] text-fg-muted">
+                    <BadgeCheck className="h-3.5 w-3.5 text-accent" strokeWidth={1.6} aria-hidden="true" />
+                    {summaryFootnote}
+                  </p>
+                ) : null}
               </div>
             </Reveal>
 
@@ -99,9 +113,9 @@ export default function TestimonialsPage() {
           <div className="mt-16">
             <Reveal>
               <SectionHeading
-                eyebrow="Semua Cerita"
-                title="Mereka yang telah mempercayakan nilainya."
-                description="Setiap testimoni adalah pengingat bagi kami untuk terus menjaga standar — dari harga hingga pelayanan."
+                eyebrow={fillTokens(storiesCfg.eyebrow)}
+                title={fillTokens(storiesCfg.title)}
+                description={fillTokens(storiesCfg.description)}
               />
             </Reveal>
 
@@ -114,19 +128,23 @@ export default function TestimonialsPage() {
             </div>
           </div>
 
-          <Reveal className="mt-12">
-            <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-accent-border border-t-2 border-t-card-top-accent bg-accent-soft p-6 sm:flex-row sm:items-center">
-              <div>
-                <p className="font-serif text-[1.25rem] text-fg">Sudah memiliki pengalaman dengan Emaspedia?</p>
-                <p className="mt-1 text-[13.5px] text-fg-secondary">
-                  Ceritakan kepada kami. Masukan Anda membantu kami menjaga standar layanan.
-                </p>
+          {bottomTitle || bottomDesc || bottomCtaLabel ? (
+            <Reveal className="mt-12">
+              <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-accent-border border-t-2 border-t-card-top-accent bg-accent-soft p-6 sm:flex-row sm:items-center">
+                <div>
+                  {bottomTitle ? <p className="font-serif text-[1.25rem] text-fg">{bottomTitle}</p> : null}
+                  {bottomDesc ? (
+                    <p className="mt-1 text-[13.5px] text-fg-secondary">{bottomDesc}</p>
+                  ) : null}
+                </div>
+                {bottomCtaLabel ? (
+                  <CmsButton href={bottomCta.ctaHref} fallbackHref="/kontak" iconRight={ArrowRight} className="shrink-0">
+                    {bottomCtaLabel}
+                  </CmsButton>
+                ) : null}
               </div>
-              <Button to="/kontak" iconRight={ArrowRight} className="shrink-0">
-                Bagikan Pengalaman
-              </Button>
-            </div>
-          </Reveal>
+            </Reveal>
+          ) : null}
         </div>
       </section>
     </>

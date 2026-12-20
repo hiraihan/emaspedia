@@ -2,24 +2,22 @@ import { useState } from 'react'
 import { ArrowRight, Check, TrendingUp } from 'lucide-react'
 import { useSiteData } from '../../context/SiteDataContext'
 import { formatPercent, rupiah } from '../../utils/format'
-import Button from '../../components/ui/Button'
+import { CmsButton, CmsSplitHeading } from '../../components/ui/CmsIcon'
 import Reveal from '../../components/ui/Reveal'
 import SectionHeading from '../../components/ui/SectionHeading'
 import LazyGoldPriceChart from '../../components/gold/LazyGoldPriceChart'
 
-const highlights = [
-  'Harga beli dan buyback yang transparan untuk semua kadar',
-  'Riwayat pergerakan harga hingga satu tahun',
-  'Pembaruan acuan harga langsung dari dashboard Emaspedia',
-]
-
 export default function PricePreview() {
-  const { gold, goldPrices, goldSeries } = useSiteData()
+  const { gold, goldPrices, goldSeries, customization, fillTokens } = useSiteData()
   const [rangeKey, setRangeKey] = useState('1M')
   const series = goldSeries.find((item) => item.id === rangeKey) ?? goldSeries[2]
   const positive = series.change >= 0
 
-  const featuredKarats = ['lm-antam-2026', 'k24', 'k22', 'k18']
+  const cfg = customization.home.pricePreview
+  const visibleHighlights = (cfg.highlights ?? []).filter((item) => item && item.enabled !== false)
+  const featuredIds = Array.isArray(cfg.featuredKaratIds) ? cfg.featuredKaratIds : []
+
+  const featuredKarats = featuredIds
     .map((id) => goldPrices.find((p) => p.id === id))
     .filter(Boolean)
   const previewRows = featuredKarats.length > 0 ? featuredKarats : goldPrices.slice(0, 4)
@@ -35,21 +33,32 @@ export default function PricePreview() {
       <div className="container-lux relative grid items-center gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16">
         <Reveal>
           <SectionHeading
-            eyebrow="Harga Emas Hari Ini"
-            title="Harga yang jujur, diperbarui setiap hari."
-            description="Kami menampilkan harga beli dan buyback per gram untuk logam mulia dan perhiasan berdampingan, tanpa kejutan."
+            eyebrow={fillTokens(cfg.eyebrow)}
+            title={
+              <CmsSplitHeading
+                title={fillTokens(cfg.title)}
+                titleAccent={fillTokens(cfg.titleAccent)}
+                brClassName="hidden sm:block"
+              />
+            }
+            description={fillTokens(cfg.description)}
           />
 
-          <ul className="mt-7 space-y-3">
-            {highlights.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-[13.5px] text-fg-muted">
-                <span className="mt-0.5 grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full border border-accent-border bg-accent-soft text-accent-ink">
-                  <Check className="h-2.5 w-2.5" strokeWidth={2.5} aria-hidden="true" />
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
+          {visibleHighlights.length > 0 ? (
+            <ul className="mt-7 space-y-3">
+              {visibleHighlights.map((item, index) => (
+                <li
+                  key={item.id || `${item.text}-${index}`}
+                  className="flex items-start gap-3 text-[13.5px] text-fg-muted"
+                >
+                  <span className="mt-0.5 grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full border border-accent-border bg-accent-soft text-accent-ink">
+                    <Check className="h-2.5 w-2.5" strokeWidth={2.5} aria-hidden="true" />
+                  </span>
+                  {fillTokens(item.text)}
+                </li>
+              ))}
+            </ul>
+          ) : null}
 
           <div className="mt-7 grid grid-cols-2 gap-2.5">
             {previewRows.map((row) => (
@@ -67,9 +76,11 @@ export default function PricePreview() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button to="/harga-emas" iconRight={ArrowRight}>
-              Lihat Semua Kadar
-            </Button>
+            {fillTokens(cfg.ctaLabel) ? (
+              <CmsButton href={cfg.ctaHref} fallbackHref="/harga-emas" iconRight={ArrowRight}>
+                {fillTokens(cfg.ctaLabel)}
+              </CmsButton>
+            ) : null}
             <span className="inline-flex items-center rounded-full border border-secondary-border bg-secondary-soft px-3 py-1.5 font-mono text-[11px] font-medium tracking-[0.06em] text-secondary-ink uppercase">
               Pembaruan {gold.updatedAt}
             </span>
@@ -80,7 +91,9 @@ export default function PricePreview() {
           <div className="card-lux relative overflow-hidden rounded-2xl border-t-2 border-t-card-top-accent p-5 sm:p-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <p className="font-mono text-[11px] tracking-[0.12em] text-fg-muted uppercase">Emas 24K / gram</p>
+                <p className="font-mono text-[11px] tracking-[0.12em] text-fg-muted uppercase">
+                  {fillTokens(cfg.chartLabel)}
+                </p>
                 <p className="nums mt-2 font-serif text-[2.4rem] leading-none text-fg sm:text-[2.7rem]">
                   {rupiah(gold.sellPerGram)}
                 </p>
@@ -137,9 +150,11 @@ export default function PricePreview() {
               ))}
             </div>
 
-            <p className="mt-3 text-[11.5px] text-fg-faint">
-              *Acuan harga resmi per gram dari dashboard Emaspedia.
-            </p>
+            {fillTokens(cfg.chartFootnote) ? (
+              <p className="mt-3 text-[11.5px] text-fg-faint">
+                {fillTokens(cfg.chartFootnote)}
+              </p>
+            ) : null}
           </div>
         </Reveal>
       </div>

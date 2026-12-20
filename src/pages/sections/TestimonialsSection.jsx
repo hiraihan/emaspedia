@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { CmsLink, CmsSplitHeading } from '../../components/ui/CmsIcon'
 import StarRating from '../../components/ui/StarRating'
 import TestimonialCarousel from '../../components/testimonials/TestimonialCarousel'
 import Reveal from '../../components/ui/Reveal'
@@ -7,7 +7,9 @@ import SectionHeading from '../../components/ui/SectionHeading'
 import { useSiteData } from '../../context/SiteDataContext'
 
 export default function TestimonialsSection() {
-  const { testimonials, testimonialSummary } = useSiteData()
+  const { testimonials, testimonialSummary, customization, fillTokens } = useSiteData()
+  const cfg = customization.home.testimonials
+  const linkLabel = fillTokens(cfg.linkLabel)
 
   return (
     <section className="section-pad relative overflow-hidden border-b border-edge-subtle">
@@ -19,14 +21,15 @@ export default function TestimonialsSection() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <Reveal>
             <SectionHeading
-              eyebrow="Testimoni Pelanggan"
+              eyebrow={fillTokens(cfg.eyebrow)}
               title={
-                <>
-                  Kepercayaan yang
-                  <br className="hidden sm:block" /> tumbuh dari <span className="gold-text">pengalaman.</span>
-                </>
+                <CmsSplitHeading
+                  title={fillTokens(cfg.title)}
+                  titleAccent={fillTokens(cfg.titleAccent)}
+                  brClassName="hidden sm:block"
+                />
               }
-              description="Cerita nyata dari mereka yang telah menjadikan Emaspedia bagian dari rencana dan momen berharga."
+              description={fillTokens(cfg.description)}
             />
           </Reveal>
 
@@ -38,19 +41,24 @@ export default function TestimonialsSection() {
                 </p>
                 <StarRating rating={5} className="mt-2" />
                 <p className="mt-1.5 font-mono text-[11px] tracking-[0.08em] text-fg-muted uppercase">
-                  {testimonialSummary.total.toLocaleString('id-ID')} ulasan terverifikasi
+                  {testimonialSummary.total.toLocaleString('id-ID')} {fillTokens(cfg.verifiedLabel)}
                 </p>
               </div>
-              <div className="h-16 w-px bg-edge-strong" aria-hidden="true" />
-              <Link
-                to="/testimoni"
-                className="group inline-flex flex-col gap-2 font-mono text-[11.5px] tracking-[0.1em] text-accent-ink uppercase"
-              >
-                Semua testimoni
-                <span className="grid h-8 w-8 place-items-center rounded-full border border-accent-border transition group-hover:border-accent group-hover:bg-accent-soft">
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-              </Link>
+              {linkLabel ? (
+                <>
+                  <div className="h-16 w-px bg-edge-strong" aria-hidden="true" />
+                  <CmsLink
+                    href={cfg.linkHref}
+                    fallbackHref="/testimoni"
+                    className="group inline-flex flex-col gap-2 font-mono text-[11.5px] tracking-[0.1em] text-accent-ink uppercase"
+                  >
+                    {linkLabel}
+                    <span className="grid h-8 w-8 place-items-center rounded-full border border-accent-border transition group-hover:border-accent group-hover:bg-accent-soft">
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                  </CmsLink>
+                </>
+              ) : null}
             </div>
           </Reveal>
         </div>
