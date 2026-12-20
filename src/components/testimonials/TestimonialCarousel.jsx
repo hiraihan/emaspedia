@@ -41,55 +41,54 @@ export default function TestimonialCarousel({ items = [], className = '' }) {
 
   return (
     <div
-      className={`card-lux relative overflow-hidden rounded-2xl ${className}`}
+      className={`card-lux relative overflow-hidden rounded-2xl border-t-2 border-t-card-top-accent ${className}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
     >
-      <div className="gold-bg absolute inset-x-0 top-0 h-px opacity-60" aria-hidden="true" />
       <Quote
-        className="pointer-events-none absolute top-6 right-6 h-20 w-20 text-gold/[0.06]"
+        className="pointer-events-none absolute top-6 right-6 h-20 w-20 text-accent/10"
         strokeWidth={1}
         aria-hidden="true"
       />
 
       <div className="grid lg:grid-cols-[0.78fr_1.22fr]">
-        <div className="relative flex flex-col justify-between gap-8 border-b border-white/[0.07] p-7 lg:border-r lg:border-b-0 lg:p-8">
+        <div className="relative flex flex-col justify-between gap-8 border-b border-edge bg-card-header/40 p-7 lg:border-r lg:border-b-0 lg:p-8">
           <div>
             <div className="flex items-center gap-4">
               <div className="relative shrink-0">
-                <span className="absolute -inset-1 rounded-full border border-gold/25" aria-hidden="true" />
+                <span className="absolute -inset-1 rounded-full border border-accent-border" aria-hidden="true" />
                 <span
-                  className="grid h-16 w-16 place-items-center rounded-full bg-gold/[0.08] text-gold-light ring-1 ring-gold/25"
+                  className="grid h-16 w-16 place-items-center rounded-full bg-accent-soft text-accent-ink ring-1 ring-accent-border"
                   aria-hidden="true"
                 >
                   <User className="h-7 w-7" strokeWidth={1.5} />
                 </span>
               </div>
               <div>
-                <p className="font-serif text-[1.2rem] leading-none text-white">{active.name}</p>
-                <p className="mt-1 text-[12.5px] text-muted">
+                <p className="font-serif text-[1.2rem] leading-none text-fg">{active.name}</p>
+                <p className="mt-1 text-[12.5px] text-fg-muted">
                   {active.role} · {active.city}
                 </p>
                 <StarRating rating={active.rating} className="mt-2" />
               </div>
             </div>
 
-            <div className="mt-6 space-y-2 border-t border-white/[0.08] pt-5 text-[12px] text-muted">
+            <div className="mt-6 space-y-2 border-t border-edge pt-5 text-[12px] text-fg-muted">
               <p className="flex items-center gap-2">
-                <BadgeCheck className="h-3.5 w-3.5 text-gold" strokeWidth={1.7} aria-hidden="true" />
+                <BadgeCheck className="h-3.5 w-3.5 text-accent" strokeWidth={1.7} aria-hidden="true" />
                 Pelanggan terverifikasi
               </p>
-              <p className="pl-[22px]">Cabang {active.branch}</p>
+              <p className="pl-[22px] text-fg-secondary">Cabang {active.branch}</p>
             </div>
           </div>
 
           <div className="hidden lg:block">
-            <p className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">Testimoni pilihan</p>
-            <p className="mt-2 font-serif text-3xl text-white/10">
+            <p className="font-mono text-[11px] tracking-[0.12em] text-fg-muted uppercase">Testimoni pilihan</p>
+            <p className="mt-2 font-serif text-3xl text-fg-faint/55">
               {String(safeIndex + 1).padStart(2, '0')}
-              <span className="text-base text-white/20"> / {String(items.length).padStart(2, '0')}</span>
+              <span className="text-base text-fg-faint/75"> / {String(items.length).padStart(2, '0')}</span>
             </p>
           </div>
         </div>
@@ -106,24 +105,24 @@ export default function TestimonialCarousel({ items = [], className = '' }) {
                 exit={reduceMotion ? undefined : 'exit'}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               >
-                <p className="text-[15px] leading-relaxed text-white/90 sm:text-[17px] sm:leading-[1.75]">
+                <p className="text-[15px] leading-relaxed text-fg sm:text-[17px] sm:leading-[1.75]">
                   “{active.quote}”
                 </p>
                 <div className="mt-5 flex items-center gap-3">
-                  <span className="h-px w-7 bg-gold/70" aria-hidden="true" />
-                  <p className="text-[12px] tracking-[0.06em] text-gold-light">{active.highlight}</p>
+                  <span className="h-px w-7 bg-secondary" aria-hidden="true" />
+                  <p className="text-[12px] font-medium tracking-[0.06em] text-secondary-ink">{active.highlight}</p>
                 </div>
               </motion.blockquote>
             </AnimatePresence>
           </div>
 
-          <div className="mt-8 flex items-center justify-between gap-4 border-t border-white/[0.07] pt-5">
+          <div className="mt-8 flex items-center justify-between gap-4 border-t border-edge pt-5">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => paginate(-1)}
                 aria-label="Testimoni sebelumnya"
-                className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-muted transition hover:border-gold/50 hover:text-gold-light"
+                className="grid h-9 w-9 place-items-center rounded-full border border-edge bg-surface-inset/60 text-fg-muted transition hover:border-accent-border hover:bg-accent-soft hover:text-accent-ink"
               >
                 <ArrowLeft className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
               </button>
@@ -131,7 +130,7 @@ export default function TestimonialCarousel({ items = [], className = '' }) {
                 type="button"
                 onClick={() => paginate(1)}
                 aria-label="Testimoni berikutnya"
-                className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-muted transition hover:border-gold/50 hover:text-gold-light"
+                className="grid h-9 w-9 place-items-center rounded-full border border-edge bg-surface-inset/60 text-fg-muted transition hover:border-accent-border hover:bg-accent-soft hover:text-accent-ink"
               >
                 <ArrowRight className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
               </button>
@@ -146,16 +145,16 @@ export default function TestimonialCarousel({ items = [], className = '' }) {
                   aria-label={`Tampilkan testimoni ${item.name}`}
                   aria-current={itemIndex === safeIndex}
                   className={`h-1 rounded-full transition-all duration-300 ${
-                    itemIndex === safeIndex ? 'w-6 bg-gold' : 'w-1.5 bg-white/20 hover:bg-gold/50'
+                    itemIndex === safeIndex ? 'w-6 bg-accent-solid' : 'w-1.5 bg-edge-strong hover:bg-accent/60'
                   }`}
                 />
               ))}
             </div>
 
-            <p className="text-[11px] tracking-[0.12em] text-muted uppercase lg:hidden">
+            <p className="text-[11px] tracking-[0.12em] text-fg-muted uppercase lg:hidden">
               {safeIndex + 1} / {items.length}
             </p>
-            <p className="hidden text-[11px] tracking-[0.12em] text-muted uppercase lg:block">{active.date}</p>
+            <p className="hidden text-[11px] tracking-[0.12em] text-fg-muted uppercase lg:block">{active.date}</p>
           </div>
         </div>
       </div>

@@ -40,7 +40,7 @@ export default function SocialLinks({ className = '' }) {
           target="_blank"
           rel="noreferrer"
           aria-label={`Emaspedia di ${social.name}`}
-          className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/60 hover:text-gold-light"
+          className="grid h-9 w-9 place-items-center rounded-full border border-edge bg-surface-inset/60 text-fg-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-border hover:bg-accent-soft hover:text-accent-ink"
         >
           <BrandIcon name={social.icon} className="h-4 w-4" />
         </a>

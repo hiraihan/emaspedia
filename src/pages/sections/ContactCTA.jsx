@@ -13,37 +13,48 @@ export default function ContactCTA() {
     <section className="relative pb-20 pt-4 md:pb-24">
       <div className="container-lux">
         <Reveal>
-          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08]">
+          <div className="relative overflow-hidden rounded-2xl border border-brand-panel-edge bg-brand-panel">
             <img
               src={goldDetail}
               alt=""
               className="absolute inset-0 h-full w-full object-cover"
               loading="lazy"
             />
-            <div className="absolute inset-0 bg-ink/75" aria-hidden="true" />
+            <div className="absolute inset-0 bg-brand-panel/80" aria-hidden="true" />
             <div
-              className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/55 to-ink/85"
+              className="absolute inset-0 bg-gradient-to-b from-brand-panel/50 via-brand-panel/70 to-brand-panel/92"
               aria-hidden="true"
             />
 
             <div className="relative flex min-h-[480px] flex-col items-center justify-center px-6 py-20 text-center md:min-h-[540px] md:py-24">
-              <p className="kicker">Mulai Perjalanan Anda</p>
-              <h2 className="mt-6 max-w-3xl text-balance font-serif text-[2.1rem] leading-[1.07] tracking-[-0.04em] text-white sm:text-[2.85rem] lg:text-[3.5rem]">
+              <p className="inline-flex items-center gap-2.5 font-mono text-[11.5px] font-medium tracking-[0.14em] text-brand-panel-accent uppercase">
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-brand-panel-accent ring-4 ring-brand-panel-accent/20"
+                  aria-hidden="true"
+                />
+                Mulai Perjalanan Anda
+              </p>
+              <h2 className="mt-6 max-w-3xl text-balance font-serif text-[2.1rem] leading-[1.07] tracking-[-0.04em] text-brand-panel-fg sm:text-[2.85rem] lg:text-[3.5rem]">
                 Mari mulai langkah pertama
-                <span className="gold-text block italic">menuju emas Anda.</span>
+                <span className="block italic text-brand-panel-accent">menuju emas Anda.</span>
               </h2>
-              <p className="mt-5 max-w-[46ch] text-[14.5px] leading-[1.85] text-white/85 sm:text-[15px]">
+              <p className="mt-5 max-w-[46ch] text-[14.5px] leading-[1.85] text-brand-panel-muted sm:text-[15px]">
                 Konsultasi privat tanpa biaya bersama advisor Emaspedia. Kami akan membantu Anda
                 memahami pilihan, bukan mendorong keputusan.
               </p>
 
               <div className="mt-9 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
-                <Button to="/kontak" size="lg" iconRight={ArrowRight} className="w-full sm:w-auto">
+                <Button
+                  to="/kontak"
+                  size="lg"
+                  iconRight={ArrowRight}
+                  className="w-full ring-1 ring-brand-panel-fg/15 sm:w-auto"
+                >
                   Jadwalkan Konsultasi
                 </Button>
                 <Button
                   href={`tel:${contactInfo.phoneHref}`}
-                  variant="ghost"
+                  variant="ghostDark"
                   size="lg"
                   icon={Phone}
                   className="w-full sm:w-auto"
@@ -52,11 +63,11 @@ export default function ContactCTA() {
                 </Button>
               </div>
 
-              <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[11px] tracking-[0.1em] text-white/80 uppercase">
+              <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[11px] tracking-[0.1em] text-brand-panel-muted uppercase">
                 {assurances.map((item, index) => (
                   <li key={item} className="flex items-center gap-5">
                     {index > 0 ? (
-                      <span className="h-0.5 w-0.5 rounded-full bg-gold/50" aria-hidden="true" />
+                      <span className="h-1 w-1 rounded-full bg-brand-panel-accent/70" aria-hidden="true" />
                     ) : null}
                     {item}
                   </li>

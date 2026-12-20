@@ -1,11 +1,47 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="dark" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#151515" />
+    <meta name="theme-color" content="#0E0D0B" />
+    <script>
+      (function () {
+        try {
+          var themes = {
+            light: { dark: false, canvas: '#FAFAF9' },
+            dark: { dark: true, canvas: '#0E0D0B' },
+            ivory: { dark: false, canvas: '#EFE0C6' },
+            sage: { dark: false, canvas: '#E6EFD8' },
+            emerald: { dark: true, canvas: '#0B241C' },
+            sapphire: { dark: true, canvas: '#0B1E3D' },
+            burgundy: { dark: true, canvas: '#2C0A14' },
+            scarlet: { dark: false, canvas: '#FAF9E6' },
+            turquoise: { dark: false, canvas: '#D8F2F4' },
+            lavender: { dark: false, canvas: '#EDE0F7' },
+            sakura: { dark: false, canvas: '#FCE4EE' },
+            nordic: { dark: false, canvas: '#DFE4EA' },
+            ember: { dark: true, canvas: '#251009' },
+            canary: { dark: true, canvas: '#15262B' },
+            chartreuse: { dark: true, canvas: '#1B210B' },
+            twilight: { dark: true, canvas: '#1E1A42' },
+            orchid: { dark: true, canvas: '#26062E' }
+          };
+          var saved = localStorage.getItem('emaspedia_web_theme');
+          var theme = saved && Object.prototype.hasOwnProperty.call(themes, saved) ? saved : 'dark';
+          var entry = themes[theme];
+          var root = document.documentElement;
+          root.dataset.theme = theme;
+          root.classList.toggle('dark', entry.dark);
+          root.style.colorScheme = entry.dark ? 'dark' : 'light';
+          var themeColor = document.querySelector('meta[name="theme-color"]');
+          if (themeColor) {
+            themeColor.setAttribute('content', entry.canvas);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta
       name="description"
       content="Emaspedia — buyback emas & logam mulia, jual emas terpercaya. Sejak 2020 melayani Seturan, Godean, Magelang, dan Klaten dengan uji kadar XRF, harga emas transparan, serta kalkulator nilai emas."
@@ -24,7 +60,7 @@
     />
     <title>Emaspedia — Buyback Emas & Logam Mulia Terpercaya</title>
   </head>
-  <body>
+  <body class="bg-canvas text-fg antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -21,10 +21,10 @@ function RouteFallback() {
     <div className="flex min-h-[70svh] items-center justify-center px-5 pt-32 pb-20">
       <div className="flex flex-col items-center gap-4">
         <span className="relative grid h-11 w-11 place-items-center">
-          <span className="absolute inset-0 animate-spin rounded-full border border-gold/20 border-t-gold [animation-duration:1.1s]" />
-          <span className="h-2 w-2 rounded-full bg-gold/70" />
+          <span className="absolute inset-0 animate-spin rounded-full border border-accent-border border-t-accent [animation-duration:1.1s]" />
+          <span className="h-2 w-2 rounded-full bg-accent" />
         </span>
-        <p className="text-[11px] tracking-[0.22em] text-muted uppercase">Memuat halaman</p>
+        <p className="text-[11px] tracking-[0.22em] text-fg-muted uppercase">Memuat halaman</p>
       </div>
     </div>
   )
@@ -129,10 +129,10 @@ function App() {
   }, [location.pathname, trackMenuClick, trackWhatsappClick])
 
   return (
-    <div className="flex min-h-screen flex-col bg-ink">
+    <div className="flex min-h-screen flex-col bg-canvas text-fg">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:rounded-full focus:bg-accent-solid focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-accent-solid-fg"
       >
         Langsung ke konten
       </a>

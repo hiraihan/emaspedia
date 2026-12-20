@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom'
 
 const variants = {
-  primary:
-    'gold-bg text-ink shadow-[0_12px_32px_-16px_rgba(212,175,55,0.7)] hover:brightness-[1.04] hover:shadow-[0_16px_40px_-14px_rgba(212,175,55,0.55)]',
+  primary: 'btn-cta text-cta-fg',
   outline:
-    'border border-gold/35 text-gold-light hover:border-gold/65 hover:bg-gold/[0.06]',
+    'border border-accent-border bg-transparent text-accent-ink hover:border-accent hover:bg-accent-soft',
   ghost:
-    'border border-white/10 bg-white/[0.03] text-white/90 hover:border-gold/30 hover:bg-white/[0.06]',
+    'border border-edge bg-surface-inset/80 text-fg hover:border-edge-strong hover:bg-surface-hover',
+  ghostDark:
+    'border border-brand-panel-fg/25 bg-brand-panel/50 text-brand-panel-fg hover:border-brand-panel-fg/40 hover:bg-brand-panel/75',
 }
 
 const sizes = {

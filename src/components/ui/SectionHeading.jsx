@@ -13,12 +13,12 @@ export default function SectionHeading({
       className={`flex flex-col ${isCenter ? 'mx-auto items-center text-center' : 'items-start text-left'} ${className}`}
     >
       {eyebrow ? <p className="kicker">{eyebrow}</p> : null}
-      <h2 className="mt-5 text-balance font-serif text-[1.9rem] leading-[1.12] tracking-[-0.035em] text-white sm:text-[2.45rem] lg:text-[2.75rem]">
+      <h2 className="mt-5 text-balance font-serif text-[1.9rem] leading-[1.12] tracking-[-0.035em] text-fg sm:text-[2.45rem] lg:text-[2.75rem]">
         {title}
       </h2>
       {description ? (
         <p
-          className={`mt-5 max-w-[48ch] text-[14.5px] leading-[1.85] text-muted sm:text-[15px] ${isCenter ? 'mx-auto' : ''}`}
+          className={`mt-5 max-w-[48ch] text-[14.5px] leading-[1.85] text-fg-muted sm:text-[15px] ${isCenter ? 'mx-auto' : ''}`}
         >
           {description}
         </p>

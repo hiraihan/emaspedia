@@ -57,22 +57,21 @@ export default function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="card-lux relative flex min-h-[480px] flex-col items-center justify-center overflow-hidden rounded-2xl p-8 text-center">
-        <div className="gold-bg absolute inset-x-0 top-0 h-px opacity-50" aria-hidden="true" />
+      <div className="card-lux relative flex min-h-[480px] flex-col items-center justify-center overflow-hidden rounded-2xl border-t-2 border-t-card-top-accent p-8 text-center">
         <div
-          className="pointer-events-none absolute top-1/3 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-gold/[0.08] blur-3xl"
+          className="pointer-events-none absolute top-1/3 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-positive/10 blur-3xl"
           aria-hidden="true"
         />
-        <span className="relative grid h-16 w-16 place-items-center rounded-full border border-gold/30 bg-gold/[0.08] text-gold">
-          <span className="absolute inset-0 animate-ping rounded-full border border-gold/20 [animation-duration:3s]" />
+        <span className="relative grid h-16 w-16 place-items-center rounded-full border border-positive-border bg-positive-soft text-positive">
+          <span className="absolute inset-0 animate-ping rounded-full border border-positive-border [animation-duration:3s]" />
           <CheckCircle2 className="h-7 w-7" strokeWidth={1.4} aria-hidden="true" />
         </span>
-        <h3 className="mt-6 font-serif text-[1.9rem] leading-tight text-white">Terima kasih, {firstName}.</h3>
-        <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-muted">
+        <h3 className="mt-6 font-serif text-[1.9rem] leading-tight text-fg">Terima kasih, {firstName}.</h3>
+        <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-fg-muted">
           Pesan Anda telah diteruskan ke dashboard tim Emaspedia. Advisor kami akan meninjau dan
           merespons melalui nomor WhatsApp yang Anda berikan.
         </p>
-        <p className="mt-4 font-mono text-[11px] tracking-[0.08em] text-gold-light uppercase">
+        <p className="mt-4 font-mono text-[11px] font-medium tracking-[0.08em] text-positive uppercase">
           Terkirim ke sistem Emaspedia
         </p>
         <Button
@@ -89,14 +88,21 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="card-lux relative overflow-hidden rounded-2xl p-6 sm:p-8">
-      <div className="gold-bg absolute inset-x-0 top-0 h-px opacity-50" aria-hidden="true" />
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="card-lux relative overflow-hidden rounded-2xl border-t-2 border-t-card-top-accent p-6 sm:p-8"
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-gold uppercase">Formulir Kontak</p>
-          <h2 className="mt-2.5 font-serif text-[1.75rem] leading-tight text-white sm:text-[2rem]">Ada yang bisa kami bantu?</h2>
+          <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-accent-ink uppercase">
+            Formulir Kontak
+          </p>
+          <h2 className="mt-2.5 font-serif text-[1.75rem] leading-tight text-fg sm:text-[2rem]">
+            Ada yang bisa kami bantu?
+          </h2>
         </div>
-        <span className="rounded-full border border-gold/25 bg-gold/[0.08] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.08em] text-gold-light uppercase">
+        <span className="rounded-full border border-secondary-border bg-secondary-soft px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-secondary-ink uppercase">
           Terhubung ke Tim
         </span>
       </div>
@@ -104,7 +110,7 @@ export default function ContactForm() {
       {submitError ? (
         <div
           role="alert"
-          className="mt-5 rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-[11.5px] text-danger"
+          className="mt-5 rounded-xl border border-danger-border bg-danger-soft px-4 py-3 text-[12px] text-danger"
         >
           {submitError}
         </div>
@@ -124,7 +130,7 @@ export default function ContactForm() {
             autoComplete="name"
             aria-invalid={Boolean(errors.nama)}
             aria-describedby={errors.nama ? 'error-nama' : undefined}
-            className={`input-lux ${errors.nama ? 'border-danger/70' : ''}`}
+            className={`input-lux ${errors.nama ? 'border-danger' : ''}`}
           />
           {errors.nama ? (
             <p id="error-nama" className="mt-1.5 text-[12px] text-danger">
@@ -147,7 +153,7 @@ export default function ContactForm() {
             autoComplete="tel"
             aria-invalid={Boolean(errors.whatsapp)}
             aria-describedby={errors.whatsapp ? 'error-whatsapp' : undefined}
-            className={`input-lux ${errors.whatsapp ? 'border-danger/70' : ''}`}
+            className={`input-lux ${errors.whatsapp ? 'border-danger' : ''}`}
           />
           {errors.whatsapp ? (
             <p id="error-whatsapp" className="mt-1.5 text-[12px] text-danger">
@@ -169,7 +175,7 @@ export default function ContactForm() {
           placeholder="Contoh: Konsultasi pembelian emas batangan"
           aria-invalid={Boolean(errors.subjek)}
           aria-describedby={errors.subjek ? 'error-subjek' : undefined}
-          className={`input-lux ${errors.subjek ? 'border-danger/70' : ''}`}
+          className={`input-lux ${errors.subjek ? 'border-danger' : ''}`}
         />
         {errors.subjek ? (
           <p id="error-subjek" className="mt-1.5 text-[12px] text-danger">
@@ -183,7 +189,7 @@ export default function ContactForm() {
           <label htmlFor="contact-pesan" className="label-lux">
             Pesan
           </label>
-          <span className="text-[11px] text-muted">{form.pesan.length}/500</span>
+          <span className="text-[11px] text-fg-muted">{form.pesan.length}/500</span>
         </div>
         <textarea
           id="contact-pesan"
@@ -194,7 +200,7 @@ export default function ContactForm() {
           placeholder="Ceritakan kebutuhan atau pertanyaan Anda..."
           aria-invalid={Boolean(errors.pesan)}
           aria-describedby={errors.pesan ? 'error-pesan' : undefined}
-          className={`input-lux resize-none ${errors.pesan ? 'border-danger/70' : ''}`}
+          className={`input-lux resize-none ${errors.pesan ? 'border-danger' : ''}`}
         />
         {errors.pesan ? (
           <p id="error-pesan" className="mt-1.5 text-[12px] text-danger">
@@ -204,7 +210,7 @@ export default function ContactForm() {
       </div>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-[300px] text-[11.5px] leading-relaxed text-muted">
+        <p className="max-w-[300px] text-[11.5px] leading-relaxed text-fg-muted">
           Dengan mengirim pesan, Anda menyetujui penggunaan data untuk keperluan respons oleh advisor Emaspedia.
         </p>
         <Button

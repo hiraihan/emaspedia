@@ -4,13 +4,16 @@ import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.jsx'
 import { SiteDataProvider } from './context/SiteDataContext'
+import { ThemeProvider } from './context/ThemeContext'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <SiteDataProvider>
-        <App />
-      </SiteDataProvider>
+      <ThemeProvider>
+        <SiteDataProvider>
+          <App />
+        </SiteDataProvider>
+      </ThemeProvider>
     </BrowserRouter>
   </StrictMode>,
 )

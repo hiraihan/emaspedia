@@ -32,18 +32,18 @@ export default function TrustStats() {
     },
   ]
   return (
-    <section className="relative border-b border-white/[0.06]">
+    <section className="relative border-b border-edge-subtle">
       <div className="container-lux py-14 md:py-16">
         <Reveal>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/[0.08] pt-10 lg:grid-cols-4 lg:gap-0 lg:pt-12">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-edge pt-10 lg:grid-cols-4 lg:gap-0 lg:pt-12">
             {stats.map((stat, index) => (
               <div
                 key={stat.label}
-                className={`lg:px-8 ${index !== 0 ? 'lg:border-l lg:border-white/[0.08]' : 'lg:pl-0'} ${
+                className={`lg:px-8 ${index !== 0 ? 'lg:border-l lg:border-edge' : 'lg:pl-0'} ${
                   index !== stats.length - 1 ? 'lg:pr-8' : 'lg:pr-0'
                 }`}
               >
-                <p className="nums font-serif text-[2.4rem] leading-none text-white sm:text-[3.1rem] lg:text-[3.6rem]">
+                <p className="nums font-serif text-[2.4rem] leading-none text-fg sm:text-[3.1rem] lg:text-[3.6rem]">
                   {stat.text ? (
                     <span className="gold-text">{stat.text}</span>
                   ) : (
@@ -55,10 +55,10 @@ export default function TrustStats() {
                     />
                   )}
                 </p>
-                <p className="mt-4 font-mono text-[11.5px] font-medium tracking-[0.12em] text-gold-light uppercase">
+                <p className="mt-4 font-mono text-[11.5px] font-medium tracking-[0.12em] text-accent-ink uppercase">
                   {stat.label}
                 </p>
-                <p className="mt-2 max-w-[240px] text-[13.5px] leading-relaxed text-muted">
+                <p className="mt-2 max-w-[240px] text-[13.5px] leading-relaxed text-fg-muted">
                   {stat.description}
                 </p>
               </div>

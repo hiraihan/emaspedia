@@ -46,12 +46,12 @@ export default function BranchesPage() {
         description={`Cabang resmi Emaspedia di ${branchNames || 'Seturan, Godean, Magelang, dan Klaten'}. Setiap kunjungan dapat dijadwalkan agar waktu Anda digunakan sebaik mungkin.`}
       >
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 font-mono text-[11.5px] tracking-[0.04em] text-muted">
-            <MapPin className="h-3.5 w-3.5 text-gold" strokeWidth={1.6} aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-secondary-border bg-secondary-soft px-4 py-2 font-mono text-[11.5px] font-medium tracking-[0.04em] text-secondary-ink">
+            <MapPin className="h-3.5 w-3.5 text-secondary" strokeWidth={1.6} aria-hidden="true" />
             {branches.length} cabang resmi
           </span>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 font-mono text-[11.5px] tracking-[0.04em] text-muted">
-            <Clock className="h-3.5 w-3.5 text-gold" strokeWidth={1.6} aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-edge bg-surface-elevated px-4 py-2 font-mono text-[11.5px] tracking-[0.04em] text-fg-muted">
+            <Clock className="h-3.5 w-3.5 text-accent" strokeWidth={1.6} aria-hidden="true" />
             Jam operasional per cabang
           </span>
         </div>
@@ -66,20 +66,20 @@ export default function BranchesPage() {
           {flagship ? (
           <div className="mt-16 grid items-stretch gap-5 lg:grid-cols-[1.15fr_0.85fr]">
             <Reveal>
-              <div className="relative h-full overflow-hidden rounded-2xl border border-white/10">
+              <div className="relative h-full overflow-hidden rounded-2xl border border-edge">
                 <MapPlaceholder className="h-72 w-full sm:h-full sm:min-h-[360px]" />
                 <div className="absolute top-5 right-5 left-5 flex flex-col gap-3 sm:left-auto sm:w-[260px]">
-                  <div className="glass rounded-xl p-5">
-                    <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-gold uppercase">
+                  <div className="glass rounded-xl border-t-2 border-t-card-top-accent p-5">
+                    <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-accent-ink uppercase">
                       Cabang Utama · Pusat
                     </p>
-                    <p className="mt-2 font-serif text-[1.15rem] text-white">{flagship.name}</p>
-                    <p className="mt-2 font-mono text-[11.5px] leading-relaxed text-muted">{flagship.address}</p>
+                    <p className="mt-2 font-serif text-[1.15rem] text-fg">{flagship.name}</p>
+                    <p className="mt-2 font-mono text-[11.5px] leading-relaxed text-fg-muted">{flagship.address}</p>
                     <a
                       href={googleMapsUrl(flagship)}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11.5px] tracking-[0.08em] text-gold-light uppercase transition hover:text-gold"
+                      className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11.5px] font-medium tracking-[0.08em] text-accent-ink uppercase transition hover:text-accent"
                     >
                       Buka Google Maps
                       <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -90,13 +90,13 @@ export default function BranchesPage() {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="card-lux flex h-full flex-col rounded-2xl p-6 sm:p-8">
-                <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-gold uppercase">Kunjungan Privat</span>
-                <h2 className="mt-4 font-serif text-[2rem] leading-[1.1] text-white sm:text-[2.3rem]">
+              <div className="card-lux flex h-full flex-col rounded-2xl border-t-2 border-t-card-top-accent p-6 sm:p-8">
+                <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-accent-ink uppercase">Kunjungan Privat</span>
+                <h2 className="mt-4 font-serif text-[2rem] leading-[1.1] text-fg sm:text-[2.3rem]">
                   Waktu Anda layak
                   <span className="gold-text block">mendapat perhatian penuh.</span>
                 </h2>
-                <p className="mt-4 text-[14px] leading-relaxed text-muted">
+                <p className="mt-4 text-[14px] leading-relaxed text-fg-muted">
                   Jadwalkan kunjungan dan tim kami akan menyiapkan koleksi yang sesuai dengan minat
                   Anda. Tanpa antre, tanpa tekanan untuk membeli.
                 </p>
@@ -104,8 +104,8 @@ export default function BranchesPage() {
                 <ul className="mt-5 space-y-2.5">
                   {['Ruang konsultasi privat', 'Hasil uji XRF di depan Anda', 'Layanan buyback hari yang sama'].map(
                     (item) => (
-                      <li key={item} className="flex items-center gap-2.5 text-[13.5px] text-white/90">
-                        <Check className="h-3.5 w-3.5 text-gold" strokeWidth={2} aria-hidden="true" />
+                      <li key={item} className="flex items-center gap-2.5 text-[13.5px] text-fg-secondary">
+                        <Check className="h-3.5 w-3.5 text-accent-ink" strokeWidth={2} aria-hidden="true" />
                         {item}
                       </li>
                     ),
@@ -147,11 +147,11 @@ export default function BranchesPage() {
                 return (
                   <Reveal key={service.title} delay={index * 0.06}>
                     <div className="card-lux h-full rounded-2xl p-6">
-                      <span className="grid h-10 w-10 place-items-center rounded-lg border border-gold/20 bg-gold/[0.06] text-gold">
+                      <span className="grid h-10 w-10 place-items-center rounded-lg border border-accent-border bg-accent-soft text-accent-ink">
                         <Icon className="h-4.5 w-4.5" strokeWidth={1.5} aria-hidden="true" />
                       </span>
-                      <h3 className="mt-4 font-serif text-[1.2rem] leading-snug text-white">{service.title}</h3>
-                      <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{service.description}</p>
+                      <h3 className="mt-4 font-serif text-[1.2rem] leading-snug text-fg">{service.title}</h3>
+                      <p className="mt-2 text-[13.5px] leading-relaxed text-fg-muted">{service.description}</p>
                     </div>
                   </Reveal>
                 )

@@ -46,7 +46,7 @@ export default function Hero() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-ink lg:min-h-[100svh]">
+    <section className="relative overflow-hidden bg-canvas lg:min-h-[100svh]">
       {/* Foto toko full-bleed (desktop), digeser ke kanan agar fasad tidak tertutup teks */}
       <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
         <img
@@ -55,10 +55,10 @@ export default function Hero() {
           className="absolute top-1/2 left-[72vw] h-full max-h-[1100px] w-auto max-w-none -translate-x-[48.5%] -translate-y-1/2 object-cover"
           fetchPriority="high"
         />
-        <div className="absolute inset-0 bg-ink/10" />
-        <div className="absolute inset-x-0 top-0 h-[30%] bg-gradient-to-b from-ink via-ink/65 to-transparent" />
-        <div className="absolute inset-y-0 left-0 w-[56%] bg-gradient-to-r from-ink via-ink/85 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-[28%] bg-gradient-to-t from-ink via-ink/60 to-transparent" />
+        <div className="absolute inset-0 bg-canvas/15" />
+        <div className="absolute inset-x-0 top-0 h-[30%] bg-gradient-to-b from-canvas via-canvas/75 to-transparent" />
+        <div className="absolute inset-y-0 left-0 w-[64%] bg-gradient-to-r from-canvas via-canvas/95 via-60% to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-canvas via-canvas/80 to-transparent" />
       </div>
 
       <div className="container-lux relative pt-28 pb-12 sm:pb-14 lg:flex lg:min-h-[100svh] lg:flex-col lg:pt-28 lg:pb-10">
@@ -73,7 +73,7 @@ export default function Hero() {
           </motion.p>
           <motion.h1
             variants={item}
-            className="mt-5 text-balance font-serif text-[clamp(1.95rem,3.9vw,3.5rem)] leading-[1.06] tracking-[-0.04em] text-white lg:text-[clamp(2.15rem,3.4vw,3.3rem)]"
+            className="mt-5 text-balance font-serif text-[clamp(1.95rem,3.9vw,3.5rem)] leading-[1.06] tracking-[-0.04em] text-fg lg:text-[clamp(2.15rem,3.4vw,3.3rem)]"
           >
             {headlinePrimary}
             {headlineAccent ? (
@@ -90,11 +90,11 @@ export default function Hero() {
             fetchPriority="high"
           />
           <div
-            className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-ink to-transparent"
+            className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-canvas via-canvas/75 to-transparent"
             aria-hidden="true"
           />
           <div
-            className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink to-transparent"
+            className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-canvas via-canvas/85 to-transparent"
             aria-hidden="true"
           />
         </div>
@@ -108,7 +108,7 @@ export default function Hero() {
           <div>
             <motion.p
               variants={item}
-              className="max-w-[46ch] text-[14.5px] leading-[1.85] text-white/90 sm:text-[15px] lg:max-w-[42ch]"
+              className="max-w-[46ch] text-[14.5px] leading-[1.85] text-fg-secondary sm:text-[15px] lg:max-w-[42ch]"
             >
               {hero.subheadline}
             </motion.p>
@@ -146,15 +146,15 @@ export default function Hero() {
                   <div
                     key={stat.label}
                     className={`flex items-start gap-2 sm:gap-2.5 ${
-                      index > 0 ? 'sm:border-l sm:border-white/10 sm:pl-7' : ''
+                      index > 0 ? 'sm:border-l sm:border-edge sm:pl-7' : ''
                     }`}
                   >
-                    <Icon className="mt-0.5 h-5 w-5 shrink-0 text-gold/70" strokeWidth={1.4} aria-hidden="true" />
+                    <Icon className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} aria-hidden="true" />
                     <div>
-                      <p className="font-sans text-[16px] leading-none font-semibold text-white sm:text-[17px]">
+                      <p className="font-sans text-[16px] leading-none font-semibold text-fg sm:text-[17px]">
                         {stat.value}
                       </p>
-                      <p className="mt-1.5 font-mono text-[11px] leading-[1.4] tracking-[0.06em] text-muted uppercase">
+                      <p className="mt-1.5 font-mono text-[11px] leading-[1.4] tracking-[0.06em] text-fg-muted uppercase">
                         {stat.label}
                       </p>
                     </div>
@@ -165,38 +165,42 @@ export default function Hero() {
 
             <motion.div
               variants={item}
-              className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] tracking-[0.08em] text-white/80 uppercase"
+              className="mt-6 flex flex-wrap items-center gap-2.5 font-mono text-[11px] tracking-[0.06em] uppercase"
             >
-              <span className="inline-flex items-center gap-1.5">
-                <BadgeCheck className="h-3 w-3 text-gold/70" strokeWidth={1.6} aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-secondary-border bg-secondary-soft px-3 py-1 font-medium text-secondary-ink">
+                <BadgeCheck className="h-3.5 w-3.5 text-secondary" strokeWidth={1.8} aria-hidden="true" />
                 SNI Standard
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3 w-3 text-gold/70" strokeWidth={1.6} aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-secondary-border bg-secondary-soft px-3 py-1 font-medium text-secondary-ink">
+                <MapPin className="h-3.5 w-3.5 text-secondary" strokeWidth={1.8} aria-hidden="true" />
                 {branches.length} cabang resmi
               </span>
             </motion.div>
           </div>
 
           <motion.div variants={item} className="hidden justify-self-end lg:block">
-            <div className="glass flex items-center gap-6 rounded-xl px-5 py-4">
+            <div className="glass flex items-center gap-6 rounded-xl border-t-2 border-t-card-top-accent px-5 py-4">
               <div>
-                <p className="font-mono text-[11px] tracking-[0.1em] text-muted uppercase">
+                <p className="font-mono text-[11px] tracking-[0.1em] text-fg-muted uppercase">
                   Harga 1 gram · 24K
                 </p>
-                <p className="nums mt-1.5 font-serif text-[1.6rem] leading-none text-white">
+                <p className="nums mt-1.5 font-serif text-[1.6rem] leading-none text-fg">
                   {rupiah(priceForWeight(1))}
                 </p>
               </div>
-              <span className="h-10 w-px bg-white/15" aria-hidden="true" />
+              <span className="h-10 w-px bg-edge-strong" aria-hidden="true" />
               <div className="flex flex-col items-start gap-1.5">
-                <span className="inline-flex items-center gap-1 font-mono text-[11.5px] text-gold-light">
+                <span
+                  className={`inline-flex items-center gap-1 font-mono text-[11.5px] font-medium ${
+                    gold.dayChangePct < 0 ? 'text-danger' : 'text-positive'
+                  }`}
+                >
                   <TrendingUp className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                   {formatPercent(gold.dayChangePct)}
                 </span>
                 <Link
                   to="/harga-emas"
-                  className="group inline-flex items-center gap-1 font-mono text-[11px] tracking-[0.06em] text-white/80 uppercase transition hover:text-gold-light"
+                  className="group inline-flex items-center gap-1 font-mono text-[11px] tracking-[0.06em] text-fg-secondary uppercase transition hover:text-accent-ink"
                 >
                   Hari ini
                   <ArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" aria-hidden="true" />

@@ -25,21 +25,21 @@ export default function TestimonialsPage() {
         }
         description="Kami tidak meminta pelanggan untuk sekadar membeli. Kami ingin mereka merasa yakin. Inilah cerita mereka."
       >
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.02] py-2 pr-5 pl-3">
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex items-center gap-3 rounded-full border border-edge bg-surface-elevated py-2 pr-5 pl-3">
             <span
-              className="grid h-7 w-7 place-items-center rounded-full bg-gold/15 text-gold-light ring-1 ring-gold/30"
+              className="grid h-7 w-7 place-items-center rounded-full bg-accent-soft text-accent-ink ring-1 ring-accent-border"
               aria-hidden="true"
             >
-              <Star className="h-3.5 w-3.5 fill-gold text-gold" />
+              <Star className="h-3.5 w-3.5 fill-accent text-accent" />
             </span>
-            <p className="font-mono text-[11.5px] text-muted">
-              <span className="font-medium text-white">{testimonialSummary.average.toFixed(1).replace('.', ',')} / 5</span> ·{' '}
+            <p className="font-mono text-[11.5px] text-fg-muted">
+              <span className="font-semibold text-fg">{testimonialSummary.average.toFixed(1).replace('.', ',')} / 5</span> ·{' '}
               {testimonialSummary.total.toLocaleString('id-ID')} ulasan
             </p>
           </div>
-          <span className="inline-flex items-center gap-2 font-mono text-[11.5px] text-muted">
-            <BadgeCheck className="h-3.5 w-3.5 text-gold" strokeWidth={1.6} aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-secondary-border bg-secondary-soft px-4 py-2 font-mono text-[11.5px] font-medium text-secondary-ink">
+            <BadgeCheck className="h-3.5 w-3.5 text-secondary" strokeWidth={1.6} aria-hidden="true" />
             Pelanggan terverifikasi
           </span>
         </div>
@@ -47,46 +47,45 @@ export default function TestimonialsPage() {
 
       <section className="section-pad relative overflow-hidden">
         <div
-          className="pointer-events-none absolute top-20 right-[-10%] h-80 w-80 rounded-full bg-gold/[0.05] blur-[120px]"
+          className="pointer-events-none absolute top-20 right-[-10%] h-80 w-80 rounded-full bg-accent/[0.08] blur-[120px]"
           aria-hidden="true"
         />
         <div className="container-lux relative">
           <div className="grid items-center gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12">
             <Reveal>
-              <div className="card-lux relative overflow-hidden rounded-2xl p-6 sm:p-7">
-                <div className="gold-bg absolute inset-x-0 top-0 h-px opacity-50" aria-hidden="true" />
-                <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-gold uppercase">Rating keseluruhan</p>
+              <div className="card-lux relative overflow-hidden rounded-2xl border-t-2 border-t-card-top-accent p-6 sm:p-7">
+                <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-accent-ink uppercase">Rating keseluruhan</p>
                 <div className="mt-4 flex items-end gap-3">
                   <p className="gold-text nums font-serif text-[3.4rem] leading-none">
                     {testimonialSummary.average.toFixed(1).replace('.', ',')}
                   </p>
-                  <span className="mb-1.5 font-mono text-[11.5px] text-muted">/ 5,0</span>
+                  <span className="mb-1.5 font-mono text-[11.5px] text-fg-muted">/ 5,0</span>
                 </div>
                 <StarRating rating={5} size="md" className="mt-3" />
-                <p className="mt-2 text-[12px] text-muted">
+                <p className="mt-2 text-[12px] text-fg-muted">
                   Berdasarkan {testimonialSummary.total.toLocaleString('id-ID')} ulasan terverifikasi
                 </p>
 
-                <div className="mt-6 space-y-2.5 border-t border-white/[0.08] pt-5">
+                <div className="mt-6 space-y-2.5 border-t border-edge pt-5">
                   {testimonialSummary.distribution.map((row) => (
                     <div key={row.stars} className="flex items-center gap-3">
-                      <span className="flex w-9 shrink-0 items-center gap-1 font-mono text-[11px] text-muted">
+                      <span className="flex w-9 shrink-0 items-center gap-1 font-mono text-[11px] text-fg-muted">
                         {row.stars}
-                        <Star className="h-3 w-3 fill-gold/75 text-gold/75" aria-hidden="true" />
+                        <Star className="h-3 w-3 fill-accent text-accent" aria-hidden="true" />
                       </span>
-                      <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                      <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-inset">
                         <span
-                          className="block h-full rounded-full bg-gradient-to-r from-gold-dark to-gold"
+                          className="block h-full rounded-full bg-gradient-to-r from-accent-deep to-accent"
                           style={{ width: `${row.percent}%` }}
                         />
                       </span>
-                      <span className="w-10 text-right font-mono text-[11px] text-muted">{row.percent}%</span>
+                      <span className="w-10 text-right font-mono text-[11px] text-fg-muted">{row.percent}%</span>
                     </div>
                   ))}
                 </div>
 
-                <p className="mt-5 flex items-center gap-2 text-[11.5px] text-muted">
-                  <BadgeCheck className="h-3.5 w-3.5 text-gold/60" strokeWidth={1.6} aria-hidden="true" />
+                <p className="mt-5 flex items-center gap-2 text-[11.5px] text-fg-muted">
+                  <BadgeCheck className="h-3.5 w-3.5 text-accent" strokeWidth={1.6} aria-hidden="true" />
                   Ulasan dikumpulkan dari pelanggan cabang
                 </p>
               </div>
@@ -116,10 +115,10 @@ export default function TestimonialsPage() {
           </div>
 
           <Reveal className="mt-12">
-            <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-gold/15 bg-gold/[0.04] p-6 sm:flex-row sm:items-center">
+            <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-accent-border border-t-2 border-t-card-top-accent bg-accent-soft p-6 sm:flex-row sm:items-center">
               <div>
-                <p className="font-serif text-[1.25rem] text-white">Sudah memiliki pengalaman dengan Emaspedia?</p>
-                <p className="mt-1 text-[13.5px] text-muted">
+                <p className="font-serif text-[1.25rem] text-fg">Sudah memiliki pengalaman dengan Emaspedia?</p>
+                <p className="mt-1 text-[13.5px] text-fg-secondary">
                   Ceritakan kepada kami. Masukan Anda membantu kami menjaga standar layanan.
                 </p>
               </div>

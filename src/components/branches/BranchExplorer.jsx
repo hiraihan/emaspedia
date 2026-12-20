@@ -13,7 +13,7 @@ function HoursList({ hours, className = '' }) {
       {hours.map((item) => (
         <p key={item.days} className="flex items-baseline justify-between gap-3">
           <span className="shrink-0">{item.days}</span>
-          <span className="text-right text-white/70">{item.time}</span>
+          <span className="text-right text-fg-secondary">{item.time}</span>
         </p>
       ))}
     </div>
@@ -44,15 +44,15 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
                 aria-pressed={region === item}
                 className={`shrink-0 rounded-full border px-4 py-2 font-mono text-[11.5px] tracking-[0.06em] uppercase transition ${
                   region === item
-                    ? 'border-gold/60 bg-gold/[0.12] text-gold-light'
-                    : 'border-white/15 text-muted hover:border-gold/35 hover:text-white'
+                    ? 'border-accent-solid bg-accent-solid text-accent-solid-fg shadow-xs'
+                    : 'border-edge bg-surface-inset/70 text-fg-muted hover:border-accent-border hover:bg-surface-hover hover:text-fg'
                 }`}
               >
                 {item}
               </button>
             ))}
           </div>
-          <p className="font-mono text-[11px] tracking-[0.08em] text-muted uppercase">
+          <p className="font-mono text-[11px] tracking-[0.08em] text-fg-muted uppercase">
             {filtered.length} cabang ditemukan
           </p>
         </div>
@@ -66,38 +66,43 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55, delay: index * 0.06 }}
-            className="card-lux group relative flex flex-col overflow-hidden rounded-2xl transition-colors duration-300 hover:border-gold/30"
+            className={`card-lux group relative flex flex-col overflow-hidden rounded-2xl transition-colors duration-300 hover:border-accent-border ${
+              branch.isFlagship ? 'border-t-2 border-t-card-top-accent' : ''
+            }`}
           >
-            <div className="relative h-36 overflow-hidden border-b border-white/[0.07]">
-              <MapPlaceholder className="h-full w-full" label="" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" aria-hidden="true" />
+            <div className="relative h-36 overflow-hidden border-b border-edge">
+              <MapPlaceholder className="h-full w-full" label="" showBadge={false} />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-surface/95 via-surface/35 to-transparent"
+                aria-hidden="true"
+              />
 
               <span
-                className={`absolute top-3 left-3 inline-flex items-center gap-1.5 border px-2.5 py-1 text-[11px] font-medium tracking-[0.1em] uppercase ${
+                className={`absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-medium tracking-[0.1em] uppercase ${
                   branch.isFlagship
-                    ? 'gold-bg border-gold text-ink'
-                    : 'border-white/20 bg-ink/75 text-white backdrop-blur'
+                    ? 'border-accent-solid bg-accent-solid text-accent-solid-fg shadow-xs'
+                    : 'border-secondary-border bg-secondary-soft text-secondary-ink backdrop-blur-md'
                 }`}
               >
                 {branch.isFlagship ? <Sparkles className="h-3 w-3" aria-hidden="true" /> : null}
                 {branch.tag}
               </span>
 
-              <p className="absolute bottom-3 left-4 font-mono text-[11px] tracking-[0.12em] text-gold-light uppercase">
+              <p className="absolute bottom-3 left-4 font-mono text-[11px] font-medium tracking-[0.12em] text-accent-ink uppercase">
                 {branch.city}
               </p>
             </div>
 
             <div className="flex flex-1 flex-col p-5">
-              <h3 className="font-serif text-[1.18rem] leading-snug text-white">{branch.name}</h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-muted">{branch.address}</p>
+              <h3 className="font-serif text-[1.18rem] leading-snug text-fg">{branch.name}</h3>
+              <p className="mt-2 text-[13px] leading-relaxed text-fg-muted">{branch.address}</p>
               {branch.addressNote ? (
-                <p className="mt-1.5 text-[12px] leading-relaxed text-gold-light/90 italic">{branch.addressNote}</p>
+                <p className="mt-1.5 text-[12px] leading-relaxed text-accent-ink italic">{branch.addressNote}</p>
               ) : null}
 
-              <div className="mt-4 space-y-2.5 text-[12.5px] text-white/90">
+              <div className="mt-4 space-y-2.5 text-[12.5px] text-fg">
                 <div className="flex items-start gap-2">
-                  <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" strokeWidth={1.6} aria-hidden="true" />
+                  <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={1.6} aria-hidden="true" />
                   <div className="min-w-0 flex-1">
                     <HoursList hours={branch.hours} />
                   </div>
@@ -106,9 +111,9 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
                   href={whatsappUrl(branch)}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-2 transition hover:text-gold-light"
+                  className="flex items-center gap-2 transition hover:text-accent-ink"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 shrink-0 text-gold" strokeWidth={1.6} aria-hidden="true" />
+                  <MessageCircle className="h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={1.6} aria-hidden="true" />
                   WhatsApp {branch.whatsapp}
                 </a>
               </div>
@@ -117,10 +122,10 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
                 <button
                   type="button"
                   onClick={() => setSelected(branch)}
-                  className="flex w-full items-center justify-between border-t border-white/[0.08] pt-4 text-left font-mono text-[11px] tracking-[0.1em] text-gold-light uppercase transition hover:text-gold"
+                  className="flex w-full items-center justify-between border-t border-edge pt-4 text-left font-mono text-[11px] tracking-[0.1em] text-accent-ink uppercase transition hover:text-accent"
                 >
                   <span>Lihat Lokasi</span>
-                  <span className="grid h-7 w-7 place-items-center rounded-full border border-gold/20 transition group-hover:border-gold/50 group-hover:bg-gold/10">
+                  <span className="grid h-7 w-7 place-items-center rounded-full border border-accent-border bg-accent-soft/50 transition group-hover:border-accent group-hover:bg-accent-solid group-hover:text-accent-solid-fg">
                     <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.7} aria-hidden="true" />
                   </span>
                 </button>
@@ -162,36 +167,36 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
       >
         {selected ? (
           <div>
-            <MapPlaceholder className="h-44 w-full rounded-2xl border border-white/10 sm:h-52" />
+            <MapPlaceholder className="h-44 w-full rounded-2xl border border-edge sm:h-52" />
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
               <div>
-                <p className="mb-2 flex items-center gap-2 font-mono text-[11px] tracking-[0.1em] text-gold uppercase">
+                <p className="mb-2 flex items-center gap-2 font-mono text-[11px] tracking-[0.1em] text-accent-ink uppercase">
                   <MapPin className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
                   Alamat
                 </p>
-                <p className="text-[13.5px] leading-relaxed text-white/90">{selected.address}</p>
+                <p className="text-[13.5px] leading-relaxed text-fg">{selected.address}</p>
                 {selected.addressNote ? (
-                  <p className="mt-2 text-[12px] leading-relaxed text-gold-light/90 italic">{selected.addressNote}</p>
+                  <p className="mt-2 text-[12px] leading-relaxed text-accent-ink italic">{selected.addressNote}</p>
                 ) : null}
               </div>
               <div>
-                <p className="mb-2 flex items-center gap-2 font-mono text-[11px] tracking-[0.1em] text-gold uppercase">
+                <p className="mb-2 flex items-center gap-2 font-mono text-[11px] tracking-[0.1em] text-accent-ink uppercase">
                   <Clock className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
                   Jam Operasional
                 </p>
-                <HoursList hours={selected.hours} className="text-[13px] leading-relaxed text-white/90" />
+                <HoursList hours={selected.hours} className="text-[13px] leading-relaxed text-fg" />
                 <a
                   href={whatsappUrl(selected)}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-3 flex items-center gap-2 text-[13px] text-gold-light transition hover:text-gold"
+                  className="mt-3 flex items-center gap-2 text-[13px] text-accent-ink transition hover:text-accent"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 text-gold" strokeWidth={1.6} aria-hidden="true" />
+                  <MessageCircle className="h-3.5 w-3.5 text-accent" strokeWidth={1.6} aria-hidden="true" />
                   WhatsApp {selected.whatsapp}
                 </a>
               </div>
             </div>
-            <p className="mt-6 border-t border-white/[0.08] pt-4 text-[12px] leading-relaxed text-muted">
+            <p className="mt-6 border-t border-edge pt-4 text-[12px] leading-relaxed text-fg-muted">
               Tombol di bawah membuka lokasi cabang langsung di Google Maps atau memulai percakapan
               WhatsApp dengan cabang terkait.
             </p>

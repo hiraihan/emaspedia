@@ -25,10 +25,10 @@ export default function PricePreview() {
   const previewRows = featuredKarats.length > 0 ? featuredKarats : goldPrices.slice(0, 4)
 
   return (
-    <section className="relative overflow-hidden border-y border-white/[0.06] bg-deep py-20 md:py-32">
+    <section className="relative overflow-hidden border-y border-edge-subtle bg-surface-inset py-20 md:py-32">
       <div className="grid-lines absolute inset-0 opacity-30" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute top-1/2 right-0 h-80 w-80 -translate-y-1/2 rounded-full bg-gold/[0.05] blur-[110px]"
+        className="pointer-events-none absolute top-1/2 right-0 h-80 w-80 -translate-y-1/2 rounded-full bg-accent/[0.08] blur-[110px]"
         aria-hidden="true"
       />
 
@@ -42,8 +42,8 @@ export default function PricePreview() {
 
           <ul className="mt-7 space-y-3">
             {highlights.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-[13.5px] text-muted">
-                <span className="mt-0.5 grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full border border-gold/35 bg-gold/[0.08] text-gold">
+              <li key={item} className="flex items-start gap-3 text-[13.5px] text-fg-muted">
+                <span className="mt-0.5 grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full border border-accent-border bg-accent-soft text-accent-ink">
                   <Check className="h-2.5 w-2.5" strokeWidth={2.5} aria-hidden="true" />
                 </span>
                 {item}
@@ -55,11 +55,11 @@ export default function PricePreview() {
             {previewRows.map((row) => (
               <div
                 key={row.id}
-                className="rounded-xl border border-white/[0.08] bg-white/[0.025] px-3.5 py-3"
+                className="rounded-xl border border-edge bg-surface px-3.5 py-3"
               >
-                <p className="font-mono text-[11px] font-medium text-gold-light">{row.karat}</p>
-                <p className="nums mt-1 text-[13px] font-medium text-white">{rupiah(row.sellPrice)}</p>
-                <p className="nums mt-0.5 font-mono text-[11px] text-muted">
+                <p className="font-mono text-[11px] font-medium text-accent-ink">{row.karat}</p>
+                <p className="nums mt-1 text-[13px] font-semibold text-fg">{rupiah(row.sellPrice)}</p>
+                <p className="nums mt-0.5 font-mono text-[11px] text-fg-muted">
                   Buyback {rupiah(row.buybackPrice)}
                 </p>
               </div>
@@ -70,30 +70,32 @@ export default function PricePreview() {
             <Button to="/harga-emas" iconRight={ArrowRight}>
               Lihat Semua Kadar
             </Button>
-            <span className="text-[11.5px] tracking-[0.06em] text-muted/85 uppercase">
+            <span className="inline-flex items-center rounded-full border border-secondary-border bg-secondary-soft px-3 py-1.5 font-mono text-[11px] font-medium tracking-[0.06em] text-secondary-ink uppercase">
               Pembaruan {gold.updatedAt}
             </span>
           </div>
         </Reveal>
 
         <Reveal delay={0.12}>
-          <div className="card-lux relative overflow-hidden rounded-2xl p-5 sm:p-6">
-            <div className="gold-bg absolute inset-x-0 top-0 h-px opacity-50" aria-hidden="true" />
-
+          <div className="card-lux relative overflow-hidden rounded-2xl border-t-2 border-t-card-top-accent p-5 sm:p-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <p className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">Emas 24K / gram</p>
-                <p className="nums mt-2 font-serif text-[2.4rem] leading-none text-white sm:text-[2.7rem]">
+                <p className="font-mono text-[11px] tracking-[0.12em] text-fg-muted uppercase">Emas 24K / gram</p>
+                <p className="nums mt-2 font-serif text-[2.4rem] leading-none text-fg sm:text-[2.7rem]">
                   {rupiah(gold.sellPerGram)}
                 </p>
-                <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-gold-light">
+                <p
+                  className={`mt-1.5 flex items-center gap-1.5 text-[12px] font-medium ${
+                    gold.dayChangePct < 0 ? 'text-danger' : 'text-positive'
+                  }`}
+                >
                   <TrendingUp className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                   {formatPercent(gold.dayChangePct)}
-                  <span className="text-muted/85">hari ini</span>
+                  <span className="font-normal text-fg-muted">hari ini</span>
                 </p>
               </div>
 
-              <div className="no-scrollbar flex gap-1 overflow-x-auto rounded-full border border-white/15 p-1">
+              <div className="no-scrollbar flex gap-1 overflow-x-auto rounded-full border border-edge bg-surface-inset p-1">
                 {goldSeries.map((item) => (
                   <button
                     key={item.id}
@@ -101,7 +103,9 @@ export default function PricePreview() {
                     onClick={() => setRangeKey(item.id)}
                     aria-pressed={rangeKey === item.id}
                     className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-medium tracking-[0.04em] transition ${
-                      rangeKey === item.id ? 'bg-gold text-ink' : 'text-muted hover:text-gold-light'
+                      rangeKey === item.id
+                        ? 'bg-accent-solid text-accent-solid-fg'
+                        : 'text-fg-muted hover:bg-surface-hover hover:text-fg'
                     }`}
                   >
                     {item.id}
@@ -112,17 +116,17 @@ export default function PricePreview() {
 
             <LazyGoldPriceChart data={series.data} height={248} className="mt-5" idSuffix="-preview" />
 
-            <div className="mt-4 grid grid-cols-3 gap-3 border-t border-white/[0.08] pt-4">
+            <div className="mt-4 grid grid-cols-3 gap-3 border-t border-edge pt-4">
               {[
                 ['Tertinggi', series.high],
                 ['Terendah', series.low],
                 ['Perubahan', series.change],
               ].map(([label, value]) => (
                 <div key={label}>
-                  <p className="text-[11px] tracking-[0.12em] text-muted/85 uppercase">{label}</p>
+                  <p className="text-[11px] tracking-[0.12em] text-fg-muted uppercase">{label}</p>
                   <p
-                    className={`mt-1 text-[13.5px] font-medium ${
-                      label === 'Perubahan' ? (positive ? 'text-gold-light' : 'text-danger') : 'text-white'
+                    className={`mt-1 text-[13.5px] font-semibold ${
+                      label === 'Perubahan' ? (positive ? 'text-positive' : 'text-danger') : 'text-fg'
                     }`}
                   >
                     {label === 'Perubahan'
@@ -133,7 +137,7 @@ export default function PricePreview() {
               ))}
             </div>
 
-            <p className="mt-3 text-[11.5px] text-muted/80">
+            <p className="mt-3 text-[11.5px] text-fg-faint">
               *Acuan harga resmi per gram dari dashboard Emaspedia.
             </p>
           </div>
