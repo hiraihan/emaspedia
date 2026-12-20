@@ -2,19 +2,46 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Check, ChevronDown, Moon, Palette, Sun } from 'lucide-react'
 import { useTheme } from '../hooks/useTheme'
 
-function isLightHex(hex) {
+function parseHexRgb(hex) {
   const clean = String(hex || '').replace('#', '')
-  if (clean.length !== 6) return false
-  const r = parseInt(clean.slice(0, 2), 16)
-  const g = parseInt(clean.slice(2, 4), 16)
-  const b = parseInt(clean.slice(4, 6), 16)
-  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.62
+  if (clean.length !== 6) return null
+  return [
+    parseInt(clean.slice(0, 2), 16),
+    parseInt(clean.slice(2, 4), 16),
+    parseInt(clean.slice(4, 6), 16),
+  ]
+}
+
+function isLightHex(hex) {
+  const rgb = parseHexRgb(hex)
+  if (!rgb) return false
+  return (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255 > 0.62
+}
+
+function relativeLuminance(hex) {
+  const rgb = parseHexRgb(hex)
+  if (!rgb) return 0
+  const [r, g, b] = rgb.map((channel) => {
+    const s = channel / 255
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+function hexContrast(hexA, hexB) {
+  const lumA = relativeLuminance(hexA)
+  const lumB = relativeLuminance(hexB)
+  const lighter = Math.max(lumA, lumB)
+  const darker = Math.min(lumA, lumB)
+  return (lighter + 0.05) / (darker + 0.05)
 }
 
 function MiniThemeTile({ option }) {
   const [sidebar, canvas, accent, secondary] = option.swatches
   const sidebarIsLight = isLightHex(sidebar)
   const isDarkTheme = option.polarity === 'dark'
+  const sidebarDotColor =
+    hexContrast(accent, sidebar) >= 2.2 ? accent : sidebarIsLight ? '#18181B' : canvas
 
   return (
     <span
@@ -30,23 +57,23 @@ function MiniThemeTile({ option }) {
         className="flex h-full w-[13px] shrink-0 flex-col items-center gap-[2.5px] border-r py-1.5"
         style={{
           backgroundColor: sidebar,
-          borderColor: sidebarIsLight ? 'rgba(24,24,27,0.12)' : 'rgba(255,255,255,0.14)',
+          borderColor: sidebarIsLight ? 'rgba(24,24,27,0.16)' : 'rgba(255,255,255,0.14)',
         }}
       >
         <span
           className="block h-1.5 w-1.5 rounded-full"
-          style={{ backgroundColor: accent }}
+          style={{ backgroundColor: sidebarDotColor }}
         />
         <span
           className="block h-[2px] w-2 rounded-full"
           style={{
-            backgroundColor: sidebarIsLight ? 'rgba(24,24,27,0.38)' : 'rgba(255,255,255,0.52)',
+            backgroundColor: sidebarIsLight ? 'rgba(24,24,27,0.48)' : 'rgba(255,255,255,0.52)',
           }}
         />
         <span
           className="block h-[2px] w-2 rounded-full"
           style={{
-            backgroundColor: sidebarIsLight ? 'rgba(24,24,27,0.22)' : 'rgba(255,255,255,0.30)',
+            backgroundColor: sidebarIsLight ? 'rgba(24,24,27,0.28)' : 'rgba(255,255,255,0.30)',
           }}
         />
       </span>
@@ -242,6 +269,7 @@ export function ThemeToggle({ compact = false, align = 'right', inline = false }
   const containerRef = useRef(null)
   const triggerRef = useRef(null)
   const popoverRef = useRef(null)
+  const listRef = useRef(null)
 
   const lightThemes = options.filter((t) => t.polarity === 'light')
   const darkThemes = options.filter((t) => t.polarity === 'dark')
@@ -305,6 +333,13 @@ export function ThemeToggle({ compact = false, align = 'right', inline = false }
     })
   }
 
+  const handleFilterChange = (nextFilter) => {
+    setFilter(nextFilter)
+    if (listRef.current) {
+      listRef.current.scrollTop = 0
+    }
+  }
+
   const handleSelectPopover = (nextId) => {
     setTheme(nextId)
     setOpen(false)
@@ -364,13 +399,16 @@ export function ThemeToggle({ compact = false, align = 'right', inline = false }
           <div className="space-y-2.5 border-t border-edge-subtle bg-surface-elevated p-3">
             <PolarityTabs
               filter={filter}
-              onChange={setFilter}
+              onChange={handleFilterChange}
               totalCount={options.length}
               lightCount={lightThemes.length}
               darkCount={darkThemes.length}
             />
 
-            <div className="max-h-[320px] space-y-3 overflow-y-auto pr-0.5">
+            <div
+              ref={listRef}
+              className="max-h-[min(340px,48vh)] space-y-3 overflow-y-auto overscroll-contain pr-0.5"
+            >
               {filter === 'all' || filter === 'light' ? (
                 <ThemeOptionGrid
                   title="Tema Terang"
@@ -441,7 +479,7 @@ export function ThemeToggle({ compact = false, align = 'right', inline = false }
           ref={popoverRef}
           role="dialog"
           aria-label="Pilihan tema warna website"
-          className={`card-elevated absolute top-full z-50 mt-2 flex max-h-[calc(100vh-5.5rem)] w-[min(560px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-edge bg-surface-elevated shadow-2xl ${
+          className={`card-elevated absolute top-full z-50 mt-2 flex max-h-[calc(100vh-6.5rem)] w-[min(560px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-edge bg-surface-elevated shadow-2xl ${
             align === 'left' ? 'left-0' : 'right-0'
           }`}
         >
@@ -468,7 +506,7 @@ export function ThemeToggle({ compact = false, align = 'right', inline = false }
 
             <PolarityTabs
               filter={filter}
-              onChange={setFilter}
+              onChange={handleFilterChange}
               totalCount={options.length}
               lightCount={lightThemes.length}
               darkCount={darkThemes.length}
@@ -476,7 +514,10 @@ export function ThemeToggle({ compact = false, align = 'right', inline = false }
           </div>
 
           {/* Scrollable 2-column theme grid */}
-          <div className="min-h-0 max-h-[min(540px,76vh)] flex-1 space-y-3 overflow-y-auto p-2.5">
+          <div
+            ref={listRef}
+            className="min-h-0 max-h-[min(540px,74vh)] flex-1 space-y-3 overflow-y-auto overscroll-contain p-2.5"
+          >
             {filter === 'all' || filter === 'light' ? (
               <ThemeOptionGrid
                 title="Tema Terang"
