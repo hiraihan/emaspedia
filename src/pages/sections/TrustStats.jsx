@@ -47,19 +47,19 @@ export default function TrustStats() {
               return (
                 <div
                   key={stat.id || `${stat.label}-${index}`}
-                  className={`group flex h-full min-w-0 flex-col lg:px-8 ${
+                  className={`group grid h-full min-w-0 grid-cols-[auto_minmax(0,1fr)] content-start items-start gap-x-3 sm:gap-x-4 lg:px-6 xl:px-8 ${
                     index !== 0 ? 'lg:border-l lg:border-edge' : 'lg:pl-0'
-                  } ${index !== stats.length - 1 ? 'lg:pr-8' : 'lg:pr-0'}`}
+                  } ${index !== stats.length - 1 ? 'lg:pr-6 xl:pr-8' : 'lg:pr-0'}`}
                 >
-                  <span className="grid h-10 w-10 place-items-center rounded-lg border border-accent-border bg-accent-soft text-accent-ink transition-colors duration-300 group-hover:border-accent">
+                  <span className="row-span-2 grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-accent-border bg-accent-soft text-accent-ink transition-colors duration-300 group-hover:border-accent sm:h-11 sm:w-11 xl:row-span-3">
                     <CmsIcon
                       name={resolveStatIcon(stat)}
-                      className="h-4.5 w-4.5"
+                      className="h-5 w-5 sm:h-5.5 sm:w-5.5"
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />
                   </span>
-                  <p className="nums mt-5 font-serif text-[2.4rem] leading-none text-fg sm:text-[3.1rem] lg:text-[3.6rem]">
+                  <p className="nums font-serif text-[2rem] leading-none text-fg sm:text-[2.6rem] lg:text-[2.5rem] xl:text-[3.2rem]">
                     {isNumeric ? (
                       <StatCounter
                         value={Number(resolvedValue)}
@@ -74,10 +74,10 @@ export default function TrustStats() {
                       </span>
                     )}
                   </p>
-                  <p className="mt-4 font-mono text-[11.5px] font-medium tracking-[0.12em] text-accent-ink uppercase">
+                  <p className="mt-3 font-mono text-[11px] font-medium tracking-[0.12em] text-accent-ink uppercase sm:text-[11.5px]">
                     {fillTokens(stat.label)}
                   </p>
-                  <p className="mt-2 max-w-[240px] text-[13.5px] leading-relaxed text-fg-muted">
+                  <p className="col-span-2 mt-2 max-w-[280px] text-[13px] leading-relaxed text-fg-muted sm:text-[13.5px] xl:col-span-1 xl:col-start-2 xl:max-w-[240px]">
                     {fillTokens(stat.description)}
                   </p>
                 </div>
