@@ -255,6 +255,7 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
       items: [
         {
           id: 'trust-experience',
+          icon: 'Award',
           value: '6',
           suffix: '+',
           label: 'Tahun pengalaman',
@@ -263,6 +264,7 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
         },
         {
           id: 'trust-xrf',
+          icon: 'ScanLine',
           value: '100',
           suffix: '%',
           label: 'Emas diuji XRF',
@@ -271,6 +273,7 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
         },
         {
           id: 'trust-no-cert',
+          icon: 'HandCoins',
           value: 'Bisa',
           suffix: '',
           label: 'Jual emas tanpa surat',
@@ -280,6 +283,7 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
         },
         {
           id: 'trust-branches',
+          icon: 'MapPin',
           value: '{branchCount}',
           suffix: '',
           label: 'Cabang resmi',

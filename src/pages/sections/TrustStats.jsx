@@ -1,8 +1,30 @@
 import { useSiteData } from '../../context/SiteDataContext'
+import CmsIcon from '../../components/ui/CmsIcon'
 import Reveal from '../../components/ui/Reveal'
 import StatCounter from '../../components/ui/StatCounter'
 
 const NUMERIC_RE = /^-?\d+(?:\.\d+)?$/
+
+const STAT_ICON_BY_ID = {
+  'trust-experience': 'Award',
+  'trust-xrf': 'ScanLine',
+  'trust-no-cert': 'HandCoins',
+  'trust-branches': 'MapPin',
+}
+
+const STAT_ICON_BY_LABEL = [
+  [/tahun|pengalaman/i, 'Award'],
+  [/xrf|kadar/i, 'ScanLine'],
+  [/tanpa surat|surat/i, 'HandCoins'],
+  [/cabang/i, 'MapPin'],
+]
+
+function resolveStatIcon(stat) {
+  if (stat?.icon) return stat.icon
+  if (stat?.id && STAT_ICON_BY_ID[stat.id]) return STAT_ICON_BY_ID[stat.id]
+  const label = String(stat?.label ?? '')
+  return STAT_ICON_BY_LABEL.find(([pattern]) => pattern.test(label))?.[1] ?? 'Sparkles'
+}
 
 export default function TrustStats() {
   const { customization, fillTokens } = useSiteData()
@@ -25,11 +47,19 @@ export default function TrustStats() {
               return (
                 <div
                   key={stat.id || `${stat.label}-${index}`}
-                  className={`lg:px-8 ${index !== 0 ? 'lg:border-l lg:border-edge' : 'lg:pl-0'} ${
-                    index !== stats.length - 1 ? 'lg:pr-8' : 'lg:pr-0'
-                  }`}
+                  className={`group flex h-full min-w-0 flex-col lg:px-8 ${
+                    index !== 0 ? 'lg:border-l lg:border-edge' : 'lg:pl-0'
+                  } ${index !== stats.length - 1 ? 'lg:pr-8' : 'lg:pr-0'}`}
                 >
-                  <p className="nums font-serif text-[2.4rem] leading-none text-fg sm:text-[3.1rem] lg:text-[3.6rem]">
+                  <span className="grid h-10 w-10 place-items-center rounded-lg border border-accent-border bg-accent-soft text-accent-ink transition-colors duration-300 group-hover:border-accent">
+                    <CmsIcon
+                      name={resolveStatIcon(stat)}
+                      className="h-4.5 w-4.5"
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <p className="nums mt-5 font-serif text-[2.4rem] leading-none text-fg sm:text-[3.1rem] lg:text-[3.6rem]">
                     {isNumeric ? (
                       <StatCounter
                         value={Number(resolvedValue)}
