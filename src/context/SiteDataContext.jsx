@@ -15,7 +15,7 @@ import {
 } from '../data/metals'
 import { rupiah, stripPurityPercent } from '../utils/format'
 import { fillTemplate, mergeSiteCustomization } from '../data/siteCustomization'
-import { ThemeContext } from './themeContext'
+import { ThemeContext } from './ThemeContext'
 import {
   brand as defaultBrand,
   contactInfo as defaultContactInfo,

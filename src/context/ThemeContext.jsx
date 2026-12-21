@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useEffect, useMemo, useState } from 'react'
 import {
   DEFAULT_THEME,
   THEME_DEFAULT_STORAGE_KEY,
@@ -9,7 +9,7 @@ import {
   getThemeOption,
   isValidThemeMode,
 } from '../data/themes'
-import { ThemeContext } from './themeContext'
+export const ThemeContext = createContext(null)
 
 function readSavedVisitorTheme() {
   if (typeof window === 'undefined') return null
