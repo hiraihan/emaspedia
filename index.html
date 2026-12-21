@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="id" data-theme="dark" class="dark">
+<html lang="id" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0E0D0B" />
+    <meta name="theme-color" content="#FAFAF9" />
     <script>
       (function () {
         try {
@@ -46,7 +46,7 @@
               ? saved
               : adminDefault && Object.prototype.hasOwnProperty.call(themes, adminDefault)
                 ? adminDefault
-                : 'dark';
+                : 'light';
           var entry = themes[theme];
           var root = document.documentElement;
           root.dataset.theme = theme;

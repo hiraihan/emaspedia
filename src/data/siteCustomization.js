@@ -142,7 +142,7 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
   schemaVersion: 1,
 
   appearance: {
-    defaultTheme: 'dark',
+    defaultTheme: 'light',
     allowVisitorThemeSwitch: true,
     logoUrl: '',
     logoWordmark: 'EMASPEDIA',
@@ -222,7 +222,7 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
     hero: {
       kicker: '',
       imageUrl: '',
-      imageAlt: 'Cabang Emaspedia saat malam hari',
+      imageAlt: 'Interior gerai Emaspedia dengan logo di dinding',
       primaryCtaHref: '/harga-emas',
       secondaryCtaHref: '/kalkulator',
       miniStats: [

@@ -1,4 +1,4 @@
-export const DEFAULT_THEME = 'dark'
+export const DEFAULT_THEME = 'light'
 
 export const THEME_STORAGE_KEY = 'emaspedia_web_theme'
 export const THEME_DEFAULT_STORAGE_KEY = 'emaspedia_web_theme_default'

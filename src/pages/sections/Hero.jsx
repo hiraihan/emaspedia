@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Calculator, TrendingUp } from 'lucide-react'
-import storefront from '../../assets/storefront.webp'
+import storefront from '../../assets/storefront-interior.jpg'
 import { useSiteData } from '../../context/SiteDataContext'
 import { formatPercent, rupiah } from '../../utils/format'
 import CmsIcon, { CmsButton, CmsLink } from '../../components/ui/CmsIcon'
@@ -102,7 +102,7 @@ export default function Hero() {
           <img
             src={heroImageSrc}
             alt={heroImageAlt}
-            className="h-full w-full object-cover object-[center_70%]"
+            className="h-full w-full object-cover object-[center_42%]"
             fetchPriority="high"
           />
           <div
