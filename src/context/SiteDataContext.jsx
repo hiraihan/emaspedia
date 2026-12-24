@@ -188,6 +188,7 @@ const EXTRA_GOLD_PRICES = [
     buybackPrice: 27000,
     previousSellPrice: 31500,
     updatedAt: '16 Des 2026, 09.15',
+    afterId: 'lm-brand-lain',
   },
 ]
 
@@ -695,9 +696,11 @@ export function SiteDataProvider({ children }) {
     })
     for (const extra of EXTRA_GOLD_PRICES) {
       if (mappedGoldPrices.some((p) => p.id === extra.id)) continue
-      const { beforeId, ...row } = extra
+      const { beforeId, afterId, ...row } = extra
       const targetIndex = beforeId ? mappedGoldPrices.findIndex((p) => p.id === beforeId) : -1
+      const afterIndex = afterId ? mappedGoldPrices.findIndex((p) => p.id === afterId) : -1
       if (targetIndex >= 0) mappedGoldPrices.splice(targetIndex, 0, row)
+      else if (afterIndex >= 0) mappedGoldPrices.splice(afterIndex + 1, 0, row)
       else mappedGoldPrices.push(row)
     }
     const goldPrices = mappedGoldPrices
