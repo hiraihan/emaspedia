@@ -227,7 +227,7 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
       tertiaryCtaHref: '/lokasi-cabang',
       miniStats: [
         { id: 'hero-stat-fast', icon: 'Clock', value: 'Transaksi', label: '15 menit dana cair', enabled: true },
-        { id: 'hero-stat-xrf', icon: 'ScanLine', value: 'Mesin XRF', label: 'Cek kadar', enabled: true },
+        { id: 'hero-stat-xrf', icon: 'ScanLine', value: 'Mesin XRF', label: 'Cek kadar gratis', enabled: true },
         {
           id: 'hero-stat-nosurat',
           icon: 'HandCoins',
