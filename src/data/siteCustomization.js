@@ -226,7 +226,7 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
       tertiaryCtaLabel: 'Cek Lokasi Terdekat Kami',
       tertiaryCtaHref: '/lokasi-cabang',
       miniStats: [
-        { id: 'hero-stat-exp', icon: 'Gem', value: '6+', label: 'Tahun pengalaman', enabled: true },
+        { id: 'hero-stat-fast', icon: 'Clock', value: 'Transaksi', label: '15 menit', enabled: true },
         { id: 'hero-stat-xrf', icon: 'ScanLine', value: 'Mesin XRF', label: 'Cek kadar', enabled: true },
         {
           id: 'hero-stat-nosurat',
@@ -235,7 +235,7 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
           label: 'Jual emas tanpa surat',
           enabled: true,
         },
-        { id: 'hero-stat-fast', icon: 'Clock', value: '15 menit', label: 'Proses cepat', enabled: true },
+        { id: 'hero-stat-exp', icon: 'Gem', value: '6+', label: 'Tahun pengalaman', enabled: true },
         {
           id: 'hero-stat-price',
           icon: 'TrendingUp',
