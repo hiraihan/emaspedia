@@ -154,7 +154,7 @@ export default function Features() {
             <Reveal
               key={feature.id || `${feature.title}-${index + 2}`}
               delay={0.15 + index * 0.05}
-              className="md:col-span-3"
+              className="md:col-span-2"
             >
               <motion.article
                 whileHover={reduceMotion ? undefined : { y: -4 }}

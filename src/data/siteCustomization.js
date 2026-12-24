@@ -302,48 +302,57 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
       linkLabel: 'Kenali standar kami',
       linkHref: '/tentang',
       spotlight: {
-        icon: 'BadgeCheck',
+        icon: 'ScanLine',
         imageUrl: '',
-        title: 'Kemurnian tanpa kompromi',
+        title: 'Mesin XRF, cek kadar gratis',
         description:
-          'Setiap gram emas Emaspedia melewati uji kadar dengan mesin XRF dan disertai sertifikat. Anda tidak hanya membeli logam mulia — Anda memiliki kepastian.',
+          'Setiap emas yang Anda bawa diuji kadar dengan mesin XRF di depan mata Anda — tanpa biaya, tanpa merusak perhiasan, dan hasilnya bisa langsung Anda lihat. Kadar dan berat menjadi dasar perhitungan yang jujur, bukan perkiraan.',
         tags: [
           { id: 'spot-tag-1', label: 'XRF Analyzer', enabled: true },
-          { id: 'spot-tag-2', label: '99,99% Fine Gold', enabled: true },
-          { id: 'spot-tag-3', label: 'Sertifikat Digital', enabled: true },
+          { id: 'spot-tag-2', label: 'Cek Kadar Gratis', enabled: true },
+          { id: 'spot-tag-3', label: 'Tanpa Merusak Emas', enabled: true },
         ],
-        footerCaption: 'Fine gold 999.9 · sejak 2020',
+        footerCaption: 'Uji kadar akurat · gratis untuk Anda',
       },
       items: [
         {
-          id: 'feat-buyback',
-          icon: 'ArrowLeftRight',
-          title: 'Buyback transparan',
+          id: 'feat-fast',
+          icon: 'Clock',
+          title: 'Transaksi 15 menit, dana cair',
           description:
-            'Nilai buyback dihitung di depan Anda, tanpa potongan tersembunyi. Dana dibayarkan pada hari yang sama.',
+            'Setelah kadar dan berat disepakati, proses pembayaran berlangsung cepat — sekitar 15 menit dan dana langsung cair, tunai maupun transfer. Tidak perlu menunggu berhari-hari untuk menjual emas Anda.',
           enabled: true,
         },
         {
-          id: 'feat-xrf',
-          icon: 'ScanLine',
-          title: 'Uji kadar XRF',
-          description:
-            'Setiap emas diuji dengan mesin XRF di depan Anda. Kadar terbaca akurat tanpa merusak koleksi.',
-          enabled: true,
-        },
-        {
-          id: 'feat-private',
+          id: 'feat-gold',
           icon: 'Gem',
-          title: 'Layanan privat',
+          title: 'Perhiasan / Batangan',
           description:
-            'Konsultasi satu lawan satu di ruang cabang yang tenang, atau dari rumah melalui video call.',
+            'Kami menerima perhiasan, logam mulia batangan, maupun emas dalam kondisi apa pun — dengan atau tanpa surat. Semua dihitung berdasarkan kadar dan berat, bukan bentuk fisiknya.',
           enabled: true,
         },
         {
-          id: 'feat-branches',
-          icon: 'MapPin',
-          title: 'Empat cabang resmi',
-          description: 'Seturan, Godean, Magelang, dan Klaten — dekat dengan tempat Anda.',
+          id: 'feat-trust',
+          icon: 'Heart',
+          title: '8+ Terpercaya lebih dari 8 tahun',
+          description:
+            'Lebih dari 8 tahun melayani jual-beli emas di Seturan, Godean, Magelang, dan Klaten. Kepercayaan pelanggan dibangun dari transaksi yang jelas, harga terbuka, dan layanan yang konsisten.',
+          enabled: true,
+        },
+        {
+          id: 'feat-price',
+          icon: 'TrendingUp',
+          title: 'Harga tinggi',
+          description:
+            'Harga beli emas kami bersaing dan mengikuti pergerakan harga pasar harian. Bandingkan di tempat lain — kami siap menunjukkan perhitungannya secara terbuka di depan Anda.',
+          enabled: true,
+        },
+        {
+          id: 'feat-secure',
+          icon: 'ShieldCheck',
+          title: 'Keamanan, menjaga privasi customer',
+          description:
+            'Transaksi dilakukan di ruang cabang yang nyaman dan diskusi bersifat privat. Data serta nominal transaksi Anda dijaga kerahasiaannya — kami fokus pada kebutuhan Anda, bukan sekadar jual-beli.',
           enabled: true,
         },
       ],
