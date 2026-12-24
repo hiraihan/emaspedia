@@ -157,26 +157,26 @@ export default function Hero() {
             {visibleStats.length > 0 ? (
               <motion.div
                 variants={item}
-                className="mt-8 grid grid-cols-3 gap-3 sm:flex sm:items-start sm:gap-7"
+                className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-6"
               >
                 {visibleStats.map((stat, index) => (
                   <div
                     key={stat.id || `${stat.label}-${index}`}
-                    className={`flex items-start gap-2 sm:gap-2.5 ${
-                      index > 0 ? 'sm:border-l sm:border-edge sm:pl-7' : ''
-                    }`}
+                    className="flex min-w-0 items-start gap-2.5 sm:gap-3"
                   >
-                    <CmsIcon
-                      name={stat.icon}
-                      className="mt-0.5 h-5 w-5 shrink-0 text-accent"
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <p className="font-sans text-[16px] leading-none font-semibold text-fg sm:text-[17px]">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-accent-border bg-accent-soft text-accent-ink sm:h-10 sm:w-10">
+                      <CmsIcon
+                        name={stat.icon}
+                        className="h-5.5 w-5.5 sm:h-6 sm:w-6"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-sans text-[15px] leading-tight font-semibold text-fg sm:text-[16px]">
                         {fillTokens(stat.value)}
                       </p>
-                      <p className="mt-1.5 font-mono text-[11px] leading-[1.4] tracking-[0.06em] text-fg-muted uppercase">
+                      <p className="mt-1.5 font-mono text-[10.5px] leading-[1.45] tracking-[0.05em] text-fg-muted uppercase sm:text-[11px]">
                         {fillTokens(stat.label)}
                       </p>
                     </div>

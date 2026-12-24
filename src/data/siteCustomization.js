@@ -227,7 +227,7 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
       secondaryCtaHref: '/kalkulator',
       miniStats: [
         { id: 'hero-stat-exp', icon: 'Gem', value: '6+', label: 'Tahun pengalaman', enabled: true },
-        { id: 'hero-stat-xrf', icon: 'ScanLine', value: 'XRF', label: 'Uji kadar', enabled: true },
+        { id: 'hero-stat-xrf', icon: 'ScanLine', value: 'Mesin XRF', label: 'Cek kadar', enabled: true },
         {
           id: 'hero-stat-nosurat',
           icon: 'HandCoins',
@@ -235,11 +235,23 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
           label: 'Jual emas tanpa surat',
           enabled: true,
         },
+        { id: 'hero-stat-fast', icon: 'Clock', value: '15 menit', label: 'Proses cepat', enabled: true },
+        {
+          id: 'hero-stat-price',
+          icon: 'TrendingUp',
+          value: 'Tinggi',
+          label: 'Harga beli kami',
+          enabled: true,
+        },
+        {
+          id: 'hero-stat-branches',
+          icon: 'MapPin',
+          value: '{branchCount}',
+          label: 'Cabang resmi',
+          enabled: true,
+        },
       ],
-      badges: [
-        { id: 'hero-badge-sni', icon: 'BadgeCheck', label: 'SNI Standard', enabled: true },
-        { id: 'hero-badge-branches', icon: 'MapPin', label: '{branchCount} cabang resmi', enabled: true },
-      ],
+      badges: [],
       showPriceCard: true,
       priceCardLabel: 'Harga 1 gram · 24K',
       priceCardLinkLabel: 'Hari ini',
@@ -499,7 +511,6 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
       showPhoneCta: true,
       assurances: [
         { id: 'cta-asr-1', label: 'Uji Kadar XRF', enabled: true },
-        { id: 'cta-asr-2', label: 'SNI Standard', enabled: true },
         { id: 'cta-asr-3', label: 'Buyback hari yang sama', enabled: true },
       ],
     },
@@ -874,7 +885,7 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
           'Kami menjaga rantai pasok, verifikasi, dan layanan purna jual dengan standar yang sama seperti kami memilih setiap koleksi.',
         ctaLabel: 'Mulai Konsultasi',
         ctaHref: '/kontak',
-        badgeText: 'Uji Kadar XRF · SNI Standard',
+        badgeText: 'Uji Kadar XRF · 100%',
       },
     },
 
