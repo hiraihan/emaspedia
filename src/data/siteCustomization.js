@@ -291,7 +291,7 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
       ctaHref: '/harga-emas',
       chartLabel: 'Emas 24K / gram',
       chartFootnote: '*Acuan harga resmi per gram dari dashboard Emaspedia.',
-      tableEyebrow: 'Daftar Harga Lengkap',
+      tableEyebrow: 'Pricelist Update Hari Ini',
       tableTitle: 'Harga emas per kadar & seri',
       tableDescription:
         'Seluruh seri Logam Mulia dan kadar Perhiasan per gram sesuai pembaruan resmi dari dashboard Emaspedia.',
