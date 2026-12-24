@@ -320,7 +320,7 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
           icon: 'Clock',
           title: 'Transaksi 15 menit, dana cair',
           description:
-            'Setelah kadar dan berat disepakati, proses pembayaran berlangsung cepat — sekitar 15 menit dan dana langsung cair, tunai maupun transfer. Tidak perlu menunggu berhari-hari untuk menjual emas Anda.',
+            'Setelah kadar dan berat disepakati, proses pembayaran berlangsung cepat — sekitar 15 menit dan dana langsung cair, tunai maupun transfer. Tidak perlu menunggu berjam-jam untuk menjual emas Anda.',
           enabled: true,
         },
         {
