@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Check, Info, Minus, TrendingDown, TrendingUp } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useSiteData } from '../../context/SiteDataContext'
@@ -41,6 +41,26 @@ export default function PricePreview() {
   const tableTitle = fillTokens(cfg.tableTitle)
   const tableDescription = fillTokens(cfg.tableDescription)
   const tableDisclaimer = fillTokens(cfg.tableDisclaimer)
+
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 1000)
+    return () => window.clearInterval(timer)
+  }, [])
+  const liveDate = new Intl.DateTimeFormat('id-ID', {
+    timeZone: 'Asia/Jakarta',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(now)
+  const liveTime = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Jakarta',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).format(now)
 
   return (
     <section className="relative overflow-hidden border-y border-edge-subtle bg-surface-inset py-20 md:py-32">
@@ -193,7 +213,19 @@ export default function PricePreview() {
         <div id="tabel-harga" className="mt-16 scroll-mt-28 md:mt-20">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <Reveal>
-              <SectionHeading eyebrow={tableEyebrow} title={tableTitle} description={tableDescription} />
+              <SectionHeading eyebrow={tableEyebrow} title={tableTitle} description={tableDescription}>
+                <div className="mt-5 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-secondary-border bg-secondary-soft px-3 py-1.5 font-mono text-[10.5px] font-medium tracking-[0.03em] text-secondary-ink uppercase sm:text-[11px]">
+                  <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-positive opacity-60" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-positive" />
+                  </span>
+                  <span>Live Update</span>
+                  <span className="text-fg-faint" aria-hidden="true">·</span>
+                  <span className="normal-case tracking-normal">{liveDate}</span>
+                  <span className="text-fg-faint" aria-hidden="true">·</span>
+                  <span className="nums font-semibold tracking-normal text-fg tabular-nums">{liveTime} WIB</span>
+                </div>
+              </SectionHeading>
             </Reveal>
             <Reveal delay={0.1} className="flex flex-wrap items-center gap-3">
               <div className="no-scrollbar inline-flex max-w-full items-center overflow-x-auto rounded-full border border-edge bg-surface-inset p-1">
