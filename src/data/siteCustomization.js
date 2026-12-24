@@ -246,8 +246,8 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
         {
           id: 'hero-stat-privacy',
           icon: 'ShieldCheck',
-          value: 'Privasi',
-          label: 'Terjaga',
+          value: 'Keamanan',
+          label: 'Menjaga keamanan customer',
           enabled: true,
         },
       ],
