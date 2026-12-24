@@ -32,6 +32,24 @@ import {
 import { Link } from 'react-router-dom'
 import Button from './Button'
 
+function GoldBar({ strokeWidth = 1.5, ...props }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M8.5 5h7l5.2 12.2a1.2 1.2 0 0 1-1.1 1.8H4.4a1.2 1.2 0 0 1-1.1-1.8z" />
+      <path d="M6.5 10.5h11" />
+    </svg>
+  )
+}
+
 const ICON_MAP = {
   ArrowLeft,
   ArrowLeftRight,
@@ -46,6 +64,7 @@ const ICON_MAP = {
   Compass,
   Eye,
   Gem,
+  GoldBar,
   HandCoins,
   HeartHandshake,
   Info,

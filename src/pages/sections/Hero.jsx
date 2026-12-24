@@ -186,7 +186,7 @@ export default function Hero() {
                       />
                     </span>
                     <div className="min-w-0">
-                      <p className="font-sans text-[15px] leading-tight font-semibold text-fg sm:text-[16px]">
+                      <p className="font-sans text-[15px] leading-tight font-semibold break-words text-fg sm:text-[16px]">
                         {fillTokens(stat.value)}
                       </p>
                       <p className="mt-1.5 font-mono text-[10.5px] leading-[1.45] tracking-[0.05em] text-fg-muted uppercase sm:text-[11px]">
