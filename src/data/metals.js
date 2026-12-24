@@ -48,6 +48,13 @@ export const bullionBars = [
     purity: 0.999,
     pricePerGram: roundTo(bullionBase * 0.955),
   },
+  {
+    id: 'perak',
+    label: 'Perak',
+    detail: 'Menerima Perak 99,99% dan Berbagai Kadar lainnya',
+    purity: 0.9999,
+    pricePerGram: 27000,
+  },
 ]
 
 const jewelryBase = roundTo(bullionBase * 0.92)

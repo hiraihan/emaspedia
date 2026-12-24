@@ -176,6 +176,18 @@ const EXTRA_GOLD_PRICES = [
     buybackPrice: 1338000,
     previousSellPrice: 1436000,
     updatedAt: '16 Des 2026, 09.15',
+    beforeId: 'lm-brand-lain',
+  },
+  {
+    id: 'lm-perak',
+    karat: 'Perak',
+    purityLabel: 'Menerima Perak 99,99% dan Berbagai Kadar lainnya',
+    purityRatio: 0.9999,
+    category: 'Logam Mulia',
+    sellPrice: 32000,
+    buybackPrice: 27000,
+    previousSellPrice: 31500,
+    updatedAt: '16 Des 2026, 09.15',
   },
 ]
 
@@ -683,9 +695,10 @@ export function SiteDataProvider({ children }) {
     })
     for (const extra of EXTRA_GOLD_PRICES) {
       if (mappedGoldPrices.some((p) => p.id === extra.id)) continue
-      const brandIndex = mappedGoldPrices.findIndex((p) => p.id === 'lm-brand-lain')
-      if (brandIndex >= 0) mappedGoldPrices.splice(brandIndex, 0, extra)
-      else mappedGoldPrices.push(extra)
+      const { beforeId, ...row } = extra
+      const targetIndex = beforeId ? mappedGoldPrices.findIndex((p) => p.id === beforeId) : -1
+      if (targetIndex >= 0) mappedGoldPrices.splice(targetIndex, 0, row)
+      else mappedGoldPrices.push(row)
     }
     const goldPrices = mappedGoldPrices
 
