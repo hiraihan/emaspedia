@@ -226,7 +226,7 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
       tertiaryCtaLabel: 'Cek Lokasi Terdekat Kami',
       tertiaryCtaHref: '/lokasi-cabang',
       miniStats: [
-        { id: 'hero-stat-fast', icon: 'Clock', value: 'Transaksi', label: '15 menit', enabled: true },
+        { id: 'hero-stat-fast', icon: 'Clock', value: 'Transaksi', label: '15 menit dana cair', enabled: true },
         { id: 'hero-stat-xrf', icon: 'ScanLine', value: 'Mesin XRF', label: 'Cek kadar', enabled: true },
         {
           id: 'hero-stat-nosurat',
