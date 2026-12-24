@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin } from 'lucide-react'
+import { Mail, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useSiteData } from '../context/SiteDataContext'
 import Logo from './Logo'
@@ -147,10 +147,6 @@ export default function Footer() {
                   <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={1.6} aria-hidden="true" />
                   {contactInfo.email}
                 </a>
-              </li>
-              <li className="flex gap-3">
-                <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={1.6} aria-hidden="true" />
-                <span className="leading-relaxed">{contactInfo.operationalHours}</span>
               </li>
             </ul>
           </div>
