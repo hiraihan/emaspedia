@@ -461,10 +461,10 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
 
     branches: {
       eyebrow: 'Lokasi Cabang',
-      title: 'Temui kami di',
-      titleAccent: 'cabang terdekat.',
+      title: 'Kami Tunggu Kedatangan Anda di',
+      titleAccent: 'Cabang Terdekat Kami',
       description:
-        'Ruang privat untuk melihat koleksi, berkonsultasi, atau menguji kadar emas dengan mesin XRF sebelum buyback.',
+        'Ruang private yang aman dan nyaman untuk berkonsultasi, edukasi, dan mengecek kadar secara gratis sebelum memutuskan menjual emas Anda di tempat kami.',
       linkLabel: 'Semua cabang',
       linkHref: '/lokasi-cabang',
       maxDisplayed: 4,
