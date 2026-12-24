@@ -239,8 +239,8 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
         {
           id: 'hero-stat-price',
           icon: 'TrendingUp',
-          value: 'Harga beli kami tinggi',
-          label: 'Bandingkan dengan yang lain',
+          value: 'Harga tinggi',
+          label: 'Bandingkan di tempat lain, harga yang lain',
           enabled: true,
         },
         {
