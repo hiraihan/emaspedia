@@ -16,6 +16,8 @@ export default function PricePreview() {
   const cfg = customization.home.pricePreview
   const visibleHighlights = (cfg.highlights ?? []).filter((item) => item && item.enabled !== false)
   const featuredIds = Array.isArray(cfg.featuredKaratIds) ? cfg.featuredKaratIds : []
+  const [updatedDate, ...updatedTimeParts] = String(gold.updatedAt ?? '').split(',')
+  const updatedTime = updatedTimeParts.join(',').trim()
 
   const featuredKarats = featuredIds
     .map((id) => goldPrices.find((p) => p.id === id))
@@ -60,7 +62,20 @@ export default function PricePreview() {
             </ul>
           ) : null}
 
-          <div className="mt-7 grid grid-cols-2 gap-2.5">
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-secondary-border bg-secondary-soft px-2.5 py-1.5 font-mono text-[10px] font-medium tracking-[0.01em] text-secondary-ink uppercase sm:gap-2 sm:px-3 sm:text-[11px] sm:tracking-[0.05em]">
+              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-positive opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-positive" />
+              </span>
+              <span className="min-w-0">
+                Live Report · Pembaruan {updatedDate}
+                {updatedTime ? <span className="hidden min-[380px]:inline">, {updatedTime}</span> : null}
+              </span>
+            </span>
+          </div>
+
+          <div className="mt-4 grid grid-cols-2 gap-2.5">
             {previewRows.map((row) => (
               <div
                 key={row.id}
@@ -81,9 +96,6 @@ export default function PricePreview() {
                 {fillTokens(cfg.ctaLabel)}
               </CmsButton>
             ) : null}
-            <span className="inline-flex items-center rounded-full border border-secondary-border bg-secondary-soft px-3 py-1.5 font-mono text-[11px] font-medium tracking-[0.06em] text-secondary-ink uppercase">
-              Pembaruan {gold.updatedAt}
-            </span>
           </div>
         </Reveal>
 

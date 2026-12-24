@@ -46,12 +46,11 @@
 export const HOME_SECTION_IDS = Object.freeze([
   'hero',
   'priceTicker',
-  'trustStats',
   'pricePreview',
   'features',
   'calculator',
-  'aboutPreview',
   'testimonials',
+  'aboutPreview',
   'branches',
   'contactCta',
 ])
@@ -209,12 +208,11 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
     sections: [
       { id: 'hero', enabled: true },
       { id: 'priceTicker', enabled: true },
-      { id: 'trustStats', enabled: true },
       { id: 'pricePreview', enabled: true },
       { id: 'features', enabled: true },
       { id: 'calculator', enabled: true },
-      { id: 'aboutPreview', enabled: true },
       { id: 'testimonials', enabled: true },
+      { id: 'aboutPreview', enabled: true },
       { id: 'branches', enabled: true },
       { id: 'contactCta', enabled: true },
     ],
@@ -225,6 +223,8 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
       imageAlt: 'Interior gerai Emaspedia dengan logo di dinding',
       primaryCtaHref: '/harga-emas',
       secondaryCtaHref: '/kalkulator',
+      tertiaryCtaLabel: 'Cek Lokasi Terdekat Kami',
+      tertiaryCtaHref: '/lokasi-cabang',
       miniStats: [
         { id: 'hero-stat-exp', icon: 'Gem', value: '6+', label: 'Tahun pengalaman', enabled: true },
         { id: 'hero-stat-xrf', icon: 'ScanLine', value: 'Mesin XRF', label: 'Cek kadar', enabled: true },
@@ -261,48 +261,6 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
     priceTicker: {
       badgeLabel: 'Harga Hari Ini',
       buybackPrefix: 'Buyback',
-    },
-
-    trustStats: {
-      items: [
-        {
-          id: 'trust-experience',
-          icon: 'Award',
-          value: '6',
-          suffix: '+',
-          label: 'Tahun pengalaman',
-          description: 'Melayani pembeli dan penjual emas sejak 2020.',
-          enabled: true,
-        },
-        {
-          id: 'trust-xrf',
-          icon: 'ScanLine',
-          value: '100',
-          suffix: '%',
-          label: 'Emas diuji XRF',
-          description: 'Setiap emas melewati uji kadar dengan mesin XRF sebelum transaksi.',
-          enabled: true,
-        },
-        {
-          id: 'trust-no-cert',
-          icon: 'HandCoins',
-          value: 'Bisa',
-          suffix: '',
-          label: 'Jual emas tanpa surat',
-          description:
-            'Emas tanpa surat atau sertifikat tetap kami terima, dengan kadar yang diuji XRF di depan Anda.',
-          enabled: true,
-        },
-        {
-          id: 'trust-branches',
-          icon: 'MapPin',
-          value: '{branchCount}',
-          suffix: '',
-          label: 'Cabang resmi',
-          description: '{branchNames}.',
-          enabled: true,
-        },
-      ],
     },
 
     pricePreview: {

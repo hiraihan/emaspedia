@@ -87,3 +87,18 @@ export function googleMapsUrl(branch) {
 export function whatsappUrl(branch) {
   return `https://wa.me/${branch.whatsappHref}`
 }
+
+export function mapEmbedUrl(branch) {
+  if (!branch) return ''
+  const lat = branch.latitude ?? branch.lat
+  const lng = branch.longitude ?? branch.lng
+  let query
+  if (Number.isFinite(Number(lat)) && Number.isFinite(Number(lng))) {
+    query = `${Number(lat)},${Number(lng)}`
+  } else if (branch.mapQuery) {
+    query = branch.mapQuery
+  } else {
+    query = [branch.name, branch.address, branch.city].filter(Boolean).join(', ')
+  }
+  return `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=16&hl=id&output=embed`
+}

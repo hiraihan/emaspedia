@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 
 const variants = {
   primary: 'btn-cta text-cta-fg',
+  gold: 'btn-gold',
   outline:
     'border border-accent-border bg-transparent text-accent-ink hover:border-accent hover:bg-accent-soft',
   ghost:

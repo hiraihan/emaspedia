@@ -1,14 +1,12 @@
 import { useMemo, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Clock, MapPin, MessageCircle, Sparkles } from 'lucide-react'
+import { ArrowUpRight, Building2, Clock, MapPin, MessageCircle } from 'lucide-react'
 import { googleMapsUrl, whatsappUrl } from '../../data/branches'
 import { fillTemplate } from '../../data/siteCustomization'
 import { useSiteData } from '../../context/SiteDataContext'
 import Button from '../ui/Button'
-import MapPlaceholder from '../ui/MapPlaceholder'
 import Modal from '../ui/Modal'
-
-const DEFAULT_MAP_COORDS = '6°12′S 106°49′E'
+import BranchMap from './BranchMap'
 
 function buildBranchWhatsappHref(branch, template, brandName, fillTokens) {
   const baseUrl = whatsappUrl(branch)
@@ -45,8 +43,6 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
   const reduceMotion = useReducedMotion()
 
   const branchVisitTemplate = customization.whatsapp.branchVisit
-  const customMapCoords = fillTokens(customization.pages.branches.mapCoordinates).trim()
-  const hasCustomMapCoords = Boolean(customMapCoords && customMapCoords !== DEFAULT_MAP_COORDS)
 
   const filtered = useMemo(() => {
     const list = region === 'Semua' ? branches : branches.filter((branch) => branch.region === region)
@@ -81,85 +77,87 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
       ) : null}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {filtered.map((branch, index) => (
-          <motion.article
-            key={branch.id}
-            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55, delay: index * 0.06 }}
-            className={`card-lux group relative flex flex-col overflow-hidden rounded-2xl transition-colors duration-300 hover:border-accent-border ${
-              branch.isFlagship ? 'border-t-2 border-t-card-top-accent' : ''
-            }`}
-          >
-            <div className="relative h-36 overflow-hidden border-b border-edge">
-              <MapPlaceholder className="h-full w-full" label="" showBadge={false} />
-              {hasCustomMapCoords ? (
-                <span className="pointer-events-none absolute right-4 bottom-3 hidden rounded bg-surface-inset px-1.5 font-mono text-[11px] tracking-[0.12em] text-accent-ink sm:block">
-                  {customMapCoords}
+        {filtered.map((branch, index) => {
+          const waHref = buildBranchWhatsappHref(branch, branchVisitTemplate, brand.name, fillTokens)
+          return (
+            <motion.article
+              key={branch.id}
+              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.55, delay: index * 0.06 }}
+              className={`card-lux group relative flex flex-col overflow-hidden rounded-2xl p-5 transition-colors duration-300 hover:border-accent-border ${
+                branch.isFlagship ? 'border-t-2 border-t-card-top-accent' : ''
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => setSelected(branch)}
+                aria-label={`Lihat detail ${branch.name}`}
+                className="flex w-full items-center gap-3 text-left"
+              >
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-accent-border bg-accent-soft text-accent-ink">
+                  <Building2 className="h-5.5 w-5.5" strokeWidth={1.6} aria-hidden="true" />
                 </span>
-              ) : null}
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-surface/95 via-surface/35 to-transparent"
-                aria-hidden="true"
+                <span className="min-w-0 flex-1">
+                  {branch.isFlagship ? (
+                    <span className="mb-0.5 block font-mono text-[10px] font-medium tracking-[0.12em] text-accent-ink uppercase">
+                      {branch.tag}
+                    </span>
+                  ) : null}
+                  <span className="block font-sans text-[1.06rem] leading-snug font-semibold text-fg transition group-hover:text-accent-ink">
+                    {branch.name}
+                  </span>
+                </span>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-edge text-fg-muted transition group-hover:border-accent-border group-hover:bg-accent-soft group-hover:text-accent-ink">
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.7} aria-hidden="true" />
+                </span>
+              </button>
+
+              <p className="mt-4 flex items-start gap-2.5 text-[13px] leading-relaxed text-fg-secondary">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={1.7} aria-hidden="true" />
+                <span className="min-w-0">
+                  {branch.address}
+                  {branch.addressNote ? (
+                    <span className="mt-1 block text-[12px] leading-relaxed text-accent-ink italic">
+                      {branch.addressNote}
+                    </span>
+                  ) : null}
+                </span>
+              </p>
+
+              <BranchMap
+                branch={branch}
+                className="mt-4 h-44 w-full rounded-xl border border-edge"
               />
 
-              <span
-                className={`absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-medium tracking-[0.1em] uppercase ${
-                  branch.isFlagship
-                    ? 'border-accent-solid bg-accent-solid text-accent-solid-fg shadow-xs'
-                    : 'border-secondary-border bg-secondary-soft text-secondary-ink backdrop-blur-md'
-                }`}
-              >
-                {branch.isFlagship ? <Sparkles className="h-3 w-3" aria-hidden="true" /> : null}
-                {branch.tag}
-              </span>
-
-              <p className="absolute bottom-3 left-4 font-mono text-[11px] font-medium tracking-[0.12em] text-accent-ink uppercase">
-                {branch.city}
-              </p>
-            </div>
-
-            <div className="flex flex-1 flex-col p-5">
-              <h3 className="font-serif text-[1.18rem] leading-snug text-fg">{branch.name}</h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-fg-muted">{branch.address}</p>
-              {branch.addressNote ? (
-                <p className="mt-1.5 text-[12px] leading-relaxed text-accent-ink italic">{branch.addressNote}</p>
-              ) : null}
-
-              <div className="mt-4 space-y-2.5 text-[12.5px] text-fg">
-                <div className="flex items-start gap-2">
-                  <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={1.6} aria-hidden="true" />
-                  <div className="min-w-0 flex-1">
-                    <HoursList hours={branch.hours} />
-                  </div>
-                </div>
-                <a
-                  href={buildBranchWhatsappHref(branch, branchVisitTemplate, brand.name, fillTokens)}
+              <div className="mt-auto grid gap-2.5 pt-5">
+                <Button
+                  href={googleMapsUrl(branch)}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-2 transition hover:text-accent-ink"
+                  variant="ghost"
+                  icon={MapPin}
+                  fullWidth
+                  className="[&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-accent"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={1.6} aria-hidden="true" />
-                  WhatsApp {branch.whatsapp}
-                </a>
-              </div>
-
-              <div className="mt-auto pt-5">
-                <button
-                  type="button"
-                  onClick={() => setSelected(branch)}
-                  className="flex w-full items-center justify-between border-t border-edge pt-4 text-left font-mono text-[11px] tracking-[0.1em] text-accent-ink uppercase transition hover:text-accent"
+                  Buka di Google Maps
+                </Button>
+                <Button
+                  href={waHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  variant="gold"
+                  icon={MessageCircle}
+                  fullWidth
+                  className="[&>svg]:h-4 [&>svg]:w-4"
                 >
-                  <span>Lihat Lokasi</span>
-                  <span className="grid h-7 w-7 place-items-center rounded-full border border-accent-border bg-accent-soft/50 transition group-hover:border-accent group-hover:bg-accent-solid group-hover:text-accent-solid-fg">
-                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.7} aria-hidden="true" />
-                  </span>
-                </button>
+                  Hubungi via WhatsApp
+                </Button>
               </div>
-            </div>
-          </motion.article>
-        ))}
+            </motion.article>
+          )
+        })}
       </div>
 
       <Modal
@@ -168,13 +166,15 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
         title={selected?.name}
         footer={
           selected ? (
-            <div className="flex flex-col gap-2.5 sm:flex-row">
+            <div className="grid gap-2.5">
               <Button
                 href={googleMapsUrl(selected)}
                 target="_blank"
                 rel="noreferrer"
-                iconRight={ArrowUpRight}
+                variant="ghost"
+                icon={MapPin}
                 fullWidth
+                className="[&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-accent"
               >
                 Buka di Google Maps
               </Button>
@@ -182,11 +182,12 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
                 href={buildBranchWhatsappHref(selected, branchVisitTemplate, brand.name, fillTokens)}
                 target="_blank"
                 rel="noreferrer"
-                variant="outline"
+                variant="gold"
                 icon={MessageCircle}
                 fullWidth
+                className="[&>svg]:h-4 [&>svg]:w-4"
               >
-                Chat WhatsApp
+                Hubungi via WhatsApp
               </Button>
             </div>
           ) : null
@@ -194,14 +195,10 @@ export default function BranchExplorer({ limit = null, showFilters = true, class
       >
         {selected ? (
           <div>
-            <div className="relative">
-              <MapPlaceholder className="h-44 w-full rounded-2xl border border-edge sm:h-52" />
-              {hasCustomMapCoords ? (
-                <span className="pointer-events-none absolute right-4 bottom-3 hidden rounded bg-surface-inset px-1.5 font-mono text-[11px] tracking-[0.12em] text-accent-ink sm:block">
-                  {customMapCoords}
-                </span>
-              ) : null}
-            </div>
+            <BranchMap
+              branch={selected}
+              className="h-52 w-full rounded-2xl border border-edge sm:h-60"
+            />
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
               <div>
                 <p className="mb-2 flex items-center gap-2 font-mono text-[11px] tracking-[0.1em] text-accent-ink uppercase">

@@ -1,23 +1,20 @@
 import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import BranchMap from '../components/branches/BranchMap'
 import ContactForm from '../components/contact/ContactForm'
 import Button from '../components/ui/Button'
 import CmsIcon, { CmsSplitHeading } from '../components/ui/CmsIcon'
-import MapPlaceholder from '../components/ui/MapPlaceholder'
 import PageHero from '../components/ui/PageHero'
 import Reveal from '../components/ui/Reveal'
 import SocialLinks from '../components/ui/SocialLinks'
 import { useSiteData } from '../context/SiteDataContext'
 
-const DEFAULT_MAP_COORDS = '6°12′S 106°49′E'
-
 export default function ContactPage() {
-  const { contactInfo, customization, fillTokens } = useSiteData()
+  const { contactInfo, branches, customization, fillTokens } = useSiteData()
   const pageCfg = customization.pages.contact
   const heroCfg = pageCfg.hero
   const visiblePills = (heroCfg.pills ?? []).filter((pill) => pill && pill.enabled !== false)
   const mapFootnote = fillTokens(pageCfg.mapFootnote)
-  const customMapCoords = fillTokens(customization.pages.branches.mapCoordinates).trim()
-  const hasCustomMapCoords = Boolean(customMapCoords && customMapCoords !== DEFAULT_MAP_COORDS)
+  const flagship = branches.find((branch) => branch.isFlagship) ?? branches[0]
 
   const contactCards = [
     {
@@ -163,12 +160,10 @@ export default function ContactPage() {
         <div className="container-lux relative mt-16">
           <Reveal>
             <div className="relative overflow-hidden rounded-2xl border border-edge">
-              <MapPlaceholder className="h-[340px] w-full sm:h-[380px]" />
-              {hasCustomMapCoords ? (
-                <span className="pointer-events-none absolute right-4 bottom-3 hidden rounded bg-surface-inset px-1.5 font-mono text-[11px] tracking-[0.12em] text-accent-ink sm:block">
-                  {customMapCoords}
-                </span>
-              ) : null}
+              <BranchMap
+                branch={flagship}
+                className="h-[340px] w-full sm:h-[380px]"
+              />
               <div className="absolute right-4 bottom-4 left-4 sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-sm">
                 <div className="glass rounded-xl border-t-2 border-t-card-top-accent p-5">
                   <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-accent-ink uppercase">

@@ -1,16 +1,14 @@
 import { ArrowRight, Check, MessageCircle } from 'lucide-react'
 import BranchExplorer from '../components/branches/BranchExplorer'
+import BranchMap from '../components/branches/BranchMap'
 import Button from '../components/ui/Button'
 import CmsIcon, { CmsButton, CmsSplitHeading } from '../components/ui/CmsIcon'
-import MapPlaceholder from '../components/ui/MapPlaceholder'
 import PageHero from '../components/ui/PageHero'
 import Reveal from '../components/ui/Reveal'
 import SectionHeading from '../components/ui/SectionHeading'
 import { googleMapsUrl, whatsappUrl } from '../data/branches'
 import { fillTemplate } from '../data/siteCustomization'
 import { useSiteData } from '../context/SiteDataContext'
-
-const DEFAULT_MAP_COORDS = '6°12′S 106°49′E'
 
 function buildBranchWhatsappHref(branch, template, brandName, fillTokens) {
   const baseUrl = whatsappUrl(branch)
@@ -39,8 +37,6 @@ export default function BranchesPage() {
   const visibleChecklist = (privateVisit.checklist ?? []).filter((item) => item && item.enabled !== false)
   const visibleServices = (servicesSection.items ?? []).filter((item) => item && item.enabled !== false)
   const privateVisitCtaLabel = fillTokens(privateVisit.primaryCtaLabel)
-  const customMapCoords = fillTokens(pageCfg.mapCoordinates).trim()
-  const hasCustomMapCoords = Boolean(customMapCoords && customMapCoords !== DEFAULT_MAP_COORDS)
 
   return (
     <>
@@ -92,12 +88,10 @@ export default function BranchesPage() {
           <div className="mt-16 grid items-stretch gap-5 lg:grid-cols-[1.15fr_0.85fr]">
             <Reveal>
               <div className="relative h-full overflow-hidden rounded-2xl border border-edge">
-                <MapPlaceholder className="h-72 w-full sm:h-full sm:min-h-[360px]" />
-                {hasCustomMapCoords ? (
-                  <span className="pointer-events-none absolute right-4 bottom-3 hidden rounded bg-surface-inset px-1.5 font-mono text-[11px] tracking-[0.12em] text-accent-ink sm:block">
-                    {customMapCoords}
-                  </span>
-                ) : null}
+                <BranchMap
+                  branch={flagship}
+                  className="h-72 w-full sm:h-full sm:min-h-[360px]"
+                />
                 <div className="absolute top-5 right-5 left-5 flex flex-col gap-3 sm:left-auto sm:w-[260px]">
                   <div className="glass rounded-xl border-t-2 border-t-card-top-accent p-5">
                     <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-accent-ink uppercase">

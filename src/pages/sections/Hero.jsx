@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, Calculator, TrendingUp } from 'lucide-react'
+import { ArrowRight, Calculator, MapPin, TrendingUp } from 'lucide-react'
 import storefront from '../../assets/storefront-interior.jpg'
 import { useSiteData } from '../../context/SiteDataContext'
 import { formatPercent, rupiah } from '../../utils/format'
@@ -45,6 +45,7 @@ export default function Hero() {
   const heroImageAlt = fillTokens(heroCfg.imageAlt)
   const visibleStats = (heroCfg.miniStats ?? []).filter((stat) => stat && stat.enabled !== false)
   const visibleBadges = (heroCfg.badges ?? []).filter((badge) => badge && badge.enabled !== false)
+  const tertiaryCtaLabel = fillTokens(heroCfg.tertiaryCtaLabel ?? 'Cek Lokasi Terdekat Kami').trim()
 
   const container = {
     hidden: {},
@@ -119,7 +120,7 @@ export default function Hero() {
           variants={containerDelayed}
           initial={reduceMotion ? false : 'hidden'}
           animate="show"
-          className="grid grid-cols-1 gap-8 pt-9 lg:mt-auto lg:grid-cols-[minmax(0,450px)_1fr] lg:items-end lg:pt-12"
+          className="grid grid-cols-1 gap-8 pt-9 lg:mt-auto lg:grid-cols-[minmax(0,550px)_1fr] lg:items-end lg:pt-12 xl:grid-cols-[minmax(0,640px)_1fr]"
         >
           <div>
             <motion.p
@@ -131,7 +132,7 @@ export default function Hero() {
 
             <motion.div
               variants={item}
-              className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center"
+              className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center"
             >
               <CmsButton
                 href={heroCfg.primaryCtaHref}
@@ -152,6 +153,18 @@ export default function Hero() {
               >
                 {hero.secondaryCtaLabel}
               </CmsButton>
+              {tertiaryCtaLabel ? (
+                <CmsButton
+                  href={heroCfg.tertiaryCtaHref}
+                  fallbackHref="/lokasi-cabang"
+                  size="lg"
+                  variant="ghost"
+                  icon={MapPin}
+                  className="w-full sm:w-auto"
+                >
+                  {tertiaryCtaLabel}
+                </CmsButton>
+              ) : null}
             </motion.div>
 
             {visibleStats.length > 0 ? (

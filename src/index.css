@@ -2644,6 +2644,16 @@ html[data-theme="terracotta"] {
     background: var(--theme-cta-gradient-hover);
   }
 
+  .btn-gold {
+    background: linear-gradient(to bottom, #f2d675, #d4af37);
+    color: #1f1708;
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.26);
+  }
+
+  .btn-gold:hover:not(:disabled) {
+    background: linear-gradient(to bottom, #f7e08f, #dfbc48);
+  }
+
   .topbar-ribbon {
     background: var(--theme-topbar-ribbon);
   }
