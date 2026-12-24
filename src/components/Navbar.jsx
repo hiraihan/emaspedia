@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Menu, Phone, X } from 'lucide-react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useSiteData } from '../context/SiteDataContext'
 import Logo from './Logo'
 import ThemeToggle from './ThemeToggle'
 import Button from './ui/Button'
+import WhatsAppIcon from './ui/WhatsAppIcon'
 
 function classifyHref(rawHref) {
   const href = String(rawHref ?? '').trim()
@@ -159,11 +160,14 @@ export default function Navbar() {
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 xl:gap-3">
             {showPhone ? (
               <a
-                href={`tel:${contactInfo.phoneHref}`}
+                href={`https://wa.me/${contactInfo.whatsappHref}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Chat WhatsApp Emaspedia ${contactInfo.whatsappDisplay}`}
                 className="hidden shrink-0 items-center gap-1.5 font-mono text-[11.5px] tracking-[0.02em] whitespace-nowrap text-fg-muted transition hover:text-accent-ink xl:inline-flex"
               >
-                <Phone className="h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={1.6} aria-hidden="true" />
-                <span>{contactInfo.phoneDisplay}</span>
+                <WhatsAppIcon className="h-3.5 w-3.5 shrink-0 text-accent" />
+                <span>{contactInfo.whatsappDisplay}</span>
               </a>
             ) : null}
 
@@ -281,11 +285,13 @@ export default function Navbar() {
                   ) : null}
                   {showPhone ? (
                     <a
-                      href={`tel:${contactInfo.phoneHref}`}
+                      href={`https://wa.me/${contactInfo.whatsappHref}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="flex items-center justify-center gap-2 font-mono text-[12px] tracking-[0.06em] text-fg-muted transition hover:text-accent-ink"
                     >
-                      <Phone className="h-3.5 w-3.5 text-accent" strokeWidth={1.6} aria-hidden="true" />
-                      {contactInfo.phoneDisplay}
+                      <WhatsAppIcon className="h-4 w-4 text-accent" />
+                      WhatsApp {contactInfo.whatsappDisplay}
                     </a>
                   ) : null}
                 </div>

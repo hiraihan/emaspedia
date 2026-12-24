@@ -1,4 +1,4 @@
-import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { ArrowUpRight, Clock, Mail, MapPin } from 'lucide-react'
 import BranchMap from '../components/branches/BranchMap'
 import ContactForm from '../components/contact/ContactForm'
 import Button from '../components/ui/Button'
@@ -6,6 +6,7 @@ import CmsIcon, { CmsSplitHeading } from '../components/ui/CmsIcon'
 import PageHero from '../components/ui/PageHero'
 import Reveal from '../components/ui/Reveal'
 import SocialLinks from '../components/ui/SocialLinks'
+import WhatsAppIcon from '../components/ui/WhatsAppIcon'
 import { useSiteData } from '../context/SiteDataContext'
 
 export default function ContactPage() {
@@ -24,10 +25,11 @@ export default function ContactPage() {
       wide: true,
     },
     {
-      icon: Phone,
-      label: 'Telepon',
-      content: contactInfo.phoneDisplay,
-      href: `tel:${contactInfo.phoneHref}`,
+      icon: WhatsAppIcon,
+      label: 'WhatsApp',
+      content: contactInfo.whatsappDisplay,
+      href: `https://wa.me/${contactInfo.whatsappHref}`,
+      external: true,
     },
     {
       icon: Mail,
@@ -94,7 +96,12 @@ export default function ContactPage() {
             {contactCards.map((card, index) => {
               const Icon = card.icon
               const content = card.href ? (
-                <a href={card.href} className="transition hover:text-accent-ink">
+                <a
+                  href={card.href}
+                  target={card.external ? '_blank' : undefined}
+                  rel={card.external ? 'noopener noreferrer' : undefined}
+                  className="transition hover:text-accent-ink"
+                >
                   {card.content}
                 </a>
               ) : (
@@ -137,13 +144,18 @@ export default function ContactPage() {
 
             <Reveal delay={0.3} className="sm:col-span-2 lg:col-span-1 xl:col-span-2">
               <div className="flex items-start gap-3 rounded-2xl border border-accent-border bg-accent-soft p-5">
-                <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent-ink" strokeWidth={1.6} aria-hidden="true" />
+                <WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-ink" />
                 <div>
                   <p className="font-serif text-[1.15rem] text-fg">{fillTokens(pageCfg.quickResponseTitle)}</p>
                   <p className="mt-1 text-[13px] leading-relaxed text-fg-secondary">
                     {fillTokens(pageCfg.quickResponsePrefix)}{' '}
-                    <a href={`tel:${contactInfo.phoneHref}`} className="font-medium text-accent-ink transition hover:text-accent">
-                      {contactInfo.phoneDisplay}
+                    <a
+                      href={`https://wa.me/${contactInfo.whatsappHref}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-accent-ink transition hover:text-accent"
+                    >
+                      {contactInfo.whatsappDisplay}
                     </a>{' '}
                     {fillTokens(pageCfg.quickResponseSuffix)}
                   </p>

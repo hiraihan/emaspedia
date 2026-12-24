@@ -625,19 +625,31 @@ export function SiteDataProvider({ children }) {
         }
       : defaultBrand
 
-    const contactInfo = site
-      ? {
-          address: site.address || defaultContactInfo.address,
-          phoneDisplay: site.phoneDisplay || defaultContactInfo.phoneDisplay,
-          phoneHref: site.phoneHref || defaultContactInfo.phoneHref,
-          whatsappDisplay: site.whatsappDisplay || defaultContactInfo.whatsappDisplay,
-          whatsappHref: site.whatsappHref || defaultContactInfo.whatsappHref,
-          email: site.email || defaultContactInfo.email,
-          operationalHours: site.operationalHours || defaultContactInfo.operationalHours,
-          showroomHours: site.showroomHours || defaultContactInfo.showroomHours,
-          mapsUrl: site.mapsUrl || defaultContactInfo.mapsUrl,
-        }
-      : defaultContactInfo
+    const liveBranches =
+      Array.isArray(liveData?.branches) && liveData.branches.length > 0
+        ? liveData.branches
+        : defaultBranches
+    const seturanBranch =
+      liveBranches.find((branch) => branch.isFlagship) ??
+      liveBranches.find((branch) => /seturan/i.test(`${branch.name ?? ''} ${branch.city ?? ''}`)) ??
+      defaultBranches[0]
+    const seturanWhatsappDisplay =
+      seturanBranch?.whatsapp || seturanBranch?.whatsappDisplay || defaultContactInfo.whatsappDisplay
+    const seturanWhatsappHref = String(
+      seturanBranch?.whatsappHref || defaultContactInfo.whatsappHref,
+    ).replace(/\D/g, '')
+
+    const contactInfo = {
+      address: (site && site.address) || defaultContactInfo.address,
+      phoneDisplay: seturanWhatsappDisplay,
+      phoneHref: `+${seturanWhatsappHref}`,
+      whatsappDisplay: seturanWhatsappDisplay,
+      whatsappHref: seturanWhatsappHref,
+      email: 'emaspedia38@gmail.com',
+      operationalHours: (site && site.operationalHours) || defaultContactInfo.operationalHours,
+      showroomHours: (site && site.showroomHours) || defaultContactInfo.showroomHours,
+      mapsUrl: (site && site.mapsUrl) || defaultContactInfo.mapsUrl,
+    }
 
     const hasSocialFields =
       site &&
@@ -680,10 +692,7 @@ export function SiteDataProvider({ children }) {
       return list.find((item) => item.id === id) ?? list[0]
     }
 
-    const branches =
-      Array.isArray(liveData?.branches) && liveData.branches.length > 0
-        ? liveData.branches
-        : defaultBranches
+    const branches = liveBranches
 
     const branchRegions =
       branches.length > 0

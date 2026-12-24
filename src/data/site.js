@@ -15,7 +15,7 @@ export const contactInfo = {
   phoneHref: '+6289529177177',
   whatsappDisplay: '0895-2917-7177',
   whatsappHref: '6289529177177',
-  email: 'halo@emaspedia.id',
+  email: 'emaspedia38@gmail.com',
   operationalHours: 'Seturan · Senin – Jumat, 09.30 – 19.00 WIB',
   showroomHours: 'Sabtu 09.30 – 18.00 · Minggu 09.30 – 17.00 WIB',
   mapsUrl: 'https://maps.app.goo.gl/pgEvxEXUZeGoVT52A?g_st=ac',

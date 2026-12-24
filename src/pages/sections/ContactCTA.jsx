@@ -1,9 +1,10 @@
-import { ArrowRight, Phone } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import goldDetail from '../../assets/gold-detail.jpg'
 import { useSiteData } from '../../context/SiteDataContext'
 import Button from '../../components/ui/Button'
 import { CmsButton, CmsSplitHeading } from '../../components/ui/CmsIcon'
 import Reveal from '../../components/ui/Reveal'
+import WhatsAppIcon from '../../components/ui/WhatsAppIcon'
 
 const UNSAFE_IMAGE_SCHEME_RE = /^(?:javascript|vbscript|data\s*:\s*text\/html):/i
 
@@ -76,13 +77,15 @@ export default function ContactCTA() {
                   ) : null}
                   {showPhoneCta ? (
                     <Button
-                      href={`tel:${contactInfo.phoneHref}`}
+                      href={`https://wa.me/${contactInfo.whatsappHref}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       variant="ghostDark"
                       size="lg"
-                      icon={Phone}
+                      icon={WhatsAppIcon}
                       className="w-full sm:w-auto"
                     >
-                      {contactInfo.phoneDisplay}
+                      WhatsApp {contactInfo.whatsappDisplay}
                     </Button>
                   ) : null}
                 </div>

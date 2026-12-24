@@ -1,8 +1,9 @@
-import { Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { Clock, Mail, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useSiteData } from '../context/SiteDataContext'
 import Logo from './Logo'
 import SocialLinks from './ui/SocialLinks'
+import WhatsAppIcon from './ui/WhatsAppIcon'
 
 function classifyHref(rawHref) {
   const href = String(rawHref ?? '').trim()
@@ -126,9 +127,19 @@ export default function Footer() {
                 <span className="leading-relaxed">{contactInfo.address}</span>
               </li>
               <li>
-                <a href={`tel:${contactInfo.phoneHref}`} className="flex gap-3 transition hover:text-accent-ink">
-                  <Phone className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={1.6} aria-hidden="true" />
-                  {contactInfo.phoneDisplay}
+                <a
+                  href={`https://wa.me/${contactInfo.whatsappHref}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex gap-3 transition hover:text-accent-ink"
+                >
+                  <WhatsAppIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
+                  <span>
+                    <span className="block font-mono text-[10.5px] tracking-[0.1em] text-accent-ink uppercase">
+                      WhatsApp
+                    </span>
+                    {contactInfo.whatsappDisplay}
+                  </span>
                 </a>
               </li>
               <li>
