@@ -294,7 +294,7 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
       tableEyebrow: 'Pricelist Update Hari Ini',
       tableTitle: 'Harga Emas Perhiasan & Logam Mulia',
       tableDescription:
-        'Seluruh seri Logam Mulia dan kadar Perhiasan per gram sesuai pembaruan resmi dari dashboard Emaspedia.',
+        'Kami pastikan harga kami tertinggi dibandingkan tempat lain, negosiasikan apabila diperlukan.',
       tableDisclaimer:
         'Seluruh harga merupakan acuan per gram. Konfirmasi transaksi final dilakukan oleh advisor Emaspedia.',
     },
