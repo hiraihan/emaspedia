@@ -155,9 +155,17 @@ const DEFAULT_NAV_LINKS = defaultNavLinks.map((link) => {
   }
 })
 
+const GOLD_PRICE_LABEL_OVERRIDES = {
+  'lm-antam-2026': { karat: 'Antam 2027' },
+  'lm-antam-retro': {
+    karat: 'Antam Retro/Non-RM',
+    purityLabel: 'Kemasan tahun 2020 kebawah',
+  },
+}
+
 const DEFAULT_GOLD_PRICES = [
-  { id: 'lm-antam-2026', karat: 'Antam 2026', purityLabel: 'Certicard baru', purityRatio: 0.9999, category: 'Logam Mulia', sellPrice: 1485000, buybackPrice: 1372000, previousSellPrice: 1472500, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'lm-antam-retro', karat: 'Antam Retro', purityLabel: 'Non-RM', purityRatio: 0.9999, category: 'Logam Mulia', sellPrice: 1463000, buybackPrice: 1351000, previousSellPrice: 1451000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'lm-antam-2026', karat: 'Antam 2027', purityLabel: 'Certicard baru', purityRatio: 0.9999, category: 'Logam Mulia', sellPrice: 1485000, buybackPrice: 1372000, previousSellPrice: 1472500, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'lm-antam-retro', karat: 'Antam Retro/Non-RM', purityLabel: 'Kemasan tahun 2020 kebawah', purityRatio: 0.9999, category: 'Logam Mulia', sellPrice: 1463000, buybackPrice: 1351000, previousSellPrice: 1451000, updatedAt: '16 Des 2026, 09.15' },
   { id: 'lm-antam-old', karat: 'Antam Old', purityLabel: 'Seri lama', purityRatio: 0.9999, category: 'Logam Mulia', sellPrice: 1440000, buybackPrice: 1331000, previousSellPrice: 1428000, updatedAt: '16 Des 2026, 09.15' },
   { id: 'lm-harta-ubs', karat: 'Harta / UBS', purityLabel: 'Galeri24 & ritel', purityRatio: 0.999, category: 'Logam Mulia', sellPrice: 1455000, buybackPrice: 1345000, previousSellPrice: 1443000, updatedAt: '16 Des 2026, 09.15' },
   { id: 'lm-brand-lain', karat: 'Brand lain', purityLabel: 'Tanpa sertifikat', purityRatio: 0.999, category: 'Logam Mulia', sellPrice: 1418000, buybackPrice: 1310000, previousSellPrice: 1406000, updatedAt: '16 Des 2026, 09.15' },
@@ -631,10 +639,14 @@ export function SiteDataProvider({ children }) {
         ? liveData.goldPrices
         : DEFAULT_GOLD_PRICES
 
-    const goldPrices = rawGoldPrices.map((p) => ({
-      ...p,
-      purityLabel: stripPurityPercent(p.purityLabel),
-    }))
+    const goldPrices = rawGoldPrices.map((p) => {
+      const override = GOLD_PRICE_LABEL_OVERRIDES[p.id]
+      return {
+        ...p,
+        karat: override?.karat ?? p.karat,
+        purityLabel: override?.purityLabel ?? stripPurityPercent(p.purityLabel),
+      }
+    })
 
     const goldModel = buildGoldModel(goldPrices)
     const metalsModel = buildMetalsModel(goldPrices)

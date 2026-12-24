@@ -8,15 +8,15 @@ const bullionBase = gold.buybackPerGram
 export const bullionBars = [
   {
     id: 'antam-2026',
-    label: 'Antam 2026',
+    label: 'Antam 2027',
     detail: 'Certicard baru',
     purity: 0.9999,
     pricePerGram: bullionBase,
   },
   {
     id: 'antam-retro',
-    label: 'Antam Retro',
-    detail: 'Non-RM',
+    label: 'Antam Retro/Non-RM',
+    detail: 'Kemasan tahun 2020 kebawah',
     purity: 0.9999,
     pricePerGram: roundTo(bullionBase * 0.985),
   },
