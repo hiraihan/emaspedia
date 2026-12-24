@@ -211,9 +211,9 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
       { id: 'pricePreview', enabled: true },
       { id: 'calculator', enabled: true },
       { id: 'features', enabled: true },
+      { id: 'branches', enabled: true },
       { id: 'testimonials', enabled: true },
       { id: 'aboutPreview', enabled: true },
-      { id: 'branches', enabled: true },
       { id: 'contactCta', enabled: true },
     ],
 
