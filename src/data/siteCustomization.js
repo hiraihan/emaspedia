@@ -221,7 +221,7 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
       kicker: '',
       imageUrl: '',
       imageAlt: 'Interior gerai Emaspedia dengan logo di dinding',
-      primaryCtaHref: '/harga-emas',
+      primaryCtaHref: '#tabel-harga',
       secondaryCtaHref: '/kalkulator',
       tertiaryCtaLabel: 'Cek Lokasi Terdekat Kami',
       tertiaryCtaHref: '/lokasi-cabang',
@@ -291,6 +291,12 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
       ctaHref: '/harga-emas',
       chartLabel: 'Emas 24K / gram',
       chartFootnote: '*Acuan harga resmi per gram dari dashboard Emaspedia.',
+      tableEyebrow: 'Daftar Harga Lengkap',
+      tableTitle: 'Harga emas per kadar & seri',
+      tableDescription:
+        'Seluruh seri Logam Mulia dan kadar Perhiasan per gram sesuai pembaruan resmi dari dashboard Emaspedia.',
+      tableDisclaimer:
+        'Seluruh harga merupakan acuan per gram. Konfirmasi transaksi final dilakukan oleh advisor Emaspedia.',
     },
 
     features: {
