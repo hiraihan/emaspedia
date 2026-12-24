@@ -230,12 +230,12 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
         { id: 'hero-stat-xrf', icon: 'ScanLine', value: 'Mesin XRF', label: 'Cek kadar gratis', enabled: true },
         {
           id: 'hero-stat-nosurat',
-          icon: 'GoldBar',
+          icon: 'Gem',
           value: 'Perhiasan / Batangan',
           label: 'Terima segala kondisi emas',
           enabled: true,
         },
-        { id: 'hero-stat-exp', icon: 'Gem', value: '8+', label: 'Terpercaya lebih dari 8 tahun', enabled: true },
+        { id: 'hero-stat-exp', icon: 'Heart', value: '8+', label: 'Terpercaya lebih dari 8 tahun', enabled: true },
         {
           id: 'hero-stat-price',
           icon: 'TrendingUp',
