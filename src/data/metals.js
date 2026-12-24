@@ -8,7 +8,7 @@ const bullionBase = gold.buybackPerGram
 export const bullionBars = [
   {
     id: 'antam-2026',
-    label: 'Antam 2027',
+    label: 'Antam 2026 - 2027',
     detail: 'Certicard baru',
     purity: 0.9999,
     pricePerGram: bullionBase,
@@ -23,7 +23,7 @@ export const bullionBars = [
   {
     id: 'antam-old',
     label: 'Antam Old',
-    detail: 'Seri lama',
+    detail: 'Berbagai kemasan tahun 2025 kebawah',
     purity: 0.9999,
     pricePerGram: roundTo(bullionBase * 0.97),
   },
@@ -35,9 +35,16 @@ export const bullionBars = [
     pricePerGram: roundTo(bullionBase * 0.98),
   },
   {
+    id: 'galeri24',
+    label: 'Galeri24',
+    detail: 'Segala jenis merk Galeri24 Pegadaian',
+    purity: 0.999,
+    pricePerGram: roundTo(bullionBase * 0.975),
+  },
+  {
     id: 'brand-lain',
     label: 'Brand lain',
-    detail: 'Tanpa sertifikat',
+    detail: 'Emas batangan berbagai merk kadar 99,99%',
     purity: 0.999,
     pricePerGram: roundTo(bullionBase * 0.955),
   },

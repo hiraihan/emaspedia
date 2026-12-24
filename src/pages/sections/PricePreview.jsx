@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Check, Info, Minus, TrendingDown, TrendingUp } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useSiteData } from '../../context/SiteDataContext'
-import { formatPercent, rupiah, stripPurityPercent } from '../../utils/format'
+import { formatPercent, rupiah } from '../../utils/format'
 import { CmsButton, CmsSplitHeading } from '../../components/ui/CmsIcon'
 import Reveal from '../../components/ui/Reveal'
 import SectionHeading from '../../components/ui/SectionHeading'
@@ -279,7 +279,7 @@ export default function PricePreview() {
                     {filteredPrices.map((item) => {
                       const diff = (item.sellPrice ?? 0) - (item.previousSellPrice ?? item.sellPrice ?? 0)
                       const pct = item.previousSellPrice > 0 ? (diff / item.previousSellPrice) * 100 : 0
-                      const note = stripPurityPercent(item.purityLabel)
+                      const note = item.purityLabel
                       const isJewelry = item.category === 'Perhiasan'
                       return (
                         <tr

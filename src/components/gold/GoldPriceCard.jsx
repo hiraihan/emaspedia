@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { ArrowUpRight, Minus, ShieldCheck, TrendingDown, TrendingUp } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useSiteData } from '../../context/SiteDataContext'
-import { formatPercent, rupiah, stripPurityPercent } from '../../utils/format'
+import { formatPercent, rupiah } from '../../utils/format'
 
 export default function GoldPriceCard({ className = '' }) {
   const { gold, goldPrices, isLiveSynced } = useSiteData()
@@ -24,7 +24,7 @@ export default function GoldPriceCard({ className = '' }) {
   const prevSell = selected?.previousSellPrice ?? sell
   const diff = sell - prevSell
   const pct = prevSell > 0 ? (diff / prevSell) * 100 : 0
-  const purityNote = stripPurityPercent(selected?.purityLabel)
+  const purityNote = selected?.purityLabel ?? ''
   const syncNote = isLiveSynced ? 'Tersinkron dengan dashboard' : 'Acuan per gram'
 
   return (

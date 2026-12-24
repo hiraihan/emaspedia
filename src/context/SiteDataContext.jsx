@@ -156,19 +156,35 @@ const DEFAULT_NAV_LINKS = defaultNavLinks.map((link) => {
 })
 
 const GOLD_PRICE_LABEL_OVERRIDES = {
-  'lm-antam-2026': { karat: 'Antam 2027' },
+  'lm-antam-2026': { karat: 'Antam 2026 - 2027' },
   'lm-antam-retro': {
     karat: 'Antam Retro/Non-RM',
     purityLabel: 'Kemasan tahun 2020 kebawah',
   },
+  'lm-antam-old': { purityLabel: 'Berbagai kemasan tahun 2025 kebawah' },
+  'lm-brand-lain': { purityLabel: 'Emas batangan berbagai merk kadar 99,99%' },
 }
 
+const EXTRA_GOLD_PRICES = [
+  {
+    id: 'lm-galeri24',
+    karat: 'Galeri24',
+    purityLabel: 'Segala jenis merk Galeri24 Pegadaian',
+    purityRatio: 0.999,
+    category: 'Logam Mulia',
+    sellPrice: 1448000,
+    buybackPrice: 1338000,
+    previousSellPrice: 1436000,
+    updatedAt: '16 Des 2026, 09.15',
+  },
+]
+
 const DEFAULT_GOLD_PRICES = [
-  { id: 'lm-antam-2026', karat: 'Antam 2027', purityLabel: 'Certicard baru', purityRatio: 0.9999, category: 'Logam Mulia', sellPrice: 1485000, buybackPrice: 1372000, previousSellPrice: 1472500, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'lm-antam-2026', karat: 'Antam 2026 - 2027', purityLabel: 'Certicard baru', purityRatio: 0.9999, category: 'Logam Mulia', sellPrice: 1485000, buybackPrice: 1372000, previousSellPrice: 1472500, updatedAt: '16 Des 2026, 09.15' },
   { id: 'lm-antam-retro', karat: 'Antam Retro/Non-RM', purityLabel: 'Kemasan tahun 2020 kebawah', purityRatio: 0.9999, category: 'Logam Mulia', sellPrice: 1463000, buybackPrice: 1351000, previousSellPrice: 1451000, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'lm-antam-old', karat: 'Antam Old', purityLabel: 'Seri lama', purityRatio: 0.9999, category: 'Logam Mulia', sellPrice: 1440000, buybackPrice: 1331000, previousSellPrice: 1428000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'lm-antam-old', karat: 'Antam Old', purityLabel: 'Berbagai kemasan tahun 2025 kebawah', purityRatio: 0.9999, category: 'Logam Mulia', sellPrice: 1440000, buybackPrice: 1331000, previousSellPrice: 1428000, updatedAt: '16 Des 2026, 09.15' },
   { id: 'lm-harta-ubs', karat: 'Harta / UBS', purityLabel: 'Galeri24 & ritel', purityRatio: 0.999, category: 'Logam Mulia', sellPrice: 1455000, buybackPrice: 1345000, previousSellPrice: 1443000, updatedAt: '16 Des 2026, 09.15' },
-  { id: 'lm-brand-lain', karat: 'Brand lain', purityLabel: 'Tanpa sertifikat', purityRatio: 0.999, category: 'Logam Mulia', sellPrice: 1418000, buybackPrice: 1310000, previousSellPrice: 1406000, updatedAt: '16 Des 2026, 09.15' },
+  { id: 'lm-brand-lain', karat: 'Brand lain', purityLabel: 'Emas batangan berbagai merk kadar 99,99%', purityRatio: 0.999, category: 'Logam Mulia', sellPrice: 1418000, buybackPrice: 1310000, previousSellPrice: 1406000, updatedAt: '16 Des 2026, 09.15' },
   { id: 'k24', karat: '24K', purityLabel: '', purityRatio: 0.999, category: 'Perhiasan', sellPrice: 1365000, buybackPrice: 1262000, previousSellPrice: 1354000, updatedAt: '16 Des 2026, 09.15' },
   { id: 'k23', karat: '23K', purityLabel: '', purityRatio: 0.958, category: 'Perhiasan', sellPrice: 1308000, buybackPrice: 1209000, previousSellPrice: 1297000, updatedAt: '16 Des 2026, 09.15' },
   { id: 'k22', karat: '22K', purityLabel: '', purityRatio: 0.916, category: 'Perhiasan', sellPrice: 1251000, buybackPrice: 1157000, previousSellPrice: 1241000, updatedAt: '16 Des 2026, 09.15' },
@@ -299,7 +315,7 @@ function buildMetalsModel(goldPrices) {
       ? bullionRows.map((p) => ({
           id: p.id,
           label: p.karat,
-          detail: stripPurityPercent(p.purityLabel),
+          detail: p.purityLabel,
           purity: p.purityRatio,
           pricePerGram: p.buybackPrice,
           sellPrice: p.sellPrice,
@@ -639,7 +655,7 @@ export function SiteDataProvider({ children }) {
         ? liveData.goldPrices
         : DEFAULT_GOLD_PRICES
 
-    const goldPrices = rawGoldPrices.map((p) => {
+    const mappedGoldPrices = rawGoldPrices.map((p) => {
       const override = GOLD_PRICE_LABEL_OVERRIDES[p.id]
       return {
         ...p,
@@ -647,6 +663,13 @@ export function SiteDataProvider({ children }) {
         purityLabel: override?.purityLabel ?? stripPurityPercent(p.purityLabel),
       }
     })
+    for (const extra of EXTRA_GOLD_PRICES) {
+      if (mappedGoldPrices.some((p) => p.id === extra.id)) continue
+      const brandIndex = mappedGoldPrices.findIndex((p) => p.id === 'lm-brand-lain')
+      if (brandIndex >= 0) mappedGoldPrices.splice(brandIndex, 0, extra)
+      else mappedGoldPrices.push(extra)
+    }
+    const goldPrices = mappedGoldPrices
 
     const goldModel = buildGoldModel(goldPrices)
     const metalsModel = buildMetalsModel(goldPrices)

@@ -8,7 +8,7 @@ import PageHero from '../components/ui/PageHero'
 import Reveal from '../components/ui/Reveal'
 import SectionHeading from '../components/ui/SectionHeading'
 import { useSiteData } from '../context/SiteDataContext'
-import { formatPercent, rupiah, stripPurityPercent } from '../utils/format'
+import { formatPercent, rupiah } from '../utils/format'
 
 export default function GoldPricePage() {
   const { gold, goldPrices, goldSeries, marketStats, isLiveSynced, customization, fillTokens } = useSiteData()
@@ -223,7 +223,7 @@ export default function GoldPricePage() {
                       {filteredPrices.map((item) => {
                         const diff = (item.sellPrice ?? 0) - (item.previousSellPrice ?? item.sellPrice ?? 0)
                         const pct = item.previousSellPrice > 0 ? (diff / item.previousSellPrice) * 100 : 0
-                        const note = stripPurityPercent(item.purityLabel)
+                        const note = item.purityLabel
                         const isJewelry = item.category === 'Perhiasan'
                         return (
                           <tr
