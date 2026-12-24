@@ -366,10 +366,10 @@ export const DEFAULT_SITE_CUSTOMIZATION = deepFreeze({
 
     calculator: {
       eyebrow: 'Kalkulator Emas',
-      title: 'Tahu nilai emas Anda\ndalam',
-      titleAccent: 'hitungan detik.',
+      title: 'Perkirakan Nilai Emas Anda',
+      titleAccent: 'Dalam Hitungan Detik',
       description:
-        'Perkirakan nilai logam mulia batangan maupun perhiasan sebelum Anda mengambil keputusan.',
+        'Kalkulator emas di bawah ini mengikuti harga realtime toko kami di semua cabang.',
       ctaLabel: 'Buka Kalkulator Lengkap',
       ctaHref: '/kalkulator',
       points: [
