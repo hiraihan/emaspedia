@@ -1,9 +1,12 @@
 import { useSiteData } from '../../context/SiteDataContext'
+import WhatsAppIcon from './WhatsAppIcon'
 
 function BrandIcon({ name, className = '' }) {
   const common = { viewBox: '0 0 24 24', className, 'aria-hidden': 'true' }
 
   switch (name) {
+    case 'whatsapp':
+      return <WhatsAppIcon className={className} />
     case 'facebook':
       return (
         <svg {...common} fill="currentColor">

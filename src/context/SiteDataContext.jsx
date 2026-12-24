@@ -654,11 +654,17 @@ export function SiteDataProvider({ children }) {
     const hasSocialFields =
       site &&
       (site.instagramUrl !== undefined || site.tiktokUrl !== undefined || site.facebookUrl !== undefined)
+    const whatsappSocial = {
+      name: 'WhatsApp',
+      icon: 'whatsapp',
+      href: `https://wa.me/${contactInfo.whatsappHref}`,
+    }
     const socials = hasSocialFields
       ? [
           site.instagramUrl ? { name: 'Instagram', icon: 'instagram', href: site.instagramUrl } : null,
           site.tiktokUrl ? { name: 'TikTok', icon: 'tiktok', href: site.tiktokUrl } : null,
           site.facebookUrl ? { name: 'Facebook', icon: 'facebook', href: site.facebookUrl } : null,
+          whatsappSocial,
         ].filter(Boolean)
       : defaultSocials
 
